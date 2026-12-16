@@ -1,0 +1,141 @@
+
+
+{% liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+%}
+
+<div
+  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+></div>
+<div class="section section--page-width{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
+  {%- if section.settings.show_breadcrumbs -%}
+    {% render 'breadcrumb' %}
+  {%- endif -%}
+
+  <div
+    class="spacing-style search-page__header"
+    style="
+      --horizontal-alignment: {{ section.settings.alignment }};
+      {% render 'spacing-style', settings: section.settings %}
+    "
+  >
+    {% assign heading_text = 'content.search' | t %}
+
+    {% if search.performed %}
+      {% if search.terms != blank %}
+        {% capture heading_text %}Search results for &ldquo;{{ search.terms | escape }}&rdquo;{% endcapture %}
+      {% else %}
+        {% assign heading_text = 'content.search_results' | t %}
+      {% endif %}
+    {% else %}
+      {% assign heading_text = 'Search our sacred collection' %}
+    {% endif %}
+
+    {% capture heading_text %}
+      <h1 class="search-page__title">{{ heading_text }}</h1>
+    {% endcapture %}
+
+    {% content_for 'block', id: 'heading', type: '_heading', text: heading_text %}
+
+    {% if search.performed and search.terms != blank and search.results_count > 0 %}
+      <div class="search-page__meta">
+        <span class="search-page__count">
+          {%- if search.results_count == 1 -%}
+            1 result found
+          {%- else -%}
+            {{ search.results_count }} results found
+          {%- endif -%}
+        </span>
+      </div>
+    {% endif %}
+
+    {% content_for 'block', id: 'search', type: '_search-input' %}
+  </div>
+</div>
+
+<style>
+  .search-page__title {
+    font-family: var(--font-heading--family, 'Cinzel', serif);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 500;
+    color: var(--color-primary, #3D2314);
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .search-page__meta {
+    margin-top: 0.25rem;
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+    color: var(--color-muted, #6B645C);
+    font-weight: 500;
+  }
+  .search-page__header .search-results__no-results {
+    display: none; /* Handled by dedicated empty state in search results */
+  }
+</style>
+
+{% schema %}
+{
+  "name": "t:names.search",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.right"
+        }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "placeholder": "t:settings.default"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,313 @@
+{
+  "sections": {
+    "hero": {
+      "type": "about-hero",
+      "settings": {
+        "show_breadcrumbs": true,
+        "eyebrow": "Our Heritage & Philosophy",
+        "heading": "",
+        "subheading": "Thoughtfully selected spiritual products for everyday connection, tradition and gifting.",
+        "alignment": "center",
+        "padding_top": 32,
+        "padding_bottom": 48
+      }
+    },
+    "story": {
+      "type": "about-story",
+      "settings": {
+        "eyebrow": "The Journey",
+        "heading": "Our Story",
+        "highlight_quote": "Making sacred Indian traditions clear, accessible, and grounded in authenticity.",
+        "image_position": "left",
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    },
+    "offerings": {
+      "type": "about-offerings",
+      "blocks": {
+        "cat_rudraksha": {
+          "type": "category_card",
+          "settings": {
+            "title": "Rudraksha",
+            "description": "Traditional Rudraksha products selected for everyday wear, gifting and spiritual practices.",
+            "icon": "📿",
+            "cta_text": "Explore Rudraksha"
+          }
+        },
+        "cat_karungali": {
+          "type": "category_card",
+          "settings": {
+            "title": "Karungali",
+            "description": "Karungali products inspired by traditional Indian practices and designed for everyday use.",
+            "icon": "🪵",
+            "cta_text": "Explore Karungali"
+          }
+        },
+        "cat_gemstones": {
+          "type": "category_card",
+          "settings": {
+            "title": "Gemstone Bracelets",
+            "description": "Gemstone bracelets combining natural materials with contemporary wearable designs.",
+            "icon": "💎",
+            "cta_text": "Explore Gemstones"
+          }
+        },
+        "cat_jewellery": {
+          "type": "category_card",
+          "settings": {
+            "title": "Spiritual Jewellery",
+            "description": "Thoughtfully designed jewellery inspired by Indian spiritual and cultural motifs.",
+            "icon": "✨",
+            "cta_text": "Explore Jewellery"
+          }
+        }
+      },
+      "block_order": [
+        "cat_rudraksha",
+        "cat_karungali",
+        "cat_gemstones",
+        "cat_jewellery"
+      ],
+      "settings": {
+        "eyebrow": "Our Collection",
+        "heading": "What We Offer",
+        "subheading": "Thoughtfully selected spiritual products across four core sacred categories.",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    },
+    "approach": {
+      "type": "about-approach",
+      "blocks": {
+        "approach_selection": {
+          "type": "principle",
+          "settings": {
+            "icon": "🌿",
+            "title": "Thoughtful Selection",
+            "description": "Products are selected with attention to design, materials and available product information."
+          }
+        },
+        "approach_info": {
+          "type": "principle",
+          "settings": {
+            "icon": "📖",
+            "title": "Clear Information",
+            "description": "We aim to provide customers with understandable product details and care information."
+          }
+        },
+        "approach_tradition": {
+          "type": "principle",
+          "settings": {
+            "icon": "🕉️",
+            "title": "Respect for Tradition",
+            "description": "Traditional significance is presented as cultural and spiritual context rather than scientific fact."
+          }
+        },
+        "approach_shopping": {
+          "type": "principle",
+          "settings": {
+            "icon": "🛍️",
+            "title": "Simple Shopping",
+            "description": "We aim to keep browsing, purchasing and customer support straightforward."
+          }
+        }
+      },
+      "block_order": [
+        "approach_selection",
+        "approach_info",
+        "approach_tradition",
+        "approach_shopping"
+      ],
+      "settings": {
+        "eyebrow": "Guiding Principles",
+        "heading": "Our Approach",
+        "subheading": "Four core principles guiding our curation, communication, and customer care.",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    },
+    "quality": {
+      "type": "about-quality",
+      "settings": {
+        "eyebrow": "Standards & Verification",
+        "heading": "Quality & Transparency",
+        "subheading": "How we select, verify, and describe every sacred item in our collection.",
+        "spec_title": "Accurate Specifications",
+        "spec_text": "We provide exact bead diameters, origin information, weight, and wrist fit details on every product page. What you see described is what you will receive.",
+        "cert_title": "Certification Policy",
+        "cert_text": "Selected products may include certification information where applicable. Specific certification details and certificates are clearly shown on individual product pages rather than making blanket claims.",
+        "pack_title": "Protective Packaging",
+        "pack_text": "Every sacred item is respectfully handled and secured in protective, rigid packaging designed to withstand transit so that your order arrives in pristine condition.",
+        "return_title": "Clear Transit Guarantee",
+        "return_text": "We stand behind safe arrival. If an item is damaged during transit or differs from what was ordered, our 7-day replacement and resolution process is simple and straightforward.",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    },
+    "tradition": {
+      "type": "about-tradition",
+      "settings": {
+        "eyebrow": "Cultural Reverence & Integrity",
+        "heading": "Respect for Tradition",
+        "statement": "Many of the products we offer have a long history within Indian cultural and spiritual traditions. Where relevant, we share traditional significance as cultural or spiritual context. These traditions should not be interpreted as medical or scientific claims.",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    },
+    "why_us": {
+      "type": "about-why-us",
+      "blocks": {
+        "why_info": {
+          "type": "trust_pillar",
+          "settings": {
+            "icon": "🔍",
+            "title": "Clear Product Information",
+            "description": "Honest descriptions with exact dimensions, bead diameters, weight, and care guidance on every item."
+          }
+        },
+        "why_checkout": {
+          "type": "trust_pillar",
+          "settings": {
+            "icon": "🔒",
+            "title": "Secure Shopify Checkout",
+            "description": "Every transaction is processed through Shopify's world-class encrypted payment network for total peace of mind."
+          }
+        },
+        "why_transit": {
+          "type": "trust_pillar",
+          "settings": {
+            "icon": "🚚",
+            "title": "Insured Express Transit",
+            "description": "Orders are carefully packed and dispatched with leading domestic carriers with real-time end-to-end tracking."
+          }
+        },
+        "why_support": {
+          "type": "trust_pillar",
+          "settings": {
+            "icon": "💬",
+            "title": "Personal Assistance",
+            "description": "Reach our team directly via WhatsApp or email whenever you need guidance selecting a sacred item."
+          }
+        }
+      },
+      "block_order": [
+        "why_info",
+        "why_checkout",
+        "why_transit",
+        "why_support"
+      ],
+      "settings": {
+        "eyebrow": "Honest Value",
+        "heading": "Why Shop With Us",
+        "subheading": "Genuine business standards designed to make your spiritual purchasing experience calm and secure.",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    },
+    "customer_experience": {
+      "type": "about-customer-experience",
+      "settings": {
+        "eyebrow": "End-to-End Care",
+        "heading": "The Customer Experience",
+        "subheading": "From discovering a product to receiving your order, we aim to make every step simple, clear, and reassuring.",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    },
+    "founder": {
+      "type": "about-founder",
+      "settings": {
+        "enable_founder": false,
+        "eyebrow": "Leadership",
+        "heading": "Meet the Founder",
+        "founder_name": "",
+        "founder_role": "",
+        "founder_bio": "",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    },
+    "faq": {
+      "type": "about-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "question",
+          "settings": {
+            "question": "What products do you offer?",
+            "answer": "<p>We curate products across four sacred categories: Himalayan Rudraksha beads, Siddh Karungali ebony wood, natural healing Gemstone Bracelets, and cultural Spiritual Jewellery.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I learn about a product's traditional significance?",
+            "answer": "<p>Each product page features a dedicated Traditional Context accordion that shares historical and spiritual background respectfully without making medical claims or superstitious promises.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "question",
+          "settings": {
+            "question": "Are products certified?",
+            "answer": "<p>Selected items include laboratory certification where applicable. Details and certificates are clearly displayed on the respective product page so you know exactly what is included.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "question",
+          "settings": {
+            "question": "What is your shipping timeframe?",
+            "answer": "<p>Orders are dispatched within 24–48 hours in protective transit packaging. Standard domestic delivery typically takes 3–5 business days with end-to-end live tracking.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>We provide a 7-day safe arrival resolution guarantee. If an item arrives damaged or incorrect, contact us immediately for a hassle-free replacement or refund.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "settings": {
+        "eyebrow": "Help & Clarity",
+        "heading": "Frequently Asked Questions",
+        "subheading": "Common questions about our products, certification, and ordering.",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    },
+    "contact_cta": {
+      "type": "about-contact-cta",
+      "settings": {
+        "eyebrow": "We are Here to Help",
+        "heading": "Have a Question?",
+        "description": "Need help choosing a sacred product or understanding traditional significance? Our team is happy to assist you.",
+        "contact_link": "/pages/contact",
+        "contact_label": "Contact Us",
+        "enable_whatsapp": true,
+        "whatsapp_number": "919876543210",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "story",
+    "offerings",
+    "approach",
+    "quality",
+    "tradition",
+    "why_us",
+    "customer_experience",
+    "founder",
+    "faq",
+    "contact_cta"
+  ]
+}

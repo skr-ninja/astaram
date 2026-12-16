@@ -1,0 +1,143 @@
+{
+  "sections": {
+    "hero": {
+      "type": "contact-hero",
+      "settings": {
+        "show_breadcrumbs": true,
+        "eyebrow": "Customer Care & Guidance",
+        "heading": "Contact Us",
+        "subheading": "Have a question about a sacred item, your order status, shipping or returns? Our team is here to assist you.",
+        "alignment": "center",
+        "padding_top": 32,
+        "padding_bottom": 40
+      }
+    },
+    "main": {
+      "type": "contact-main",
+      "settings": {
+        "channels_eyebrow": "Direct Communication",
+        "channels_heading": "Ways to Reach Us",
+        "channels_subheading": "Choose the channel that is most convenient for you. We are pleased to assist with product guidance, order questions, or general support.",
+        "show_email": true,
+        "email_label": "Email Support",
+        "email_description": "Send us an email for general inquiries or detailed order assistance.",
+        "show_whatsapp": true,
+        "whatsapp_label": "WhatsApp Guidance",
+        "whatsapp_number": "919876543210",
+        "whatsapp_description": "Direct consultation for sacred product guidance and recommendations.",
+        "whatsapp_message": "Hello Astram, I have a question about your spiritual products.",
+        "show_phone": false,
+        "phone_label": "Phone Assistance",
+        "phone_number": "",
+        "show_hours": true,
+        "hours_label": "Support Hours",
+        "business_hours": "Monday – Saturday: 10:00 AM – 6:00 PM IST",
+        "hours_description": "Queries received outside operating hours are addressed on the next business day.",
+        "show_address": false,
+        "address_label": "Registered Location",
+        "business_address": "",
+        "show_product_cta": true,
+        "product_cta_title": "Looking for Product Details?",
+        "product_cta_text": "Each product page includes verified bead dimensions, origin details, care instructions, and traditional context in dedicated accordions.",
+        "product_cta_label": "Explore Sacred Collections",
+        "form_heading": "Send Us a Message",
+        "form_subheading": "Please provide your details below and our customer support team will assist you.",
+        "show_phone_field": true,
+        "show_order_field": true,
+        "show_subject_field": true,
+        "submit_label": "Send Message",
+        "success_message": "Thank you for reaching out. We have received your message and will review it promptly.",
+        "error_message": "We could not send your message. Please correct the highlighted errors and try again.",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    },
+    "order_support": {
+      "type": "contact-order-support",
+      "settings": {
+        "eyebrow": "Order Assistance",
+        "heading": "Need Help With An Existing Order?",
+        "subheading": "Follow these quick guidelines to help us resolve your order or shipping inquiries swiftly.",
+        "step_1_title": "Locate Your Order ID",
+        "step_1_text": "Find your order number (e.g. #1024) in your order confirmation email or SMS notification.",
+        "step_2_title": "Check Real-Time Tracking",
+        "step_2_text": "Orders dispatch within 24–48 hours. Use the carrier tracking link sent upon dispatch to check delivery status.",
+        "step_3_title": "7-Day Safe Arrival Guarantee",
+        "step_3_text": "If your sacred item arrives damaged or differs from your order, contact us with photos for an immediate replacement.",
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    },
+    "faq": {
+      "type": "contact-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "question",
+          "settings": {
+            "question": "What is the best way to get help with choosing a Rudraksha or Gemstone?",
+            "answer": "<p>Our team is available via WhatsApp or email to assist with bead selection, wrist measurements, and traditional context. Each product page also features comprehensive specifications in dedicated accordions.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order once it has been dispatched?",
+            "answer": "<p>As soon as your order is securely packed and handed to our domestic delivery carrier, you will receive an SMS and email notification with an active tracking link.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "question",
+          "settings": {
+            "question": "What information should I include when contacting support?",
+            "answer": "<p>Please provide your 4-digit order number (e.g. #1024), the email address used during checkout, and a brief description of your inquiry for prompt assistance.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I speak to someone on WhatsApp for product guidance?",
+            "answer": "<p>Yes. You can click the 'Chat on WhatsApp' button to reach our customer guidance team directly during operating hours.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return and safe-arrival policy?",
+            "answer": "<p>We guarantee safe transit. If your sacred item arrives damaged or differs from your order, contact us within 7 days of delivery with photos for a prompt replacement or refund.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "settings": {
+        "eyebrow": "Quick Answers",
+        "heading": "Frequently Asked Questions",
+        "subheading": "Find answers to common inquiries regarding customer support, orders, tracking, and product selection.",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    },
+    "helpful_links": {
+      "type": "contact-helpful-links",
+      "settings": {
+        "eyebrow": "Store Resources",
+        "heading": "Helpful Information & Policies",
+        "subheading": "Quick navigation to store policies, order terms, and sacred collections.",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "main",
+    "order_support",
+    "faq",
+    "helpful_links"
+  ]
+}

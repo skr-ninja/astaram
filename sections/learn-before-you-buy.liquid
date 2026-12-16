@@ -1,0 +1,402 @@
+{% comment %}
+  Astram - Learn Before You Buy Section
+  3 educational content cards linked to Shopify blog articles:
+  Rudraksha Guide, Karungali Guide, Spiritual Bracelet Guide.
+{% endcomment %}
+
+<section
+  class="learn-before-you-buy section spacing-style"
+  id="learn-before-you-buy-{{ section.id }}"
+  data-testid="learn-before-you-buy"
+>
+  <div class="page-width">
+    <div class="learn-before-you-buy__header">
+      {%- if section.settings.subheading != blank -%}
+        <span class="learn-before-you-buy__subheading">{{ section.settings.subheading | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="learn-before-you-buy__title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+    </div>
+
+    <div class="learn-before-you-buy__grid">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign article = block.settings.article -%}
+          <article class="guide-card" {{ block.shopify_attributes }}>
+            <a href="{{ article.url | default: block.settings.custom_link | default: '/blogs/guides' }}" class="guide-card__link">
+              <div class="guide-card__media">
+                {%- if article != blank and article.image != blank -%}
+                  {{
+                    article.image
+                    | image_url: width: 600
+                    | image_tag:
+                      loading: 'lazy',
+                      alt: article.title,
+                      class: 'guide-card__image',
+                      widths: '300, 450, 600',
+                      sizes: '(max-width: 749px) 100vw, 33vw'
+                  }}
+                {%- elsif block.settings.custom_image != blank -%}
+                  {{
+                    block.settings.custom_image
+                    | image_url: width: 600
+                    | image_tag:
+                      loading: 'lazy',
+                      alt: block.settings.title,
+                      class: 'guide-card__image',
+                      widths: '300, 450, 600',
+                      sizes: '(max-width: 749px) 100vw, 33vw'
+                  }}
+                {%- else -%}
+                  <div class="guide-card__placeholder">
+                    <span class="guide-card__tag-pill">{{ block.settings.tag | default: 'Sacred Guide' }}</span>
+                    <span class="guide-card__placeholder-icon">✦</span>
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <div class="guide-card__body">
+                <div class="guide-card__meta">
+                  <span class="guide-card__category">{{ block.settings.tag | default: 'Spiritual Guide' }}</span>
+                  <span class="guide-card__read-time">{{ block.settings.read_time | default: '5 min read' }}</span>
+                </div>
+
+                <h3 class="guide-card__title">
+                  {%- if article != blank -%}
+                    {{ article.title | escape }}
+                  {%- else -%}
+                    {{ block.settings.title | escape }}
+                  {%- endif -%}
+                </h3>
+
+                <p class="guide-card__excerpt">
+                  {%- if article != blank and article.excerpt != blank -%}
+                    {{ article.excerpt | strip_html | truncatewords: 22 }}
+                  {%- else -%}
+                    {{ block.settings.excerpt | escape }}
+                  {%- endif -%}
+                </p>
+
+                <span class="guide-card__cta">
+                  Read Guide
+                  <span class="guide-card__arrow" aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+          </article>
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Default 3 spiritual guides per brief {%- endcomment -%}
+        {%- assign default_guides = "Rudraksha Guide|How to Identify Genuine Rudraksha Beads|Key visual cues, water flotation tests, and lab certification criteria to identify natural beads.|5 min read|/blogs/guides/rudraksha-guide,Karungali Guide|Karungali (Ebony) Wood: History, Care & Traditional Significance|Learn about the cultural history of Karungali sacred ebony wood and how to care for your beads and accessories.|4 min read|/blogs/guides/karungali-guide,Spiritual Bracelet Guide|Choosing the Right Gemstone for Your Daily Practice|A mindful guide to selecting natural stones aligned with your intention, tradition, and daily wear preferences.|6 min read|/blogs/guides/gemstone-guide" | split: "," -%}
+        {%- for item in default_guides -%}
+          {%- assign g = item | split: "|" -%}
+          <article class="guide-card">
+            <a href="{{ g[4] }}" class="guide-card__link">
+              <div class="guide-card__media">
+                <div class="guide-card__placeholder">
+                  <span class="guide-card__tag-pill">{{ g[0] }}</span>
+                  <span class="guide-card__placeholder-icon">✦</span>
+                </div>
+              </div>
+              <div class="guide-card__body">
+                <div class="guide-card__meta">
+                  <span class="guide-card__category">{{ g[0] }}</span>
+                  <span class="guide-card__read-time">{{ g[3] }}</span>
+                </div>
+                <h3 class="guide-card__title">{{ g[1] }}</h3>
+                <p class="guide-card__excerpt">{{ g[2] }}</p>
+                <span class="guide-card__cta">
+                  Read Guide
+                  <span class="guide-card__arrow" aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .learn-before-you-buy {
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    background-color: var(--color-background, #FAF8F5);
+  }
+
+  .learn-before-you-buy__header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .learn-before-you-buy__subheading {
+    display: inline-block;
+    font-family: var(--font-subheading--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent, #9C752B);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .learn-before-you-buy__title {
+    font-family: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(1.85rem, 3vw, 2.75rem);
+    color: var(--color-text, #1E1B18);
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .learn-before-you-buy__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  @media (max-width: 860px) {
+    .learn-before-you-buy__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .guide-card {
+    background-color: var(--color-surface, #FFFFFF);
+    border-radius: var(--radius-md, 8px);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .guide-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(61, 35, 20, 0.08);
+  }
+
+  .guide-card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .guide-card__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: #EFE8DF;
+    overflow: hidden;
+  }
+
+  .guide-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .guide-card:hover .guide-card__image {
+    transform: scale(1.04);
+  }
+
+  .guide-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #ECE4D8 0%, #DFD5C7 100%);
+    position: relative;
+  }
+
+  .guide-card__tag-pill {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: var(--font-subheading--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--color-primary, #3D2314);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .guide-card__placeholder-icon {
+    font-size: 2rem;
+    color: var(--color-accent, #9C752B);
+    opacity: 0.5;
+  }
+
+  .guide-card__body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .guide-card__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.75rem;
+    color: var(--color-muted, #6B645C);
+    margin-bottom: 0.5rem;
+  }
+
+  .guide-card__category {
+    font-weight: 600;
+    color: var(--color-accent, #9C752B);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .guide-card__title {
+    font-family: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--color-text, #1E1B18);
+    line-height: 1.3;
+    margin: 0 0 0.75rem 0;
+  }
+
+  .guide-card__excerpt {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-muted, #6B645C);
+    margin: 0 0 1.25rem 0;
+    flex-grow: 1;
+  }
+
+  .guide-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-primary, #3D2314);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .guide-card__arrow {
+    transition: transform 0.2s ease;
+  }
+
+  .guide-card:hover .guide-card__arrow {
+    transform: translateX(4px);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Learn Before You Buy",
+  "tag": "section",
+  "class": "section-learn-before-you-buy",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Knowledge & Sacred Traditions"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Learn Before You Buy"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "guide_card",
+      "name": "Guide Card",
+      "settings": [
+        {
+          "type": "article",
+          "id": "article",
+          "label": "Shopify Blog Article"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag / Category",
+          "default": "Rudraksha Guide"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "How to Identify Genuine Rudraksha Beads"
+        },
+        {
+          "type": "textarea",
+          "id": "excerpt",
+          "label": "Excerpt",
+          "default": "Essential identification tests and certificate checkpoints for natural beads."
+        },
+        {
+          "type": "text",
+          "id": "read_time",
+          "label": "Read Time",
+          "default": "5 min read"
+        },
+        {
+          "type": "url",
+          "id": "custom_link",
+          "label": "Custom Link (if no article picked)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Learn Before You Buy",
+      "blocks": [
+        {
+          "type": "guide_card",
+          "settings": {
+            "tag": "Rudraksha Guide",
+            "title": "How to Identify Genuine Rudraksha Beads",
+            "excerpt": "Key visual cues, water flotation tests, and lab certification criteria to identify natural beads.",
+            "read_time": "5 min read"
+          }
+        },
+        {
+          "type": "guide_card",
+          "settings": {
+            "tag": "Karungali Guide",
+            "title": "Karungali (Ebony) Wood: Benefits, History & Care",
+            "excerpt": "Discover how pure Karungali absorbs negative electromagnetic vibrations and protects the bio-aura.",
+            "read_time": "4 min read"
+          }
+        },
+        {
+          "type": "guide_card",
+          "settings": {
+            "tag": "Spiritual Bracelet Guide",
+            "title": "Choosing the Right Gemstone for Your Daily Energy",
+            "excerpt": "A mindful guide to aligning natural stones with your birth chart, planetary rulers, and chakras.",
+            "read_time": "6 min read"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,187 @@
+{% comment %}
+  Astram - Contact Hero Section
+  Accessible hero section featuring breadcrumbs, sacred eyebrow, and welcoming assistance copy.
+{% endcomment %}
+
+<div class="contact-hero section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width contact-hero__container">
+    {%- if section.settings.show_breadcrumbs -%}
+      <div class="contact-hero__breadcrumbs">
+        {% render 'breadcrumb' %}
+      </div>
+    {%- endif -%}
+
+    <div class="contact-hero__header text-{{ section.settings.alignment }}">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="contact-hero__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      <h1 class="contact-hero__title">
+        {%- if section.settings.heading != blank -%}
+          {{ section.settings.heading }}
+        {%- else -%}
+          {{ page.title | default: 'Contact Us' }}
+        {%- endif -%}
+      </h1>
+
+      {%- if section.settings.subheading != blank -%}
+        <p class="contact-hero__subheading">
+          {{ section.settings.subheading }}
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .section-{{ section.id }} {
+    padding-top: var(--padding-top, 32px);
+    padding-bottom: var(--padding-bottom, 40px);
+    background-color: {{ section.settings.background_color | default: 'var(--color-background-secondary, #F9F6F0)' }};
+    border-bottom: 1px solid var(--color-border, #E5DFD7);
+  }
+
+  .contact-hero__container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .contact-hero__breadcrumbs {
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-hero__header {
+    margin: 0 auto;
+    max-width: 720px;
+  }
+
+  .contact-hero__header.text-center {
+    text-align: center;
+  }
+
+  .contact-hero__header.text-left {
+    text-align: left;
+    margin-left: 0;
+  }
+
+  .contact-hero__eyebrow {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent, #C27D38);
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-hero__title {
+    font-family: var(--font-heading--family, 'Cinzel', serif);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 500;
+    color: var(--color-primary, #3D2314);
+    line-height: 1.25;
+    margin: 0 0 1rem;
+    letter-spacing: 0.02em;
+  }
+
+  .contact-hero__subheading {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--color-muted, #6B645C);
+    margin: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .contact-hero__container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .contact-hero__breadcrumbs {
+      margin-bottom: 1rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Contact Hero",
+  "tag": "section",
+  "class": "section-contact-hero",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumb navigation",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Customer Care & Guidance"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Contact Us",
+      "info": "Leave blank to use the default page title."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Have a question about a sacred item, your order status, shipping or returns? Our team is here to assist you."
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Hero"
+    }
+  ]
+}
+{% endschema %}

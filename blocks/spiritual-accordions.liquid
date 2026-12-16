@@ -1,0 +1,322 @@
+{%- doc -%}
+  Astram - Spiritual Accordions Block
+  Renders structured, accessible accordions for Product Description, Specifications,
+  Traditional Significance, How to Wear, Care Instructions, Shipping & Returns, and FAQ.
+{%- enddoc -%}
+
+{%- liquid
+  assign product = closest.product
+  assign col_handle = product.collections.first.handle
+-%}
+
+<div class="spiritual-accordions" id="spiritual-accordions-{{ block.id }}" {{ block.shopify_attributes }}>
+  {%- comment -%} 1. Description & Sourcing Origin {%- endcomment -%}
+  {%- if product.description != blank -%}
+    <details class="spiritual-accordion" {% if block.settings.open_description %}open{% endif %}>
+      <summary class="spiritual-accordion__summary">
+        <span class="spiritual-accordion__title">Description &amp; Sourcing Origin</span>
+        <span class="spiritual-accordion__icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </summary>
+      <div class="spiritual-accordion__content rte">
+        {{ product.description }}
+      </div>
+    </details>
+  {%- endif -%}
+
+  {%- comment -%} 2. Product Details & Specifications {%- endcomment -%}
+  <details class="spiritual-accordion">
+    <summary class="spiritual-accordion__summary">
+      <span class="spiritual-accordion__title">Product Details &amp; Specifications</span>
+      <span class="spiritual-accordion__icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </span>
+    </summary>
+    <div class="spiritual-accordion__content">
+      {%- render 'spiritual-specs-table', product: product -%}
+    </div>
+  </details>
+
+  {%- comment -%} 3. Traditional Significance {%- endcomment -%}
+  <details class="spiritual-accordion">
+    <summary class="spiritual-accordion__summary">
+      <span class="spiritual-accordion__title">Traditional Significance &amp; Vedic Energy</span>
+      <span class="spiritual-accordion__icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </span>
+    </summary>
+    <div class="spiritual-accordion__content rte">
+      {%- if product.metafields.custom.traditional_significance != blank -%}
+        {{ product.metafields.custom.traditional_significance | metafield_tag }}
+      {%- else -%}
+        {%- case col_handle -%}
+          {%- when 'rudraksha' -%}
+            <p>
+              In Vedic cosmology, Rudraksha beads are revered botanical tears of Lord Shiva, cherished across millennia for fostering meditation, mental poise, and spiritual equilibrium. Naturally occurring electromagnetic properties within authentic Himalayan seeds are traditionally believed to stabilize bio-frequencies and encourage mindful concentration.
+            </p>
+          {%- when 'karungali' -%}
+            <p>
+              Karungali (Black Ebony Wood) holds profound reverence in South Indian temple traditions and ancient agamic rituals. Sourced from mature, naturally dense ebony timber, it has been cherished by spiritual seekers as a grounded bio-shield against negative environmental vibrations.
+            </p>
+          {%- when 'gemstone-bracelets' -%}
+            <p>
+              Natural gemstones develop unique mineral crystal matrices over geological eras. In Ayurvedic and Vedic gemology, natural stones are traditionally valued as harmonizing anchors that attune the mind to calmness, personal intention, and emotional clarity.
+            </p>
+          {%- when 'spiritual-jewellery' -%}
+            <p>
+              Sacred jewellery in Indian tradition embodies sacred geometry—such as the Omkara, Trishul, and Sri Yantra. Crafted in auspicious sterling silver, each piece serves as a timeless physical talisman of devotion and sacred sanctuary.
+            </p>
+          {%- else -%}
+            <p>
+              Each sacred creation is thoughtfully sourced and sanctified with traditional Vedic ceremonies, offering a tactile anchor for mindful daily presence and sacred lifestyle balance.
+            </p>
+        {%- endcase -%}
+      {%- endif -%}
+
+      <div class="spiritual-accordion__disclaimer">
+        <strong>Traditional Significance Disclaimer:</strong>
+        Information regarding spiritual attributes is based on historical Vedic traditions and cultural heritage. These creations are crafted for spiritual contemplation and devotional reverence, and are not intended to diagnose, treat, cure, or replace medical advice or guarantee material outcomes.
+      </div>
+    </div>
+  </details>
+
+  {%- comment -%} 4. How to Wear & Usage Guidelines {%- endcomment -%}
+  <details class="spiritual-accordion">
+    <summary class="spiritual-accordion__summary">
+      <span class="spiritual-accordion__title">How to Wear &amp; Usage Guidelines</span>
+      <span class="spiritual-accordion__icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </span>
+    </summary>
+    <div class="spiritual-accordion__content rte">
+      {%- if product.metafields.custom.usage_instructions != blank -%}
+        {{ product.metafields.custom.usage_instructions | metafield_tag }}
+      {%- else -%}
+        <ul>
+          <li><strong>Auspicious Initiation:</strong> Traditionally worn on a Monday morning or during sunrise hours following your morning bath.</li>
+          <li><strong>First Consecration:</strong> Gently touch the sacred item to your forehead or heart center while focusing on your personal intention or quiet prayer.</li>
+          <li><strong>Meditation Practice:</strong> When counting mantras on a mala, use the thumb and ring/middle finger of your right hand without crossing the Sumeru (crown) bead.</li>
+          <li><strong>Resting Period:</strong> It is recommended to place the sacred piece on your altar or in a clean fabric pouch while sleeping.</li>
+        </ul>
+      {%- endif -%}
+    </div>
+  </details>
+
+  {%- comment -%} 5. Care & Cleansing Instructions {%- endcomment -%}
+  <details class="spiritual-accordion">
+    <summary class="spiritual-accordion__summary">
+      <span class="spiritual-accordion__title">Care &amp; Cleansing Instructions</span>
+      <span class="spiritual-accordion__icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </span>
+    </summary>
+    <div class="spiritual-accordion__content rte">
+      {%- if product.metafields.custom.care_instructions != blank -%}
+        {{ product.metafields.custom.care_instructions | metafield_tag }}
+      {%- else -%}
+        <ul>
+          <li><strong>Avoid Harsh Chemicals:</strong> Remove before applying perfumes, body lotions, hair sprays, or bathing in chlorinated swimming pools.</li>
+          <li><strong>Periodic Cleansing:</strong> Gently wipe with a soft, dry cotton cloth after daily wear. For botanical Rudraksha, lightly brush every few months with natural sandalwood or mustard oil to preserve natural hydration.</li>
+          <li><strong>Safe Storage:</strong> When not being worn, store in the breathable organic cotton pouch provided with your order, away from humid environments.</li>
+        </ul>
+      {%- endif -%}
+    </div>
+  </details>
+
+  {%- comment -%} 6. Shipping, Delivery & Returns {%- endcomment -%}
+  <details class="spiritual-accordion">
+    <summary class="spiritual-accordion__summary">
+      <span class="spiritual-accordion__title">Shipping, Delivery &amp; Returns</span>
+      <span class="spiritual-accordion__icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </span>
+    </summary>
+    <div class="spiritual-accordion__content rte">
+      <ul>
+        <li><strong>Free Express Shipping:</strong> Complimentary pan-India express delivery on all orders.</li>
+        <li><strong>Dispatch Timeline:</strong> Purified, packaged, and dispatched within 24–48 business hours with live tracking.</li>
+        <li><strong>Transit Guarantee:</strong> Packed in tamper-proof sacred packaging. In the unlikely event of transit damage, an immediate replacement is provided under our 7-day transit policy.</li>
+      </ul>
+    </div>
+  </details>
+
+  {%- comment -%} 7. FAQ {%- endcomment -%}
+  <details class="spiritual-accordion">
+    <summary class="spiritual-accordion__summary">
+      <span class="spiritual-accordion__title">Frequently Asked Questions (FAQ)</span>
+      <span class="spiritual-accordion__icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </span>
+    </summary>
+    <div class="spiritual-accordion__content rte">
+      <div class="spiritual-faq__item">
+        <strong>Can anyone wear this sacred item?</strong>
+        <p>Yes. Vedic scriptures affirm that authentic botanical Rudraksha, Karungali, and natural gemstones can be revered and worn by anyone regardless of gender, astrological sign, age, or background.</p>
+      </div>
+      <div class="spiritual-faq__item">
+        <strong>Is genuine laboratory certification included?</strong>
+        <p>Yes. Each eligible sacred creation arrives sealed with an individual authenticity card verifying natural origin and physical purity.</p>
+      </div>
+      <div class="spiritual-faq__item">
+        <strong>How do I select the right bracelet size?</strong>
+        <p>Our gemstone and bead bracelets are hand-strung on durable, high-resilience stretch cords crafted to comfortably accommodate standard wrist circumferences (6.5 to 7.8 inches).</p>
+      </div>
+    </div>
+  </details>
+</div>
+
+<style>
+  .spiritual-accordions {
+    width: 100%;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--color-border, #E5DFD7);
+  }
+
+  .spiritual-accordion {
+    border-bottom: 1px solid var(--color-border, #E5DFD7);
+    transition: background-color 0.2s ease;
+  }
+
+  .spiritual-accordion__summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .spiritual-accordion__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .spiritual-accordion__title {
+    font-family: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-primary, #3D2314);
+    line-height: 1.3;
+  }
+
+  .spiritual-accordion__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-muted, #6B645C);
+    transition: transform 0.25s ease, color 0.2s ease;
+    flex-shrink: 0;
+    margin-left: 0.75rem;
+  }
+
+  .spiritual-accordion[open] .spiritual-accordion__icon {
+    transform: rotate(180deg);
+    color: var(--color-accent, #9C752B);
+  }
+
+  .spiritual-accordion__summary:hover .spiritual-accordion__title {
+    color: var(--color-accent, #9C752B);
+  }
+
+  .spiritual-accordion__summary:focus-visible {
+    outline: 2px solid var(--color-primary, #3D2314);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .spiritual-accordion__content {
+    padding-bottom: 1.25rem;
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.90625rem;
+    line-height: 1.65;
+    color: var(--color-muted, #6B645C);
+  }
+
+  .spiritual-accordion__content p {
+    margin: 0 0 0.75rem 0;
+  }
+
+  .spiritual-accordion__content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .spiritual-accordion__content ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .spiritual-accordion__content li {
+    margin-bottom: 0.5rem;
+  }
+
+  .spiritual-accordion__content li:last-child {
+    margin-bottom: 0;
+  }
+
+  .spiritual-accordion__disclaimer {
+    margin-top: 1rem;
+    padding: 0.875rem 1rem;
+    background-color: #F8F5F1;
+    border-left: 3px solid var(--color-accent, #9C752B);
+    border-radius: 0 4px 4px 0;
+    font-size: 0.78125rem;
+    line-height: 1.5;
+    color: var(--color-muted, #6B645C);
+  }
+
+  .spiritual-accordion__disclaimer strong {
+    color: var(--color-primary, #3D2314);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .spiritual-faq__item {
+    margin-bottom: 0.875rem;
+  }
+
+  .spiritual-faq__item:last-child {
+    margin-bottom: 0;
+  }
+
+  .spiritual-faq__item strong {
+    color: var(--color-primary, #3D2314);
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.875rem;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Spiritual Accordions",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "open_description",
+      "label": "Open Description by Default",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Spiritual Accordions"
+    }
+  ]
+}
+{% endschema %}

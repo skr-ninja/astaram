@@ -1,0 +1,257 @@
+{% comment %}
+  Astram - Helpful Links & Policies Section
+  Provides direct navigation to store policies, about us story, and sacred collections.
+{% endcomment %}
+
+<div class="contact-helpful-links section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width contact-helpful-links__container">
+    <div class="contact-helpful-links__header text-center">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="contact-helpful-links__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="contact-helpful-links__title">{{ section.settings.heading | default: 'Helpful Information & Policies' }}</h2>
+      {%- if section.settings.subheading != blank -%}
+        <p class="contact-helpful-links__subheading">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="contact-helpful-links__grid">
+      {% comment %} Card 1: Shipping Policy {% endcomment %}
+      {%- assign shipping_url = shop.shipping_policy.url | default: '/policies/shipping-policy' -%}
+      <a href="{{ shipping_url }}" class="contact-link-card">
+        <div class="contact-link-card__icon" aria-hidden="true">🚚</div>
+        <h3 class="contact-link-card__title">Shipping Policy</h3>
+        <p class="contact-link-card__desc">Delivery timeframes across India, transit packaging, and live carrier tracking.</p>
+        <span class="contact-link-card__action">Read Policy &rarr;</span>
+      </a>
+
+      {% comment %} Card 2: Return Policy {% endcomment %}
+      {%- assign refund_url = shop.refund_policy.url | default: '/policies/refund-policy' -%}
+      <a href="{{ refund_url }}" class="contact-link-card">
+        <div class="contact-link-card__icon" aria-hidden="true">↩️</div>
+        <h3 class="contact-link-card__title">Returns & Exchanges</h3>
+        <p class="contact-link-card__desc">Our 7-day safe-arrival guarantee and simple transit-damage replacement process.</p>
+        <span class="contact-link-card__action">Read Policy &rarr;</span>
+      </a>
+
+      {% comment %} Card 3: Privacy Policy {% endcomment %}
+      {%- assign privacy_url = shop.privacy_policy.url | default: '/policies/privacy-policy' -%}
+      <a href="{{ privacy_url }}" class="contact-link-card">
+        <div class="contact-link-card__icon" aria-hidden="true">🔒</div>
+        <h3 class="contact-link-card__title">Privacy Policy</h3>
+        <p class="contact-link-card__desc">How we securely protect, manage, and process your customer and order details.</p>
+        <span class="contact-link-card__action">Read Policy &rarr;</span>
+      </a>
+
+      {% comment %} Card 4: Terms of Service {% endcomment %}
+      {%- assign terms_url = shop.terms_of_service.url | default: '/policies/terms-of-service' -%}
+      <a href="{{ terms_url }}" class="contact-link-card">
+        <div class="contact-link-card__icon" aria-hidden="true">📜</div>
+        <h3 class="contact-link-card__title">Terms of Service</h3>
+        <p class="contact-link-card__desc">Fair, transparent conditions of purchase, store guidelines, and authenticity commitments.</p>
+        <span class="contact-link-card__action">Read Terms &rarr;</span>
+      </a>
+
+      {% comment %} Card 5: About Us {% endcomment %}
+      <a href="/pages/about" class="contact-link-card">
+        <div class="contact-link-card__icon" aria-hidden="true">🕉️</div>
+        <h3 class="contact-link-card__title">About Us</h3>
+        <p class="contact-link-card__desc">Learn about our heritage, natural materials, and respect for Indian spiritual traditions.</p>
+        <span class="contact-link-card__action">Our Story &rarr;</span>
+      </a>
+
+      {% comment %} Card 6: Explore Collections {% endcomment %}
+      <a href="{{ routes.all_products_collection_url }}" class="contact-link-card">
+        <div class="contact-link-card__icon" aria-hidden="true">✨</div>
+        <h3 class="contact-link-card__title">Sacred Collections</h3>
+        <p class="contact-link-card__desc">Browse our 4 core categories: Rudraksha, Karungali, Gemstones, and Spiritual Jewellery.</p>
+        <span class="contact-link-card__action">Browse Store &rarr;</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .section-{{ section.id }} {
+    padding-top: var(--padding-top, 56px);
+    padding-bottom: var(--padding-bottom, 64px);
+    background-color: {{ section.settings.background_color | default: 'var(--color-background-secondary, #F9F6F0)' }};
+    border-top: 1px solid var(--color-border, #E5DFD7);
+  }
+
+  .contact-helpful-links__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .contact-helpful-links__header {
+    max-width: 680px;
+    margin: 0 auto 3rem;
+  }
+
+  .contact-helpful-links__eyebrow {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent, #C27D38);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-helpful-links__title {
+    font-family: var(--font-heading--family, 'Cinzel', serif);
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    font-weight: 500;
+    color: var(--color-primary, #3D2314);
+    margin: 0 0 0.75rem;
+  }
+
+  .contact-helpful-links__subheading {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-muted, #6B645C);
+    margin: 0;
+  }
+
+  .contact-helpful-links__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .contact-link-card {
+    background: #FFFFFF;
+    border: 1px solid var(--color-border, #E5DFD7);
+    border-radius: 10px;
+    padding: 1.75rem 1.5rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .contact-link-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-accent, #C27D38);
+    box-shadow: 0 6px 20px rgba(61, 35, 20, 0.06);
+  }
+
+  .contact-link-card:focus-visible {
+    outline: 2px solid var(--color-primary, #3D2314);
+    outline-offset: 2px;
+  }
+
+  .contact-link-card__icon {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+    line-height: 1;
+  }
+
+  .contact-link-card__title {
+    font-family: var(--font-heading--family, 'Cinzel', serif);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--color-primary, #3D2314);
+    margin: 0 0 0.5rem;
+  }
+
+  .contact-link-card__desc {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-muted, #6B645C);
+    margin: 0 0 1rem;
+    flex: 1;
+  }
+
+  .contact-link-card__action {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-accent, #C27D38);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  @media screen and (max-width: 989px) {
+    .contact-helpful-links__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .contact-helpful-links__container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .contact-helpful-links__grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .contact-link-card {
+      padding: 1.5rem 1.25rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Helpful Links & Policies",
+  "tag": "section",
+  "class": "section-contact-helpful-links",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Store Resources"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Helpful Information & Policies"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Quick navigation to store policies, order terms, and sacred collections."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "Helpful Links & Policies"
+    }
+  ]
+}
+{% endschema %}

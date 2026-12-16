@@ -1,0 +1,192 @@
+{%- doc -%}
+  Astram - Accessible Breadcrumb Navigation
+  Renders semantic breadcrumbs with Schema.org BreadcrumbList microdata.
+  Usage: {% render 'breadcrumb' %}
+{%- enddoc -%}
+
+{%- unless template == 'index' or template == 'blank' -%}
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol class="breadcrumbs__list" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li class="breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="{{ routes.root_url }}" class="breadcrumbs__link" itemprop="item">
+          <span itemprop="name">Home</span>
+        </a>
+        <meta itemprop="position" content="1">
+      </li>
+
+      <li class="breadcrumbs__separator" aria-hidden="true">/</li>
+
+      {%- if template contains 'collection' and collection.handle -%}
+        <li class="breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="{{ routes.all_products_collection_url }}" class="breadcrumbs__link" itemprop="item">
+            <span itemprop="name">Shop</span>
+          </a>
+          <meta itemprop="position" content="2">
+        </li>
+
+        <li class="breadcrumbs__separator" aria-hidden="true">/</li>
+
+        <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span class="breadcrumbs__current" itemprop="name">{{ collection.title | escape }}</span>
+          <link itemprop="item" href="{{ request.origin }}{{ collection.url }}">
+          <meta itemprop="position" content="3">
+        </li>
+
+      {%- elsif template contains 'product' -%}
+        {%- if collection.url -%}
+          <li class="breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <a href="{{ collection.url }}" class="breadcrumbs__link" itemprop="item">
+              <span itemprop="name">{{ collection.title | escape }}</span>
+            </a>
+            <meta itemprop="position" content="2">
+          </li>
+          <li class="breadcrumbs__separator" aria-hidden="true">/</li>
+          <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+            <span class="breadcrumbs__current" itemprop="name">{{ product.title | escape }}</span>
+            <link itemprop="item" href="{{ request.origin }}{{ product.url }}">
+            <meta itemprop="position" content="3">
+          </li>
+        {%- elsif product.collections.size > 0 -%}
+          {%- assign primary_col = product.collections.first -%}
+          <li class="breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <a href="{{ primary_col.url }}" class="breadcrumbs__link" itemprop="item">
+              <span itemprop="name">{{ primary_col.title | escape }}</span>
+            </a>
+            <meta itemprop="position" content="2">
+          </li>
+          <li class="breadcrumbs__separator" aria-hidden="true">/</li>
+          <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+            <span class="breadcrumbs__current" itemprop="name">{{ product.title | escape }}</span>
+            <link itemprop="item" href="{{ request.origin }}{{ product.url }}">
+            <meta itemprop="position" content="3">
+          </li>
+        {%- else -%}
+          <li class="breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <a href="{{ routes.all_products_collection_url }}" class="breadcrumbs__link" itemprop="item">
+              <span itemprop="name">Shop</span>
+            </a>
+            <meta itemprop="position" content="2">
+          </li>
+          <li class="breadcrumbs__separator" aria-hidden="true">/</li>
+          <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+            <span class="breadcrumbs__current" itemprop="name">{{ product.title | escape }}</span>
+            <link itemprop="item" href="{{ request.origin }}{{ product.url }}">
+            <meta itemprop="position" content="3">
+          </li>
+        {%- endif -%}
+
+      {%- elsif template contains 'cart' -%}
+        <li class="breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="{{ routes.all_products_collection_url }}" class="breadcrumbs__link" itemprop="item">
+            <span itemprop="name">Shop</span>
+          </a>
+          <meta itemprop="position" content="2">
+        </li>
+
+        <li class="breadcrumbs__separator" aria-hidden="true">/</li>
+
+        <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span class="breadcrumbs__current" itemprop="name">Your Cart</span>
+          <link itemprop="item" href="{{ request.origin }}{{ routes.cart_url }}">
+          <meta itemprop="position" content="3">
+        </li>
+
+      {%- elsif template contains 'search' -%}
+        <li class="breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="{{ routes.all_products_collection_url }}" class="breadcrumbs__link" itemprop="item">
+            <span itemprop="name">Shop</span>
+          </a>
+          <meta itemprop="position" content="2">
+        </li>
+
+        <li class="breadcrumbs__separator" aria-hidden="true">/</li>
+
+        <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          {%- if search.performed and search.terms != blank -%}
+            <span class="breadcrumbs__current" itemprop="name">Search: &ldquo;{{ search.terms | escape }}&rdquo;</span>
+          {%- else -%}
+            <span class="breadcrumbs__current" itemprop="name">Search</span>
+          {%- endif -%}
+          <link itemprop="item" href="{{ request.origin }}{{ routes.search_url }}">
+          <meta itemprop="position" content="3">
+        </li>
+
+      {%- elsif template contains 'policy' -%}
+        <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span class="breadcrumbs__current" itemprop="name">{{ page_title | escape }}</span>
+          <link itemprop="item" href="{{ request.origin }}{{ request.path }}">
+          <meta itemprop="position" content="2">
+        </li>
+
+      {%- elsif template contains 'page' -%}
+        <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span class="breadcrumbs__current" itemprop="name">{{ page.title | escape }}</span>
+          <link itemprop="item" href="{{ request.origin }}{{ page.url }}">
+          <meta itemprop="position" content="2">
+        </li>
+
+      {%- else -%}
+        <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span class="breadcrumbs__current" itemprop="name">{{ page_title | escape }}</span>
+          <link itemprop="item" href="{{ request.origin }}{{ request.path }}">
+          <meta itemprop="position" content="2">
+        </li>
+      {%- endif -%}
+    </ol>
+  </nav>
+
+  <style>
+    .breadcrumbs {
+      padding: 0.75rem 0;
+      margin-bottom: 0.5rem;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    }
+
+    .breadcrumbs__list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      gap: 0.35rem;
+    }
+
+    .breadcrumbs__item {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .breadcrumbs__link {
+      color: var(--color-muted, #6B645C);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .breadcrumbs__link:hover {
+      color: var(--color-primary, #3D2314);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .breadcrumbs__link:focus-visible {
+      outline: 2px solid var(--color-primary, #3D2314);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .breadcrumbs__separator {
+      color: var(--color-border, #E5DFD7);
+      user-select: none;
+      font-size: 0.75rem;
+      margin: 0 0.15rem;
+    }
+
+    .breadcrumbs__current {
+      color: var(--color-primary, #3D2314);
+      font-weight: 600;
+    }
+  </style>
+{%- endunless -%}

@@ -1,0 +1,402 @@
+{% comment %}
+  Astram - Featured Product Split Section
+  Split 50/50 layout: Left: 4:5 product image, Right: Product information, rating, price, short desc, CTA.
+  Fully configurable from Shopify Theme Editor.
+{% endcomment %}
+
+<section
+  class="featured-product-split section spacing-style"
+  id="featured-product-split-{{ section.id }}"
+  data-testid="featured-product-split"
+>
+  <div class="page-width">
+    {%- assign featured_product = section.settings.product -%}
+
+    <div class="featured-split-card">
+      <div class="featured-split-card__media">
+        {%- if featured_product != blank and featured_product.featured_image != blank -%}
+          {{
+            featured_product.featured_image
+            | image_url: width: 1200
+            | image_tag:
+              loading: 'lazy',
+              alt: featured_product.title,
+              class: 'featured-split-card__img',
+              widths: '400, 600, 800, 1000, 1200',
+              sizes: '(max-width: 989px) 100vw, 50vw'
+          }}
+        {%- elsif section.settings.custom_image != blank -%}
+          {{
+            section.settings.custom_image
+            | image_url: width: 1200
+            | image_tag:
+              loading: 'lazy',
+              alt: section.settings.title,
+              class: 'featured-split-card__img',
+              widths: '400, 600, 800, 1000, 1200',
+              sizes: '(max-width: 989px) 100vw, 50vw'
+          }}
+        {%- else -%}
+          <div class="featured-split-card__placeholder">
+            <span class="featured-split-card__badge-tag">Sacred Spotlight</span>
+            <span class="featured-split-card__placeholder-symbol">✦</span>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="featured-split-card__content">
+        <span class="featured-split-card__label">
+          {{ section.settings.subheading | default: 'Sacred Spotlight' }}
+        </span>
+
+        <h2 class="featured-split-card__title">
+          {%- if featured_product != blank -%}
+            {{ featured_product.title | escape }}
+          {%- else -%}
+            {{ section.settings.title | default: 'Original Siddh Panchamukhi Rudraksha Mala (108 Beads)' }}
+          {%- endif -%}
+        </h2>
+
+        <div class="featured-split-card__rating">
+          <span class="featured-split-card__stars">★★★★★</span>
+          <span class="featured-split-card__rating-score">4.9 / 5.0</span>
+          <span class="featured-split-card__rating-count">(128 Verified Buyers)</span>
+        </div>
+
+        <div class="featured-split-card__price-box">
+          {%- if featured_product != blank -%}
+            <span class="featured-split-card__price">{{ featured_product.price | money }}</span>
+            {%- if featured_product.compare_at_price > featured_product.price -%}
+              <span class="featured-split-card__compare-price">{{ featured_product.compare_at_price | money }}</span>
+              <span class="featured-split-card__save-tag">
+                Save {{ featured_product.compare_at_price | minus: featured_product.price | money }}
+              </span>
+            {%- endif -%}
+          {%- else -%}
+            <span class="featured-split-card__price">₹ 2,499</span>
+            <span class="featured-split-card__compare-price">₹ 3,200</span>
+            <span class="featured-split-card__save-tag">22% Off</span>
+          {%- endif -%}
+        </div>
+
+        <p class="featured-split-card__desc">
+          {%- if section.settings.description != blank -%}
+            {{ section.settings.description }}
+          {%- elsif featured_product != blank and featured_product.description != blank -%}
+            {{ featured_product.description | strip_html | truncatewords: 35 }}
+          {%- else -%}
+            Sourced directly from Himalayan foothills, certified by recognized gemological laboratories, and consecrated with traditional Vedic mantras prior to dispatch for serenity and spiritual clarity.
+          {%- endif -%}
+        </p>
+
+        <div class="featured-split-card__reassurance">
+          <div class="featured-split-card__reassurance-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>Govt. Lab Certificate Included</span>
+          </div>
+          <div class="featured-split-card__reassurance-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            </svg>
+            <span>Free Express Shipping Across India</span>
+          </div>
+        </div>
+
+        <div class="featured-split-card__actions">
+          {%- if featured_product != blank -%}
+            {%- form 'product', featured_product -%}
+              <input type="hidden" name="id" value="{{ featured_product.selected_or_first_available_variant.id }}">
+              <button
+                type="submit"
+                class="button button--primary featured-split-card__btn"
+                {% unless featured_product.available %}disabled{% endunless %}
+              >
+                {%- if featured_product.available -%}
+                  {{ section.settings.cta_text | default: 'Add To Cart' }}
+                {%- else -%}
+                  Sold Out
+                {%- endif -%}
+              </button>
+            {%- endform -%}
+          {%- else -%}
+            <a href="/collections/all" class="button button--primary featured-split-card__btn">
+              {{ section.settings.cta_text | default: 'Add To Cart' }}
+            </a>
+          {%- endif -%}
+
+          {%- if featured_product != blank -%}
+            <a href="{{ featured_product.url }}" class="featured-split-card__learn-more">
+              View Full Details →
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .featured-product-split {
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    background-color: var(--color-background, #FAF8F5);
+  }
+
+  .featured-split-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: var(--color-surface, #FFFFFF);
+    border-radius: var(--radius-lg, 12px);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(61, 35, 20, 0.05);
+  }
+
+  @media (max-width: 989px) {
+    .featured-split-card {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .featured-split-card__media {
+    position: relative;
+    width: 100%;
+    min-height: 440px;
+    background-color: #EFE9E2;
+  }
+
+  .featured-split-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .featured-split-card__placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #ECE5DC 0%, #DFD6C9 100%);
+  }
+
+  .featured-split-card__placeholder-symbol {
+    font-size: 3rem;
+    color: var(--color-accent, #9C752B);
+    opacity: 0.5;
+  }
+
+  .featured-split-card__badge-tag {
+    font-family: var(--font-subheading--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted, #6B645C);
+    margin-bottom: 0.75rem;
+  }
+
+  .featured-split-card__content {
+    padding: clamp(2rem, 4vw, 3.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .featured-split-card__label {
+    display: inline-block;
+    font-family: var(--font-subheading--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent, #9C752B);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .featured-split-card__title {
+    font-family: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(1.65rem, 2.5vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-text, #1E1B18);
+    margin: 0 0 0.875rem 0;
+  }
+
+  .featured-split-card__rating {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .featured-split-card__stars {
+    color: var(--color-accent, #9C752B);
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+  }
+
+  .featured-split-card__rating-score {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text, #1E1B18);
+  }
+
+  .featured-split-card__rating-count {
+    font-size: 0.8125rem;
+    color: var(--color-muted, #6B645C);
+  }
+
+  .featured-split-card__price-box {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .featured-split-card__price {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary, #3D2314);
+  }
+
+  .featured-split-card__compare-price {
+    font-size: 1.1rem;
+    text-decoration: line-through;
+    color: var(--color-muted, #6B645C);
+  }
+
+  .featured-split-card__save-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    background-color: #F4EFE6;
+    color: var(--color-accent, #9C752B);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .featured-split-card__desc {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-muted, #6B645C);
+    margin: 0 0 1.5rem 0;
+  }
+
+  .featured-split-card__reassurance {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border, #E5DFD7);
+  }
+
+  .featured-split-card__reassurance-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--color-text, #1E1B18);
+  }
+
+  .featured-split-card__reassurance-item svg {
+    color: var(--color-accent, #9C752B);
+  }
+
+  .featured-split-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .featured-split-card__btn {
+    padding: 0.875rem 2.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    min-height: 48px;
+    background-color: var(--color-primary, #3D2314);
+    color: #FAF8F5;
+    border: none;
+    border-radius: var(--radius-md, 8px);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .featured-split-card__btn:hover {
+    background-color: #27160C;
+    box-shadow: 0 4px 14px rgba(61, 35, 20, 0.2);
+  }
+
+  .featured-split-card__learn-more {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary, #3D2314);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+
+  .featured-split-card__learn-more:hover {
+    text-decoration: underline;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Featured Product Split",
+  "tag": "section",
+  "class": "section-featured-product-split",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Featured Product"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Sacred Spotlight"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Custom Title Override",
+      "default": "Original Siddh Panchamukhi Rudraksha Mala (108 Beads)"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Custom Description Override"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_image",
+      "label": "Custom Image (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Button Label",
+      "default": "Add To Cart"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Product Split"
+    }
+  ]
+}
+{% endschema %}

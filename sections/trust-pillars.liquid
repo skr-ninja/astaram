@@ -1,0 +1,274 @@
+{% comment %}
+  Astram - Trust Pillars Section
+  6 clean, minimal trust indicators with unified SVG stroke iconography.
+  Pillars: Quality Checked, Secure Payments, Fast Shipping, Easy Returns, Customer Support, Transparent Information.
+{% endcomment %}
+
+<section
+  class="trust-pillars section"
+  id="trust-pillars-{{ section.id }}"
+  data-testid="trust-pillars"
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="trust-pillars__header">
+        <h2 class="trust-pillars__heading">{{ section.settings.heading | escape }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="trust-pillars__grid">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div class="trust-item" {{ block.shopify_attributes }}>
+            <div class="trust-item__icon-box">
+              {%- case block.settings.icon -%}
+                {%- when 'quality' -%}
+                  <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                {%- when 'secure' -%}
+                  <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                {%- when 'shipping' -%}
+                  <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="3" width="15" height="13"></rect>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                  </svg>
+                {%- when 'returns' -%}
+                  <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="1 4 1 10 7 10"></polyline>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                  </svg>
+                {%- when 'support' -%}
+                  <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                {%- when 'transparent' -%}
+                  <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                  </svg>
+                {%- else -%}
+                  <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+              {%- endcase -%}
+            </div>
+            <div class="trust-item__content">
+              <h3 class="trust-item__title">{{ block.settings.title | escape }}</h3>
+              {%- if block.settings.description != blank -%}
+                <p class="trust-item__desc">{{ block.settings.description | escape }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Default 6 trust pillars per design specification {%- endcomment -%}
+        {%- assign default_trust = "quality|Quality Checked|100% Lab Tested & Certified,secure|Secure Payments|256-bit Encrypted Checkout,shipping|Fast Shipping|Carefully dispatched in 24h,returns|Easy Returns|7-Day Doorstep Guarantee,support|Customer Support|WhatsApp & Email Guidance,transparent|Transparent Info|Ethically Sourced & Consecrated" | split: "," -%}
+        {%- for item in default_trust -%}
+          {%- assign t = item | split: "|" -%}
+          <div class="trust-item">
+            <div class="trust-item__icon-box">
+              {%- case t[0] -%}
+                {%- when 'quality' -%}
+                  <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                {%- when 'secure' -%}
+                  <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                {%- when 'shipping' -%}
+                  <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="3" width="15" height="13"></rect>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                  </svg>
+                {%- when 'returns' -%}
+                  <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="1 4 1 10 7 10"></polyline>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                  </svg>
+                {%- when 'support' -%}
+                  <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                {%- when 'transparent' -%}
+                  <svg class="trust-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                  </svg>
+              {%- endcase -%}
+            </div>
+            <div class="trust-item__content">
+              <h3 class="trust-item__title">{{ t[1] }}</h3>
+              <p class="trust-item__desc">{{ t[2] }}</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .trust-pillars {
+    padding-top: clamp(2rem, 3.5vw, 3.5rem);
+    padding-bottom: clamp(2rem, 3.5vw, 3.5rem);
+    background-color: var(--color-surface, #FFFFFF);
+    border-top: 1px solid var(--color-border, #E5DFD7);
+    border-bottom: 1px solid var(--color-border, #E5DFD7);
+  }
+
+  .trust-pillars__header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .trust-pillars__heading {
+    font-family: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--color-text, #1E1B18);
+    margin: 0;
+  }
+
+  .trust-pillars__grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 1024px) {
+    .trust-pillars__grid {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 2rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .trust-pillars__grid {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 1rem;
+      row-gap: 1.5rem;
+    }
+  }
+
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0.5rem;
+  }
+
+  .trust-item__icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-secondary, #EBE4DC);
+    color: var(--color-primary, #3D2314);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.875rem;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .trust-item:hover .trust-item__icon-box {
+    transform: translateY(-2px);
+    background-color: #E2D9CE;
+  }
+
+  .trust-item__icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .trust-item__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .trust-item__title {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.90625rem;
+    font-weight: 600;
+    color: var(--color-text, #1E1B18);
+    margin: 0 0 0.25rem 0;
+    line-height: 1.3;
+  }
+
+  .trust-item__desc {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.78125rem;
+    color: var(--color-muted, #6B645C);
+    margin: 0;
+    line-height: 1.4;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Trust Pillars",
+  "tag": "section",
+  "class": "section-trust-pillars",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (Optional)",
+      "default": "Sacred Trust"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "quality", "label": "Shield (Quality)" },
+            { "value": "secure", "label": "Lock (Secure)" },
+            { "value": "shipping", "label": "Truck (Fast Shipping)" },
+            { "value": "returns", "label": "Repeat (Easy Returns)" },
+            { "value": "support", "label": "Message (Support)" },
+            { "value": "transparent", "label": "Info (Transparent)" }
+          ],
+          "default": "quality"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Quality Checked"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Short Description",
+          "default": "100% Lab Tested & Certified"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Pillars"
+    }
+  ]
+}
+{% endschema %}

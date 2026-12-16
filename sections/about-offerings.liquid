@@ -1,0 +1,412 @@
+{% comment %}
+  Astram - What We Offer Section
+  Showcases the 4 core sacred categories: Rudraksha, Karungali, Gemstone Bracelets, and Spiritual Jewellery.
+{% endcomment %}
+
+<div class="about-offerings section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width about-offerings__container">
+    <div class="about-offerings__header text-center">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="about-offerings__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="about-offerings__title">{{ section.settings.heading | default: 'What We Offer' }}</h2>
+      {%- if section.settings.subheading != blank -%}
+        <p class="about-offerings__subheading">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="about-offerings__grid">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign col = block.settings.collection
+            assign card_title = block.settings.title | default: col.title
+            assign card_url = block.settings.link | default: col.url
+            if card_url == blank
+              case forloop.index
+                when 1
+                  assign card_url = routes.collections_url | append: '/rudraksha'
+                when 2
+                  assign card_url = routes.collections_url | append: '/karungali'
+                when 3
+                  assign card_url = routes.collections_url | append: '/gemstone-bracelets'
+                when 4
+                  assign card_url = routes.collections_url | append: '/spiritual-jewellery'
+                else
+                  assign card_url = routes.all_products_collection_url
+              endcase
+            endif
+          -%}
+          <div class="about-offerings__card" {{ block.shopify_attributes }}>
+            <div class="about-offerings__card-media">
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 600
+                  | image_tag:
+                    loading: 'lazy',
+                    alt: card_title,
+                    class: 'about-offerings__card-img',
+                    widths: '240, 360, 480, 600',
+                    sizes: '(max-width: 749px) 50vw, 25vw'
+                }}
+              {%- elsif col.featured_image != blank -%}
+                {{
+                  col.featured_image
+                  | image_url: width: 600
+                  | image_tag:
+                    loading: 'lazy',
+                    alt: card_title,
+                    class: 'about-offerings__card-img',
+                    widths: '240, 360, 480, 600',
+                    sizes: '(max-width: 749px) 50vw, 25vw'
+                }}
+              {%- else -%}
+                <div class="about-offerings__card-icon-fallback" aria-hidden="true">
+                  <span>{{ block.settings.icon | default: '🕉️' }}</span>
+                </div>
+              {%- endif -%}
+            </div>
+
+            <div class="about-offerings__card-content">
+              <h3 class="about-offerings__card-title">{{ card_title }}</h3>
+              <p class="about-offerings__card-desc">{{ block.settings.description }}</p>
+              <a href="{{ card_url }}" class="about-offerings__card-link">
+                <span>{{ block.settings.cta_text | default: 'Explore Collection' }}</span>
+                <span class="about-offerings__card-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {% comment %} Default fallback if no blocks configured {% endcomment %}
+        <div class="about-offerings__card">
+          <div class="about-offerings__card-media"><div class="about-offerings__card-icon-fallback"><span>📿</span></div></div>
+          <div class="about-offerings__card-content">
+            <h3 class="about-offerings__card-title">Rudraksha</h3>
+            <p class="about-offerings__card-desc">Traditional Rudraksha products selected for everyday wear, gifting and spiritual practices.</p>
+            <a href="{{ routes.collections_url }}/rudraksha" class="about-offerings__card-link"><span>Explore Rudraksha</span> &rarr;</a>
+          </div>
+        </div>
+        <div class="about-offerings__card">
+          <div class="about-offerings__card-media"><div class="about-offerings__card-icon-fallback"><span>🪵</span></div></div>
+          <div class="about-offerings__card-content">
+            <h3 class="about-offerings__card-title">Karungali</h3>
+            <p class="about-offerings__card-desc">Karungali products inspired by traditional Indian practices and designed for everyday use.</p>
+            <a href="{{ routes.collections_url }}/karungali" class="about-offerings__card-link"><span>Explore Karungali</span> &rarr;</a>
+          </div>
+        </div>
+        <div class="about-offerings__card">
+          <div class="about-offerings__card-media"><div class="about-offerings__card-icon-fallback"><span>💎</span></div></div>
+          <div class="about-offerings__card-content">
+            <h3 class="about-offerings__card-title">Gemstone Bracelets</h3>
+            <p class="about-offerings__card-desc">Gemstone bracelets combining natural materials with contemporary wearable designs.</p>
+            <a href="{{ routes.collections_url }}/gemstone-bracelets" class="about-offerings__card-link"><span>Explore Gemstones</span> &rarr;</a>
+          </div>
+        </div>
+        <div class="about-offerings__card">
+          <div class="about-offerings__card-media"><div class="about-offerings__card-icon-fallback"><span>✨</span></div></div>
+          <div class="about-offerings__card-content">
+            <h3 class="about-offerings__card-title">Spiritual Jewellery</h3>
+            <p class="about-offerings__card-desc">Thoughtfully designed jewellery inspired by Indian spiritual and cultural motifs.</p>
+            <a href="{{ routes.collections_url }}/spiritual-jewellery" class="about-offerings__card-link"><span>Explore Jewellery</span> &rarr;</a>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .section-{{ section.id }} {
+    padding-top: var(--padding-top, 56px);
+    padding-bottom: var(--padding-bottom, 64px);
+    background-color: {{ section.settings.background_color | default: 'var(--color-background-primary, #FDFBF7)' }};
+  }
+
+  .about-offerings__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .about-offerings__header {
+    max-width: 680px;
+    margin: 0 auto 3rem;
+  }
+
+  .about-offerings__eyebrow {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent, #C27D38);
+    margin-bottom: 0.75rem;
+  }
+
+  .about-offerings__title {
+    font-family: var(--font-heading--family, 'Cinzel', serif);
+    font-size: clamp(1.75rem, 3vw, 2.375rem);
+    font-weight: 500;
+    color: var(--color-primary, #3D2314);
+    margin: 0 0 0.75rem;
+  }
+
+  .about-offerings__subheading {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-muted, #6B645C);
+    margin: 0;
+  }
+
+  .about-offerings__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .about-offerings__card {
+    background: #FFFFFF;
+    border: 1px solid var(--color-border, #E5DFD7);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .about-offerings__card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(61, 35, 20, 0.08);
+    border-color: var(--color-accent, #C27D38);
+  }
+
+  .about-offerings__card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--color-background-secondary, #F9F6F0);
+    overflow: hidden;
+  }
+
+  .about-offerings__card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .about-offerings__card:hover .about-offerings__card-img {
+    transform: scale(1.03);
+  }
+
+  .about-offerings__card-icon-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+  }
+
+  .about-offerings__card-content {
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .about-offerings__card-title {
+    font-family: var(--font-heading--family, 'Cinzel', serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-primary, #3D2314);
+    margin: 0 0 0.5rem;
+  }
+
+  .about-offerings__card-desc {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-muted, #6B645C);
+    margin: 0 0 1.25rem;
+    flex-grow: 1;
+  }
+
+  .about-offerings__card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-accent, #C27D38);
+    text-decoration: none;
+    min-height: 44px;
+    align-self: flex-start;
+    transition: gap 0.2s ease, color 0.2s ease;
+  }
+
+  .about-offerings__card-link:hover {
+    color: var(--color-primary, #3D2314);
+    gap: 0.55rem;
+  }
+
+  @media screen and (max-width: 989px) {
+    .about-offerings__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .about-offerings__grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "What We Offer",
+  "tag": "section",
+  "class": "section-about-offerings",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Our Collection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What We Offer"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Thoughtfully selected spiritual products across four core sacred categories."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_card",
+      "name": "Category Card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Associated Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom Card Image"
+        },
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Fallback Emoji / Icon",
+          "default": "🕉️"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom Link (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "CTA Button Text",
+          "default": "Explore Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "What We Offer",
+      "blocks": [
+        {
+          "type": "category_card",
+          "settings": {
+            "title": "Rudraksha",
+            "description": "Traditional Rudraksha products selected for everyday wear, gifting and spiritual practices.",
+            "icon": "📿",
+            "cta_text": "Explore Rudraksha"
+          }
+        },
+        {
+          "type": "category_card",
+          "settings": {
+            "title": "Karungali",
+            "description": "Karungali products inspired by traditional Indian practices and designed for everyday use.",
+            "icon": "🪵",
+            "cta_text": "Explore Karungali"
+          }
+        },
+        {
+          "type": "category_card",
+          "settings": {
+            "title": "Gemstone Bracelets",
+            "description": "Gemstone bracelets combining natural materials with contemporary wearable designs.",
+            "icon": "💎",
+            "cta_text": "Explore Gemstones"
+          }
+        },
+        {
+          "type": "category_card",
+          "settings": {
+            "title": "Spiritual Jewellery",
+            "description": "Thoughtfully designed jewellery inspired by Indian spiritual and cultural motifs.",
+            "icon": "✨",
+            "cta_text": "Explore Jewellery"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

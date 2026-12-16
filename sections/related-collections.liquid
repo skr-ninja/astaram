@@ -1,0 +1,317 @@
+{%- comment -%}
+  Astram - Related Sacred Collections Section
+  Displays the other 3 sacred collections (excluding the currently active collection).
+{%- endcomment -%}
+
+{%- liquid
+  # Definition of the 4 core sacred categories: handle|title|subtitle
+  assign core_collections = "rudraksha|Rudraksha|Sacred Himalayan Beads,karungali|Karungali|Grounding Ebony Wood,gemstone-bracelets|Gemstone Bracelets|Planetary Energy Beads,spiritual-jewellery|Spiritual Jewellery|Sacred Silver Amulets" | split: ","
+-%}
+
+<section
+  class="related-collections section spacing-style"
+  id="related-collections-{{ section.id }}"
+  style="--rc-pt: {{ section.settings.padding_top }}px; --rc-pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+    <div class="related-collections__header">
+      {%- if section.settings.subheading != blank -%}
+        <span class="related-collections__subheading">{{ section.settings.subheading | escape }}</span>
+      {%- endif -%}
+      <h2 class="related-collections__title">{{ section.settings.heading | escape }}</h2>
+    </div>
+
+    <div class="related-collections__grid">
+      {%- assign rendered_count = 0 -%}
+      {%- for item in core_collections -%}
+        {%- assign parts = item | split: "|" -%}
+        {%- assign col_handle = parts[0] -%}
+        {%- assign col_default_title = parts[1] -%}
+        {%- assign col_subtitle = parts[2] -%}
+
+        {%- comment -%} Skip the current collection! {%- endcomment -%}
+        {%- if collection.handle == col_handle -%}
+          {%- continue -%}
+        {%- endif -%}
+
+        {%- if rendered_count >= 3 -%}
+          {%- break -%}
+        {%- endif -%}
+
+        {%- assign col_obj = collections[col_handle] -%}
+        {%- assign col_url = '/collections/' | append: col_handle -%}
+        {%- if col_obj != blank and col_obj.url != blank -%}
+          {%- assign col_url = col_obj.url -%}
+        {%- endif -%}
+
+        <div class="related-collection-card">
+          <a href="{{ col_url }}" class="related-collection-card__media-link" tabindex="-1">
+            <div class="related-collection-card__media">
+              {%- if col_obj != blank and col_obj.image != blank -%}
+                {{
+                  col_obj.image
+                  | image_url: width: 600
+                  | image_tag:
+                    loading: 'lazy',
+                    alt: col_obj.title,
+                    class: 'related-collection-card__image',
+                    widths: '300, 450, 600',
+                    sizes: '(max-width: 749px) 100vw, 33vw'
+                }}
+              {%- else -%}
+                <div class="related-collection-card__placeholder">
+                  <span class="related-collection-card__placeholder-icon">✦</span>
+                  <span class="related-collection-card__placeholder-badge">{{ col_default_title }}</span>
+                </div>
+              {%- endif -%}
+            </div>
+          </a>
+
+          <div class="related-collection-card__content">
+            <span class="related-collection-card__subtitle">{{ col_subtitle }}</span>
+            <h3 class="related-collection-card__title">
+              <a href="{{ col_url }}">
+                {%- if col_obj != blank and col_obj.title != blank -%}
+                  {{ col_obj.title | escape }}
+                {%- else -%}
+                  {{ col_default_title }}
+                {%- endif -%}
+              </a>
+            </h3>
+
+            <a href="{{ col_url }}" class="related-collection-card__link">
+              Explore Collection
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        {%- assign rendered_count = rendered_count | plus: 1 -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .related-collections {
+    padding-top: var(--rc-pt, 48px);
+    padding-bottom: var(--rc-pb, 64px);
+    background-color: var(--color-background, #FAF8F5);
+    border-top: 1px solid var(--color-border, #E5DFD7);
+  }
+
+  .related-collections__header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto clamp(2rem, 3.5vw, 2.75rem);
+  }
+
+  .related-collections__subheading {
+    display: inline-block;
+    font-family: var(--font-subheading--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent, #9C752B);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .related-collections__title {
+    font-family: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 500;
+    color: var(--color-primary, #3D2314);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .related-collections__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  @media screen and (max-width: 749px) {
+    .related-collections__grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+
+  .related-collection-card {
+    background-color: var(--color-surface, #FFFFFF);
+    border-radius: var(--radius-md, 8px);
+    border: 1px solid var(--color-border, #E5DFD7);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .related-collection-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(61, 35, 20, 0.08);
+  }
+
+  .related-collection-card__media-link {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .related-collection-card__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: var(--color-secondary, #EBE4DC);
+    overflow: hidden;
+  }
+
+  .related-collection-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .related-collection-card:hover .related-collection-card__image {
+    transform: scale(1.05);
+  }
+
+  .related-collection-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: radial-gradient(circle, #EDE6DC 0%, #E3D9CD 100%);
+  }
+
+  .related-collection-card__placeholder-icon {
+    font-size: 2rem;
+    color: var(--color-accent, #9C752B);
+    opacity: 0.6;
+  }
+
+  .related-collection-card__placeholder-badge {
+    font-family: var(--font-subheading--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted, #6B645C);
+    font-weight: 600;
+  }
+
+  .related-collection-card__content {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .related-collection-card__subtitle {
+    font-family: var(--font-subheading--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent, #9C752B);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  .related-collection-card__title {
+    font-family: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--color-text, #1E1B18);
+    margin: 0 0 0.875rem 0;
+    line-height: 1.25;
+  }
+
+  .related-collection-card__title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .related-collection-card__title a:hover {
+    color: var(--color-accent, #9C752B);
+  }
+
+  .related-collection-card__link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-primary, #3D2314);
+    text-decoration: none;
+    transition: gap 0.2s ease, color 0.2s ease;
+  }
+
+  .related-collection-card:hover .related-collection-card__link {
+    color: var(--color-accent, #9C752B);
+    gap: 0.55rem;
+  }
+
+  .related-collection-card__link:focus-visible {
+    outline: 2px solid var(--color-primary, #3D2314);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Related Collections",
+  "tag": "section",
+  "class": "section-related-collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Sacred Discoveries"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Explore More Sacred Collections"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 16,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 16,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "Related Collections"
+    }
+  ]
+}
+{% endschema %}

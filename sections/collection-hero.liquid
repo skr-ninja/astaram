@@ -1,0 +1,221 @@
+{%- comment -%}
+  Astram - Collection Hero Section
+  Renders breadcrumbs, collection title (H1), dynamic description, and optional hero media.
+{%- endcomment -%}
+
+<div
+  class="collection-hero text-{{ section.settings.text_alignment }}{% if section.settings.show_collection_image and collection.image != blank %} collection-hero--with-image{% endif %}"
+  style="--hero-pt: {{ section.settings.padding_top }}px; --hero-pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+    {%- if section.settings.show_breadcrumb -%}
+      {%- render 'breadcrumb' -%}
+    {%- endif -%}
+
+    <div class="collection-hero__inner">
+      <div class="collection-hero__text-content">
+        <h1 class="collection-hero__title">{{ collection.title | escape }}</h1>
+
+        {%- if collection.description != blank -%}
+          <div class="collection-hero__description rte">
+            {{ collection.description }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_collection_image and collection.image != blank -%}
+        <div class="collection-hero__image-container collection-hero__image-container--{{ section.settings.image_height }}">
+          {{
+            collection.image
+            | image_url: width: 1600
+            | image_tag:
+              loading: 'eager',
+              fetchpriority: 'high',
+              alt: collection.title,
+              class: 'collection-hero__image',
+              widths: '400, 600, 800, 1200, 1600',
+              sizes: '(max-width: 749px) 100vw, 50vw'
+          }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .collection-hero {
+    background-color: var(--color-background, #FAF8F5);
+    border-bottom: 1px solid var(--color-border, #E5DFD7);
+    padding-top: var(--hero-pt, 32px);
+    padding-bottom: var(--hero-pb, 32px);
+  }
+
+  .collection-hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .collection-hero--with-image .collection-hero__inner {
+    @media screen and (min-width: 750px) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+    }
+  }
+
+  .collection-hero__text-content {
+    max-width: 720px;
+  }
+
+  .text-center .collection-hero__text-content {
+    margin-inline: auto;
+  }
+
+  .text-center .breadcrumbs__list {
+    justify-content: center;
+  }
+
+  .collection-hero__title {
+    font-family: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--color-primary, #3D2314);
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.01em;
+  }
+
+  .collection-hero__description {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+    line-height: 1.6;
+    color: var(--color-muted, #6B645C);
+    margin: 0;
+  }
+
+  .collection-hero__description p {
+    margin: 0 0 0.5rem 0;
+  }
+
+  .collection-hero__description p:last-child {
+    margin-bottom: 0;
+  }
+
+  .collection-hero__image-container {
+    position: relative;
+    border-radius: var(--radius-md, 8px);
+    overflow: hidden;
+    background-color: var(--color-secondary, #EBE4DC);
+  }
+
+  .collection-hero__image-container--small {
+    height: 180px;
+    @media screen and (min-width: 750px) {
+      height: 240px;
+    }
+  }
+
+  .collection-hero__image-container--medium {
+    height: 240px;
+    @media screen and (min-width: 750px) {
+      height: 320px;
+    }
+  }
+
+  .collection-hero__image-container--natural {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .collection-hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collection Hero",
+  "tag": "section",
+  "class": "section-collection-hero",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show Breadcrumb",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "label": "Show Collection Image",
+      "default": true,
+      "info": "Displays the collection's featured image if one has been uploaded in Shopify Admin."
+    },
+    {
+      "type": "select",
+      "id": "image_height",
+      "label": "Image Height",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "natural",
+          "label": "Natural (16:9)"
+        }
+      ],
+      "default": "small"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Hero"
+    }
+  ]
+}
+{% endschema %}

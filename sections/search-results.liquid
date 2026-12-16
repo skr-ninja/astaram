@@ -1,0 +1,656 @@
+
+
+<script
+  src="{{ 'results-list.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+{% liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+%}
+
+{% render 'collection-wrapper-styles' %}
+
+<div
+  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+></div>
+
+<results-list
+  class="section product-grid-container spacing-style{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  style="--padding-block-start: {{ section.settings.padding-block-start }}px; --padding-block-end: {{ section.settings.padding-block-end }}px;"
+  section-id="{{ section.id }}"
+  infinite-scroll="{{ section.settings.enable_infinite_scroll }}"
+>
+  {% render 'skip-to-content-link', href: '#ResultsList', text: 'accessibility.skip_to_results_list' %}
+
+  <div
+    class="collection-wrapper grid gap-style"
+  >
+    {% assign products_per_page = 24 %}
+
+    {% if section.settings.enable_infinite_scroll == false %}
+      {% assign products_per_page = section.settings.products_per_page %}
+    {% endif %}
+
+    {% paginate search.results by products_per_page %}
+      {% if search.performed and search.results_count > 0 %}
+        {% content_for 'block', type: 'filters', id: 'filters', results: search, results_size: search.results_count %}
+        {% assign products = search.results | where: 'object_type', 'product' %}
+
+        {% capture children %}
+          {% for product in products %}
+            <li
+              id="{{ section.id }}-{{ product.id }}"
+              class="product-grid__item product-grid__item--{{ forloop.index0 }}"
+              data-page="{{ paginate.current_page }}"
+              data-product-id="{{ product.id }}"
+              ref="cards[]"
+            >
+              {%- if section.settings.card_style == 'standard' -%}
+                {% content_for 'block',
+                  type: '_product-card',
+                  id: 'product-card',
+                  closest.product: product,
+                  product_view_context: 'search'
+                %}
+              {%- else -%}
+                {%- liquid
+                  assign img_loading = 'lazy'
+                  assign img_fetchpriority = 'auto'
+                  if forloop.index <= 4
+                    assign img_loading = 'eager'
+                    assign img_fetchpriority = 'high'
+                  endif
+                -%}
+                {% render 'spiritual-product-card',
+                  product: product,
+                  loading: img_loading,
+                  fetchpriority: img_fetchpriority,
+                  show_secondary_image: section.settings.show_secondary_image_on_hover
+                %}
+              {%- endif -%}
+            </li>
+          {% endfor %}
+        {% endcapture %}
+
+        {% assign title = 'content.search_results' | t %}
+        {% render 'product-grid',
+          section: section,
+          children: children,
+          products: products,
+          paginate: paginate,
+          enable_infinite_scroll: section.settings.enable_infinite_scroll,
+          title: title
+        %}
+      {% elsif search.performed and search.results_count == 0 %}
+        <div class="search-empty-state">
+          <div class="search-empty-state__inner">
+            <span class="search-empty-state__icon" aria-hidden="true">🔍</span>
+            <h2 class="search-empty-state__heading">
+              {{ settings.no_results_heading | default: 'No sacred items found' }}
+              {% if search.terms != blank %}
+                for &ldquo;{{ search.terms | escape }}&rdquo;
+              {% endif %}
+            </h2>
+            <p class="search-empty-state__text">
+              {{ settings.no_results_subheading | default: 'We could not find anything matching your search. Try checking your spelling, using broader terms (such as “Rudraksha” or “Karungali”), or explore our sacred collections below.' }}
+            </p>
+
+            <div class="search-empty-state__popular">
+              <span class="search-empty-state__popular-label">Popular Searches:</span>
+              <div class="search-empty-state__pills">
+                <a href="{{ routes.search_url }}?q=Rudraksha" class="search-pill">Rudraksha</a>
+                <a href="{{ routes.search_url }}?q=Karungali" class="search-pill">Karungali</a>
+                <a href="{{ routes.search_url }}?q=Gemstone" class="search-pill">Gemstone Bracelets</a>
+                <a href="{{ routes.search_url }}?q=Jewellery" class="search-pill">Spiritual Jewellery</a>
+              </div>
+            </div>
+
+            <div class="search-empty-state__collections">
+              <h3 class="search-empty-state__collections-title">Explore Sacred Collections</h3>
+              <div class="search-empty-state__cards-grid">
+                <a href="{{ routes.collections_url }}/rudraksha" class="search-collection-card">
+                  <span class="search-collection-card__icon" aria-hidden="true">📿</span>
+                  <strong class="search-collection-card__title">Rudraksha</strong>
+                  <span class="search-collection-card__desc">Himalayan beads, lab certified</span>
+                  <span class="search-collection-card__arrow">Explore &rarr;</span>
+                </a>
+                <a href="{{ routes.collections_url }}/karungali" class="search-collection-card">
+                  <span class="search-collection-card__icon" aria-hidden="true">🪵</span>
+                  <strong class="search-collection-card__title">Karungali</strong>
+                  <span class="search-collection-card__desc">Sacred ebony wood malas &amp; kadas</span>
+                  <span class="search-collection-card__arrow">Explore &rarr;</span>
+                </a>
+                <a href="{{ routes.collections_url }}/gemstone-bracelets" class="search-collection-card">
+                  <span class="search-collection-card__icon" aria-hidden="true">💎</span>
+                  <strong class="search-collection-card__title">Gemstones</strong>
+                  <span class="search-collection-card__desc">Natural gemstone crystals</span>
+                  <span class="search-collection-card__arrow">Explore &rarr;</span>
+                </a>
+                <a href="{{ routes.collections_url }}/spiritual-jewellery" class="search-collection-card">
+                  <span class="search-collection-card__icon" aria-hidden="true">✨</span>
+                  <strong class="search-collection-card__title">Spiritual Jewellery</strong>
+                  <span class="search-collection-card__desc">925 silver &amp; sacred pendants</span>
+                  <span class="search-collection-card__arrow">Explore &rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="search-empty-state__consultation">
+              <p class="search-empty-state__consultation-text">Need help finding the right sacred item for your practice or intention?</p>
+              {%- assign whatsapp_num = section.settings.whatsapp_number | default: '' -%}
+              {%- if whatsapp_num != blank -%}
+                <a
+                  href="https://wa.me/{{ whatsapp_num | remove: '+' | remove: ' ' | remove: '-' }}?text={{ 'Hello, I was searching for ' | append: search.terms | url_encode }}%20and%20need%20assistance%20choosing%20the%20right%20sacred%20item."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="search-empty-state__whatsapp-btn"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.35.49 1.199.533 1.286.044.087.073.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.353.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.203c.044.072.044.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.112.551 4.095 1.516 5.823l-1.616 5.903 6.059-1.589c1.665.912 3.568 1.435 5.597 1.435 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+                  </svg>
+                  <span>Consult on WhatsApp</span>
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {% else %}
+        {% comment %} Direct visit to /search without search query {% endcomment %}
+        <div class="search-empty-state search-empty-state--initial">
+          <div class="search-empty-state__inner">
+            <h2 class="search-empty-state__heading">Explore Our Sacred Collections</h2>
+            <p class="search-empty-state__text">Search our authentic spiritual artifacts, rudraksha, and gemstone jewellery.</p>
+            
+            <div class="search-empty-state__popular">
+              <span class="search-empty-state__popular-label">Popular Searches:</span>
+              <div class="search-empty-state__pills">
+                <a href="{{ routes.search_url }}?q=Rudraksha" class="search-pill">Rudraksha</a>
+                <a href="{{ routes.search_url }}?q=Karungali" class="search-pill">Karungali</a>
+                <a href="{{ routes.search_url }}?q=Gemstone" class="search-pill">Gemstone Bracelets</a>
+                <a href="{{ routes.search_url }}?q=Jewellery" class="search-pill">Spiritual Jewellery</a>
+              </div>
+            </div>
+
+            <div class="search-empty-state__collections">
+              <h3 class="search-empty-state__collections-title">Our Sacred Collections</h3>
+              <div class="search-empty-state__cards-grid">
+                <a href="{{ routes.collections_url }}/rudraksha" class="search-collection-card">
+                  <span class="search-collection-card__icon" aria-hidden="true">📿</span>
+                  <strong class="search-collection-card__title">Rudraksha</strong>
+                  <span class="search-collection-card__desc">Himalayan beads, lab certified</span>
+                  <span class="search-collection-card__arrow">Explore &rarr;</span>
+                </a>
+                <a href="{{ routes.collections_url }}/karungali" class="search-collection-card">
+                  <span class="search-collection-card__icon" aria-hidden="true">🪵</span>
+                  <strong class="search-collection-card__title">Karungali</strong>
+                  <span class="search-collection-card__desc">Sacred ebony wood malas &amp; kadas</span>
+                  <span class="search-collection-card__arrow">Explore &rarr;</span>
+                </a>
+                <a href="{{ routes.collections_url }}/gemstone-bracelets" class="search-collection-card">
+                  <span class="search-collection-card__icon" aria-hidden="true">💎</span>
+                  <strong class="search-collection-card__title">Gemstones</strong>
+                  <span class="search-collection-card__desc">Natural gemstone crystals</span>
+                  <span class="search-collection-card__arrow">Explore &rarr;</span>
+                </a>
+                <a href="{{ routes.collections_url }}/spiritual-jewellery" class="search-collection-card">
+                  <span class="search-collection-card__icon" aria-hidden="true">✨</span>
+                  <strong class="search-collection-card__title">Spiritual Jewellery</strong>
+                  <span class="search-collection-card__desc">925 silver &amp; sacred pendants</span>
+                  <span class="search-collection-card__arrow">Explore &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    {% endpaginate %}
+
+    {% if search.performed and search.results_count > 0 and section.settings.show_explore_collections %}
+      <div class="search-explore-collections">
+        <h3 class="search-explore-collections__title">{{ section.settings.explore_heading | default: 'Explore More Sacred Collections' }}</h3>
+        <div class="search-explore-collections__grid">
+          <a href="{{ routes.collections_url }}/rudraksha" class="search-collection-card">
+            <span class="search-collection-card__icon" aria-hidden="true">📿</span>
+            <strong class="search-collection-card__title">Rudraksha</strong>
+            <span class="search-collection-card__desc">Himalayan beads, lab certified</span>
+          </a>
+          <a href="{{ routes.collections_url }}/karungali" class="search-collection-card">
+            <span class="search-collection-card__icon" aria-hidden="true">🪵</span>
+            <strong class="search-collection-card__title">Karungali</strong>
+            <span class="search-collection-card__desc">Sacred ebony wood malas &amp; kadas</span>
+          </a>
+          <a href="{{ routes.collections_url }}/gemstone-bracelets" class="search-collection-card">
+            <span class="search-collection-card__icon" aria-hidden="true">💎</span>
+            <strong class="search-collection-card__title">Gemstones</strong>
+            <span class="search-collection-card__desc">Natural gemstone crystals</span>
+          </a>
+          <a href="{{ routes.collections_url }}/spiritual-jewellery" class="search-collection-card">
+            <span class="search-collection-card__icon" aria-hidden="true">✨</span>
+            <strong class="search-collection-card__title">Spiritual Jewellery</strong>
+            <span class="search-collection-card__desc">925 silver &amp; sacred pendants</span>
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</results-list>
+
+<style>
+  .search-empty-state {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+  .search-empty-state__inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .search-empty-state__icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .search-empty-state__heading {
+    font-family: var(--font-heading--family, 'Cinzel', serif);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 500;
+    color: var(--color-primary, #3D2314);
+    margin: 0 0 0.75rem;
+    line-height: 1.3;
+  }
+  .search-empty-state__text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-muted, #6B645C);
+    max-width: 580px;
+    margin: 0 0 2rem;
+  }
+  .search-empty-state__popular {
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .search-empty-state__popular-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-muted, #6B645C);
+  }
+  .search-empty-state__pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+  .search-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1.125rem;
+    background-color: var(--color-background-secondary, #F9F6F0);
+    border: 1px solid var(--color-border, #E5DFD7);
+    border-radius: 9999px;
+    color: var(--color-primary, #3D2314);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .search-pill:hover {
+    background-color: var(--color-primary, #3D2314);
+    color: #FFFFFF;
+    border-color: var(--color-primary, #3D2314);
+  }
+  .search-empty-state__collections {
+    width: 100%;
+    margin-top: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .search-empty-state__collections-title,
+  .search-explore-collections__title {
+    font-family: var(--font-heading--family, 'Cinzel', serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-primary, #3D2314);
+    margin: 0 0 1.5rem;
+    text-align: center;
+  }
+  .search-empty-state__cards-grid,
+  .search-explore-collections__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    width: 100%;
+  }
+  @media screen and (max-width: 989px) {
+    .search-empty-state__cards-grid,
+    .search-explore-collections__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+  }
+  @media screen and (max-width: 480px) {
+    .search-empty-state__cards-grid,
+    .search-explore-collections__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .search-collection-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem 1.25rem;
+    background: #FFFFFF;
+    border: 1px solid var(--color-border, #E5DFD7);
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    min-height: 44px;
+  }
+  .search-collection-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(61, 35, 20, 0.08);
+    border-color: var(--color-accent, #C27D38);
+  }
+  .search-collection-card__icon {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .search-collection-card__title {
+    font-family: var(--font-heading--family, 'Cinzel', serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary, #3D2314);
+    margin-bottom: 0.35rem;
+  }
+  .search-collection-card__desc {
+    font-size: 0.8125rem;
+    color: var(--color-muted, #6B645C);
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+  }
+  .search-collection-card__arrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-accent, #C27D38);
+    margin-top: auto;
+  }
+  .search-empty-state__consultation {
+    padding: 1.25rem 1.75rem;
+    background: var(--color-background-secondary, #F9F6F0);
+    border: 1px dashed var(--color-border, #E5DFD7);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .search-empty-state__consultation-text {
+    font-size: 0.875rem;
+    color: var(--color-muted, #6B645C);
+    margin: 0;
+  }
+  .search-empty-state__whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    background-color: #25D366;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+    min-height: 44px;
+  }
+  .search-empty-state__whatsapp-btn:hover {
+    opacity: 0.9;
+  }
+  .search-explore-collections {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-border, #E5DFD7);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "t:names.search_results",
+  "settings": [
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Product Card Style",
+      "options": [
+        {
+          "value": "spiritual",
+          "label": "Astram Spiritual Card"
+        },
+        {
+          "value": "standard",
+          "label": "Theme Standard Card"
+        }
+      ],
+      "default": "spiritual"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image_on_hover",
+      "label": "Show second image on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_explore_collections",
+      "label": "Show explore collections strip",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "explore_heading",
+      "label": "Explore collections heading",
+      "default": "Explore More Sacred Collections"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp Number (for no-results consultation)",
+      "info": "Include country code, e.g. 919876543210. Leave blank to hide the WhatsApp button."
+    },
+    {
+      "type": "paragraph",
+      "content": "t:content.edit_empty_state_collection_in_theme_settings"
+    },
+    {
+      "type": "select",
+      "id": "layout_type",
+      "label": "t:settings.type",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:options.grid"
+        },
+        {
+          "value": "organic",
+          "label": "t:options.editorial"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "product_card_size",
+      "label": "t:settings.card_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:options.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.large"
+        },
+        {
+          "value": "extra-large",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "medium",
+      "visible_if": "{{ section.settings.layout_type == 'grid' }}"
+    },
+    {
+      "type": "select",
+      "id": "mobile_product_card_size",
+      "label": "t:settings.mobile_card_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:options.small"
+        },
+        {
+          "value": "large",
+          "label": "t:options.large"
+        }
+      ],
+      "default": "small"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_infinite_scroll",
+      "label": "t:settings.auto_load_products",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:settings.products_per_page",
+      "min": 8,
+      "max": 36,
+      "step": 4,
+      "default": 24,
+      "visible_if": "{{ section.settings.enable_infinite_scroll == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "select",
+      "id": "product_grid_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "centered",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        }
+      ],
+      "default": "centered"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width_on_mobile",
+      "label": "t:settings.full_width_on_mobile",
+      "default": true,
+      "visible_if": "{{ section.settings.product_grid_width != 'full-width' }}"
+    },
+    {
+      "type": "range",
+      "id": "columns_gap_horizontal",
+      "label": "t:settings.horizontal_gap",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "columns_gap_vertical",
+      "label": "t:settings.vertical_gap",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:content.section_layout"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "placeholder": "t:settings.default"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "presets": []
+}
+{% endschema %}

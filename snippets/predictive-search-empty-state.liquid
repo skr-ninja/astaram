@@ -1,0 +1,101 @@
+{% doc %}
+  Renders the predictive search empty state
+
+  @param {number} shadow_opacity - shadow opacity for the empty state container shadow
+  @param {string} products_test_id - a playwright test id, used to differentiate empty state from 'real' search results
+  @param {boolean} [load_empty_state] - Load the empty state or not
+
+  @example
+  {% render 'predictive-search-empty-state', shadow_opacity: 0.1, products_test_id: 'empty-state' %}
+{% enddoc %}
+
+<div
+  id="predictive-search-results"
+  class="predictive-search-dropdown"
+  role="listbox"
+  aria-expanded="true"
+  style="--color-shadow: rgb(var(--color-foreground-rgb) / {{ shadow_opacity }});"
+>
+  {% if load_empty_state %}
+    <div class="predictive-search-results__inner">
+      <div class="predictive-search__popular">
+        <span class="predictive-search__popular-label">Popular Searches</span>
+        <div class="predictive-search__popular-pills">
+          {%- assign default_suggestions = 'Rudraksha, Karungali, Gemstones, Jewellery' -%}
+          {%- assign suggestion_list = settings.popular_searches | default: default_suggestions | split: ',' -%}
+          {%- for suggestion in suggestion_list -%}
+            {%- assign s_clean = suggestion | strip -%}
+            {%- if s_clean != blank -%}
+              <a href="{{ routes.search_url }}?q={{ s_clean | url_encode }}" class="predictive-search__popular-pill">
+                {{ s_clean }}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {% liquid
+        assign collection = settings.empty_state_collection | default: collections.all
+        assign default_title = 'content.search_results_resource_products' | t
+        assign title = settings.empty_state_collection.title | default: default_title
+      %}
+      {% paginate collection.products by 4 %}
+        {% assign products = collection.products %}
+        {% comment %} Only show products section if there are products to display {% endcomment %}
+        {% if products.size > 0 %}
+          {% render 'predictive-search-products-list',
+            products_test_id: products_test_id,
+            title: title,
+            products: products,
+            limit: 4
+          %}
+        {% else %}
+          <div class="predictive-search-results__no-results">
+            <p>{{ 'content.no_products_found' | t }}</p>
+          </div>
+        {% endif %}
+      {% endpaginate %}
+    </div>
+  {% endif %}
+</div>
+
+<style>
+  .predictive-search__popular {
+    padding: 1rem 1.25rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--color-border, #E5DFD7);
+    margin-bottom: 0.5rem;
+  }
+  .predictive-search__popular-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-muted, #6B645C);
+  }
+  .predictive-search__popular-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .predictive-search__popular-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0.35rem 0.85rem;
+    background: var(--color-background-secondary, #F9F6F0);
+    border: 1px solid var(--color-border, #E5DFD7);
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    color: var(--color-primary, #3D2314);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .predictive-search__popular-pill:hover {
+    background: var(--color-primary, #3D2314);
+    color: #FFFFFF;
+    border-color: var(--color-primary, #3D2314);
+  }
+</style>

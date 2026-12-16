@@ -1,0 +1,280 @@
+{% comment %}
+  Astram - Why Shop With Us Section
+  Showcases verifiable business advantages without fabricated ratings or fake counters.
+{% endcomment %}
+
+<div class="about-why-us section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width about-why-us__container">
+    <div class="about-why-us__header text-center">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="about-why-us__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="about-why-us__title">{{ section.settings.heading | default: 'Why Shop With Us' }}</h2>
+      {%- if section.settings.subheading != blank -%}
+        <p class="about-why-us__subheading">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="about-why-us__grid">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div class="about-why-us__card" {{ block.shopify_attributes }}>
+            <div class="about-why-us__icon-box" aria-hidden="true">
+              <span>{{ block.settings.icon | default: '✦' }}</span>
+            </div>
+            <h3 class="about-why-us__card-title">{{ block.settings.title }}</h3>
+            <p class="about-why-us__card-desc">{{ block.settings.description }}</p>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <div class="about-why-us__card">
+          <div class="about-why-us__icon-box"><span>🔍</span></div>
+          <h3 class="about-why-us__card-title">Clear Product Information</h3>
+          <p class="about-why-us__card-desc">Honest descriptions with exact dimensions, bead diameters, weight, and care guidance on every item.</p>
+        </div>
+        <div class="about-why-us__card">
+          <div class="about-why-us__icon-box"><span>🔒</span></div>
+          <h3 class="about-why-us__card-title">Secure Shopify Checkout</h3>
+          <p class="about-why-us__card-desc">Every transaction is processed through Shopify's world-class encrypted payment network for total peace of mind.</p>
+        </div>
+        <div class="about-why-us__card">
+          <div class="about-why-us__icon-box"><span>🚚</span></div>
+          <h3 class="about-why-us__card-title">Insured Express Transit</h3>
+          <p class="about-why-us__card-desc">Orders are carefully packed and dispatched with leading domestic carriers with real-time end-to-end tracking.</p>
+        </div>
+        <div class="about-why-us__card">
+          <div class="about-why-us__icon-box"><span>💬</span></div>
+          <h3 class="about-why-us__card-title">Personal Assistance</h3>
+          <p class="about-why-us__card-desc">Reach our team directly via WhatsApp or email whenever you need guidance selecting a sacred item.</p>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .section-{{ section.id }} {
+    padding-top: var(--padding-top, 56px);
+    padding-bottom: var(--padding-bottom, 64px);
+    background-color: {{ section.settings.background_color | default: 'var(--color-background-primary, #FDFBF7)' }};
+  }
+
+  .about-why-us__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .about-why-us__header {
+    max-width: 680px;
+    margin: 0 auto 3rem;
+  }
+
+  .about-why-us__eyebrow {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent, #C27D38);
+    margin-bottom: 0.75rem;
+  }
+
+  .about-why-us__title {
+    font-family: var(--font-heading--family, 'Cinzel', serif);
+    font-size: clamp(1.75rem, 3vw, 2.375rem);
+    font-weight: 500;
+    color: var(--color-primary, #3D2314);
+    margin: 0 0 0.75rem;
+  }
+
+  .about-why-us__subheading {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-muted, #6B645C);
+    margin: 0;
+  }
+
+  .about-why-us__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .about-why-us__card {
+    background: #FFFFFF;
+    border: 1px solid var(--color-border, #E5DFD7);
+    border-radius: 8px;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .about-why-us__card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(61, 35, 20, 0.06);
+    border-color: var(--color-accent, #C27D38);
+  }
+
+  .about-why-us__icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-background-secondary, #F9F6F0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-why-us__card-title {
+    font-family: var(--font-heading--family, 'Cinzel', serif);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-primary, #3D2314);
+    margin: 0 0 0.5rem;
+  }
+
+  .about-why-us__card-desc {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-muted, #6B645C);
+    margin: 0;
+  }
+
+  @media screen and (max-width: 989px) {
+    .about-why-us__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .about-why-us__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Why Shop With Us",
+  "tag": "section",
+  "class": "section-about-why-us",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Honest Value"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Shop With Us"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Genuine business standards designed to make your spiritual purchasing experience calm and secure."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust_pillar",
+      "name": "Trust Pillar",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Emoji / Icon",
+          "default": "✦"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Advantage Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Honest explanation of this business advantage."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why Shop With Us",
+      "blocks": [
+        {
+          "type": "trust_pillar",
+          "settings": {
+            "icon": "🔍",
+            "title": "Clear Product Information",
+            "description": "Honest descriptions with exact dimensions, bead diameters, weight, and care guidance on every item."
+          }
+        },
+        {
+          "type": "trust_pillar",
+          "settings": {
+            "icon": "🔒",
+            "title": "Secure Shopify Checkout",
+            "description": "Every transaction is processed through Shopify's world-class encrypted payment network for total peace of mind."
+          }
+        },
+        {
+          "type": "trust_pillar",
+          "settings": {
+            "icon": "🚚",
+            "title": "Insured Express Transit",
+            "description": "Orders are carefully packed and dispatched with leading domestic carriers with real-time end-to-end tracking."
+          }
+        },
+        {
+          "type": "trust_pillar",
+          "settings": {
+            "icon": "💬",
+            "title": "Personal Assistance",
+            "description": "Reach our team directly via WhatsApp or email whenever you need guidance selecting a sacred item."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

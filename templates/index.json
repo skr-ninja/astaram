@@ -1,0 +1,260 @@
+{
+  "sections": {
+    "hero": {
+      "type": "spiritual-hero",
+      "settings": {
+        "subheading": "Sacred Traditions • Timeless Mindfulness",
+        "heading": "Bring Sacred Traditions Into Everyday Life",
+        "text": "Thoughtfully selected spiritual products for everyday wear, gifting and traditional practices.",
+        "button_label_1": "Shop Collection",
+        "button_link_1": "/collections/all",
+        "button_label_2": "Explore Best Sellers",
+        "button_link_2": "/collections/best-sellers",
+        "text_alignment": "left",
+        "section_width": "full-width",
+        "overlay_opacity": 35
+      }
+    },
+    "categories": {
+      "type": "shop-by-category",
+      "blocks": {
+        "cat_rudraksha": {
+          "type": "category_card",
+          "settings": {
+            "title": "Rudraksha",
+            "description": "Authentic beads for clarity, meditation & grounding.",
+            "link": "/collections/rudraksha",
+            "cta_text": "Explore Collection"
+          }
+        },
+        "cat_karungali": {
+          "type": "category_card",
+          "settings": {
+            "title": "Karungali",
+            "description": "Dense ebony wood for positive aura & negative shielding.",
+            "link": "/collections/karungali",
+            "cta_text": "Explore Collection"
+          }
+        },
+        "cat_gemstones": {
+          "type": "category_card",
+          "settings": {
+            "title": "Gemstone Bracelets",
+            "description": "Natural energized crystals balanced for planetary harmony.",
+            "link": "/collections/gemstone-bracelets",
+            "cta_text": "Explore Collection"
+          }
+        },
+        "cat_jewellery": {
+          "type": "category_card",
+          "settings": {
+            "title": "Spiritual Jewellery",
+            "description": "Pure silver amulets, sacred lockets, and yantras.",
+            "link": "/collections/spiritual-jewellery",
+            "cta_text": "Explore Collection"
+          }
+        }
+      },
+      "block_order": [
+        "cat_rudraksha",
+        "cat_karungali",
+        "cat_gemstones",
+        "cat_jewellery"
+      ],
+      "settings": {
+        "subheading": "Sacred Collections",
+        "heading": "Explore Sacred Categories"
+      }
+    },
+    "best_sellers": {
+      "type": "curated-best-sellers",
+      "settings": {
+        "subheading": "Curated Essentials",
+        "heading": "Most Revered Sacred Creations",
+        "products_to_show": 4,
+        "show_view_all": true,
+        "view_all_label": "Explore All Best Sellers"
+      }
+    },
+    "trust_section": {
+      "type": "trust-pillars",
+      "blocks": {
+        "trust_1": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "quality",
+            "title": "Quality Checked",
+            "description": "100% Lab Tested & Certified"
+          }
+        },
+        "trust_2": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "secure",
+            "title": "Secure Payments",
+            "description": "256-Bit Encrypted Checkout"
+          }
+        },
+        "trust_3": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "shipping",
+            "title": "Fast Shipping",
+            "description": "Carefully dispatched in 24h"
+          }
+        },
+        "trust_4": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "returns",
+            "title": "Easy Returns",
+            "description": "7-Day Doorstep Guarantee"
+          }
+        },
+        "trust_5": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "support",
+            "title": "Customer Support",
+            "description": "WhatsApp & Email Guidance"
+          }
+        },
+        "trust_6": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "transparent",
+            "title": "Transparent Info",
+            "description": "Ethically Sourced & Consecrated"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "trust_5",
+        "trust_6"
+      ],
+      "settings": {
+        "heading": ""
+      }
+    },
+    "featured_product": {
+      "type": "featured-product-split",
+      "settings": {
+        "subheading": "Sacred Spotlight",
+        "title": "Original Siddh Panchamukhi Rudraksha Mala (108 Beads)",
+        "description": "Harvested from mature old-growth trees in the Himalayan foothills. Consecrated with traditional Vedic mantras and purified with Ganga jal prior to dispatch.",
+        "cta_text": "Add To Cart"
+      }
+    },
+    "learn_before_buy": {
+      "type": "learn-before-you-buy",
+      "blocks": {
+        "guide_1": {
+          "type": "guide_card",
+          "settings": {
+            "tag": "Rudraksha Guide",
+            "title": "How to Identify Genuine Rudraksha Beads",
+            "excerpt": "Key visual cues, water flotation tests, and lab certification criteria to verify natural beads.",
+            "read_time": "5 min read",
+            "custom_link": "/blogs/guides/rudraksha-guide"
+          }
+        },
+        "guide_2": {
+          "type": "guide_card",
+          "settings": {
+            "tag": "Karungali Guide",
+            "title": "Karungali (Ebony) Wood: History, Care & Traditional Significance",
+            "excerpt": "Learn about the cultural history of Karungali sacred ebony wood and how to care for your beads and accessories.",
+            "read_time": "4 min read",
+            "custom_link": "/blogs/guides/karungali-guide"
+          }
+        },
+        "guide_3": {
+          "type": "guide_card",
+          "settings": {
+            "tag": "Spiritual Bracelet Guide",
+            "title": "Choosing the Right Gemstone for Your Daily Practice",
+            "excerpt": "A mindful guide to selecting natural stones aligned with your intention, tradition, and daily wear preferences.",
+            "read_time": "6 min read",
+            "custom_link": "/blogs/guides/gemstone-guide"
+          }
+        }
+      },
+      "block_order": [
+        "guide_1",
+        "guide_2",
+        "guide_3"
+      ],
+      "settings": {
+        "subheading": "Knowledge & Sacred Traditions",
+        "heading": "Learn Before You Buy"
+      }
+    },
+    "customer_reviews": {
+      "type": "customer-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "review_text": "The 5-mukhi Rudraksha mala has a distinct authentic texture and weight. It arrived beautifully packaged with the lab certificate and ganga jal vial. Pure reverence.",
+            "author_name": "Rajesh V.",
+            "author_city": "Bengaluru",
+            "verified": true,
+            "product_purchased": "5-Mukhi Himalayan Rudraksha Mala"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "review_text": "The Karungali Kada has a dense, natural ebony finish. You can immediately feel the grounding presence. The customer service on WhatsApp was exceptionally knowledgeable.",
+            "author_name": "Suresh M.",
+            "author_city": "Chennai",
+            "verified": true,
+            "product_purchased": "Siddh Karungali Kada"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "review_text": "Beautiful amethyst and rudraksha bracelet. It feels very calm on the wrist during meditation. Highly recommend Astram for genuine spiritual artefacts.",
+            "author_name": "Pooja S.",
+            "author_city": "Mumbai",
+            "verified": true,
+            "product_purchased": "Natural Amethyst Calm Bracelet"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "subheading": "Authentic Experiences",
+        "heading": "Experiences of Calm & Reverence"
+      }
+    },
+    "newsletter": {
+      "type": "spiritual-newsletter",
+      "settings": {
+        "subheading": "Inner Circle",
+        "heading": "Stay Connected",
+        "text": "Get product updates, spiritual guides and special offers.",
+        "button_label": "Subscribe"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "categories",
+    "best_sellers",
+    "trust_section",
+    "featured_product",
+    "learn_before_buy",
+    "customer_reviews",
+    "newsletter"
+  ]
+}

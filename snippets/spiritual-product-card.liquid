@@ -1,0 +1,384 @@
+{%- doc -%}
+  Astram - Spiritual Product Card Component
+  Rendered in product grids, collections, and featured sections.
+  Includes 4:5 ratio image, secondary image hover, verified ratings only,
+  price, compare-at price, discount badge, wishlist trigger, and intelligent Quick Add.
+
+  @param {object} product - The product to render
+  @param {string} [loading] - Image loading strategy ('lazy' | 'eager')
+  @param {string} [fetchpriority] - Image fetch priority ('auto' | 'high')
+  @param {boolean} [show_secondary_image] - Whether to show second image on hover
+{%- enddoc -%}
+
+{%- liquid
+  assign card_loading = loading | default: 'lazy'
+  assign card_fetchpriority = fetchpriority | default: 'auto'
+  assign show_secondary = show_secondary_image | default: true
+  assign has_discount = false
+  if product.compare_at_price > product.price
+    assign has_discount = true
+    assign discount_amount = product.compare_at_price | minus: product.price
+  endif
+-%}
+
+<div class="spiritual-card" data-product-id="{{ product.id }}">
+  <div class="spiritual-card__media-wrapper">
+    {%- if has_discount -%}
+      <span class="spiritual-card__badge spiritual-card__badge--discount">
+        Save {{ discount_amount | money_without_trailing_zeros }}
+      </span>
+    {%- endif -%}
+
+    <button
+      type="button"
+      class="spiritual-card__wishlist-btn"
+      aria-label="Add {{ product.title | escape }} to Wishlist"
+      data-wishlist-trigger="{{ product.id }}"
+      title="Save for later"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+    </button>
+
+    <a href="{{ product.url }}" class="spiritual-card__image-link" tabindex="-1">
+      {%- if product.featured_image != blank -%}
+        {{
+          product.featured_image
+          | image_url: width: 800
+          | image_tag:
+            loading: card_loading,
+            fetchpriority: card_fetchpriority,
+            alt: product.title,
+            class: 'spiritual-card__image spiritual-card__image--primary',
+            widths: '240, 360, 480, 600, 800',
+            sizes: '(max-width: 749px) 50vw, (max-width: 989px) 33vw, 25vw'
+        }}
+        {%- if show_secondary and product.images.size > 1 and product.images[1] != blank -%}
+          {{
+            product.images[1]
+            | image_url: width: 800
+            | image_tag:
+              loading: 'lazy',
+              alt: product.title,
+              class: 'spiritual-card__image spiritual-card__image--secondary',
+              widths: '240, 360, 480, 600, 800',
+              sizes: '(max-width: 749px) 50vw, (max-width: 989px) 33vw, 25vw'
+          }}
+        {%- endif -%}
+      {%- else -%}
+        <div class="spiritual-card__placeholder">
+          <span class="spiritual-card__placeholder-icon">✦</span>
+        </div>
+      {%- endif -%}
+    </a>
+  </div>
+
+  <div class="spiritual-card__content">
+    {%- comment -%}
+      Zero Fake Ratings: Render stars and rating text ONLY when real verified review data exists
+    {%- endcomment -%}
+    {%- if product.metafields.reviews.rating.value != blank -%}
+      <div class="spiritual-card__rating">
+        <span class="spiritual-card__stars" aria-hidden="true">★★★★★</span>
+        <span class="spiritual-card__rating-text">
+          {{ product.metafields.reviews.rating.value }}
+          {%- if product.metafields.reviews.rating_count.value != blank -%}
+            ({{ product.metafields.reviews.rating_count.value }})
+          {%- endif -%}
+        </span>
+      </div>
+    {%- endif -%}
+
+    <h3 class="spiritual-card__title">
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
+    </h3>
+
+    <div class="spiritual-card__price-row">
+      <span class="spiritual-card__price">{{ product.price | money }}</span>
+      {%- if has_discount -%}
+        <span class="spiritual-card__compare-price">{{ product.compare_at_price | money }}</span>
+      {%- endif -%}
+    </div>
+
+    {%- if product.available -%}
+      {%- if product.has_only_default_variant -%}
+        {%- form 'product', product, id: nil, class: 'spiritual-card__quick-add-form' -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button
+            type="submit"
+            class="spiritual-card__quick-add-btn"
+            aria-label="Add {{ product.title | escape }} to Cart"
+          >
+            + Quick Add
+          </button>
+        {%- endform -%}
+      {%- else -%}
+        <a
+          href="{{ product.url }}"
+          class="spiritual-card__quick-add-btn spiritual-card__quick-add-btn--options"
+          aria-label="Select options for {{ product.title | escape }}"
+        >
+          Select Options
+        </a>
+      {%- endif -%}
+    {%- else -%}
+      <button type="button" class="spiritual-card__quick-add-btn" disabled>
+        Sold Out
+      </button>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  .spiritual-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface, #FFFFFF);
+    border-radius: var(--radius-md, 8px);
+    overflow: hidden;
+    position: relative;
+    height: 100%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .spiritual-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(61, 35, 20, 0.08);
+  }
+
+  .spiritual-card__media-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: var(--color-secondary, #EBE4DC);
+    overflow: hidden;
+  }
+
+  .spiritual-card__image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .spiritual-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease, opacity 0.3s ease;
+  }
+
+  .spiritual-card__image--secondary {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+
+  .spiritual-card:hover .spiritual-card__image--primary {
+    transform: scale(1.04);
+  }
+
+  .spiritual-card:hover .spiritual-card__image--secondary {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  .spiritual-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #EDE6DC 0%, #E3D9CD 100%);
+  }
+
+  .spiritual-card__placeholder-icon {
+    font-size: 2.25rem;
+    color: var(--color-accent, #9C752B);
+    opacity: 0.5;
+  }
+
+  .spiritual-card__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .spiritual-card__badge--discount {
+    background-color: var(--color-accent, #9C752B);
+    color: #FAF8F5;
+  }
+
+  .spiritual-card__wishlist-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(4px);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary, #3D2314);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .spiritual-card__wishlist-btn:hover {
+    background-color: #FFFFFF;
+    transform: scale(1.1);
+  }
+
+  .spiritual-card__content {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  @media screen and (max-width: 359px) {
+    .spiritual-card__content {
+      padding: 0.625rem;
+    }
+  }
+
+  .spiritual-card__rating {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .spiritual-card__stars {
+    color: var(--color-accent, #9C752B);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .spiritual-card__rating-text {
+    font-size: 0.75rem;
+    color: var(--color-muted, #6B645C);
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+  }
+
+  .spiritual-card__title {
+    font-family: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text, #1E1B18);
+    margin: 0 0 0.5rem 0;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media screen and (max-width: 359px) {
+    .spiritual-card__title {
+      font-size: 0.875rem;
+    }
+  }
+
+  .spiritual-card__title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .spiritual-card__title a:hover {
+    color: var(--color-accent, #9C752B);
+  }
+
+  .spiritual-card__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .spiritual-card__price {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-primary, #3D2314);
+  }
+
+  @media screen and (max-width: 359px) {
+    .spiritual-card__price {
+      font-size: 0.875rem;
+    }
+  }
+
+  .spiritual-card__compare-price {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.875rem;
+    text-decoration: line-through;
+    color: var(--color-muted, #6B645C);
+  }
+
+  .spiritual-card__quick-add-form {
+    margin-top: auto;
+    width: 100%;
+  }
+
+  .spiritual-card__quick-add-btn {
+    width: 100%;
+    margin-top: auto;
+    padding: 0.5625rem 0.75rem;
+    background-color: transparent;
+    color: var(--color-primary, #3D2314);
+    border: 1px solid var(--color-border, #E5DFD7);
+    border-radius: var(--radius-sm, 4px);
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    min-height: 38px;
+    box-sizing: border-box;
+  }
+
+  .spiritual-card__quick-add-btn:hover:not(:disabled) {
+    background-color: var(--color-primary, #3D2314);
+    color: #FAF8F5;
+    border-color: var(--color-primary, #3D2314);
+  }
+
+  .spiritual-card__quick-add-btn:focus-visible {
+    outline: 2px solid var(--color-primary, #3D2314);
+    outline-offset: 2px;
+  }
+
+  .spiritual-card__quick-add-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background-color: #F0ECE7;
+    border-color: var(--color-border, #E5DFD7);
+    color: var(--color-muted, #6B645C);
+  }
+
+  .spiritual-card__quick-add-btn--options {
+    background-color: #F8F5F1;
+  }
+</style>

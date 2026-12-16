@@ -1,0 +1,273 @@
+{% comment %}
+  Astram - Optional Founder Section
+  Strictly conditional: hidden by default unless explicitly enabled AND populated with genuine merchant information.
+{% endcomment %}
+
+{%- if section.settings.enable_founder and section.settings.founder_name != blank -%}
+  <div class="about-founder section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+    <div class="page-width about-founder__container">
+      <div class="about-founder__grid{% unless section.settings.founder_image != blank %} about-founder__grid--no-image{% endunless %}">
+        
+        {%- if section.settings.founder_image != blank -%}
+          {%- assign founder_alt = section.settings.founder_name | escape -%}
+          <div class="about-founder__media-col">
+            <div class="about-founder__media-frame">
+              {{
+                section.settings.founder_image
+                | image_url: width: 800
+                | image_tag:
+                  loading: 'lazy',
+                  alt: founder_alt,
+                  class: 'about-founder__img',
+                  widths: '300, 450, 600, 800',
+                  sizes: '(max-width: 749px) 100vw, 400px'
+              }}
+            </div>
+          </div>
+        {%- endif -%}
+
+        <div class="about-founder__content-col">
+          <span class="about-founder__eyebrow">{{ section.settings.eyebrow | default: 'Leadership' }}</span>
+          <h2 class="about-founder__heading">{{ section.settings.heading | default: 'Meet the Founder' }}</h2>
+          
+          <h3 class="about-founder__name">{{ section.settings.founder_name }}</h3>
+          {%- if section.settings.founder_role != blank -%}
+            <span class="about-founder__role">{{ section.settings.founder_role }}</span>
+          {%- endif -%}
+
+          {%- if section.settings.founder_bio != blank -%}
+            <div class="about-founder__bio rte">
+              {{ section.settings.founder_bio }}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.linkedin_url != blank or section.settings.twitter_url != blank -%}
+            <div class="about-founder__socials">
+              {%- if section.settings.linkedin_url != blank -%}
+                <a href="{{ section.settings.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="about-founder__social-link" aria-label="LinkedIn profile">
+                  <span>LinkedIn</span>
+                </a>
+              {%- endif -%}
+              {%- if section.settings.twitter_url != blank -%}
+                <a href="{{ section.settings.twitter_url }}" target="_blank" rel="noopener noreferrer" class="about-founder__social-link" aria-label="X / Twitter profile">
+                  <span>X / Twitter</span>
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .section-{{ section.id }} {
+      padding-top: var(--padding-top, 56px);
+      padding-bottom: var(--padding-bottom, 64px);
+      background-color: {{ section.settings.background_color | default: 'var(--color-background-primary, #FDFBF7)' }};
+    }
+
+    .about-founder__container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    .about-founder__grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 3.5rem;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border, #E5DFD7);
+      border-radius: 12px;
+      padding: 3rem;
+      box-shadow: 0 4px 20px rgba(61, 35, 20, 0.04);
+    }
+
+    .about-founder__grid--no-image {
+      grid-template-columns: 1fr;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .about-founder__media-frame {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: var(--color-background-secondary, #F9F6F0);
+    }
+
+    .about-founder__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-founder__eyebrow {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-accent, #C27D38);
+      margin-bottom: 0.5rem;
+    }
+
+    .about-founder__heading {
+      font-family: var(--font-heading--family, 'Cinzel', serif);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 500;
+      color: var(--color-primary, #3D2314);
+      margin: 0 0 1rem;
+    }
+
+    .about-founder__name {
+      font-family: var(--font-heading--family, 'Cinzel', serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-primary, #3D2314);
+      margin: 0 0 0.25rem;
+    }
+
+    .about-founder__role {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-accent, #C27D38);
+      margin-bottom: 1.25rem;
+    }
+
+    .about-founder__bio {
+      font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--color-muted, #6B645C);
+    }
+
+    .about-founder__socials {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .about-founder__social-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-primary, #3D2314);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .about-founder__social-link:hover {
+      color: var(--color-accent, #C27D38);
+    }
+
+    @media screen and (max-width: 749px) {
+      .about-founder__grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 2rem 1.5rem;
+      }
+      .about-founder__media-frame {
+        max-width: 280px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Founder Section",
+  "tag": "section",
+  "class": "section-about-founder",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_founder",
+      "label": "Enable founder section",
+      "default": false,
+      "info": "Leave disabled until genuine founder information is provided."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Leadership"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Meet the Founder"
+    },
+    {
+      "type": "text",
+      "id": "founder_name",
+      "label": "Founder Name"
+    },
+    {
+      "type": "text",
+      "id": "founder_role",
+      "label": "Founder Role / Title"
+    },
+    {
+      "type": "richtext",
+      "id": "founder_bio",
+      "label": "Founder Biography"
+    },
+    {
+      "type": "image_picker",
+      "id": "founder_image",
+      "label": "Genuine Founder Photo"
+    },
+    {
+      "type": "url",
+      "id": "linkedin_url",
+      "label": "LinkedIn Profile URL (Optional)"
+    },
+    {
+      "type": "url",
+      "id": "twitter_url",
+      "label": "X / Twitter Profile URL (Optional)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "Founder Section"
+    }
+  ]
+}
+{% endschema %}

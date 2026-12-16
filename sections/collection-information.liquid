@@ -1,0 +1,230 @@
+{%- comment -%}
+  Astram - Collection Information & Heritage Section
+  Displays educational storytelling about the collection's spiritual heritage,
+  ethical sourcing details, and cultural disclaimer.
+{%- endcomment -%}
+
+<section
+  class="collection-information section spacing-style"
+  id="collection-information-{{ section.id }}"
+  style="--info-pt: {{ section.settings.padding_top }}px; --info-pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+    <div class="collection-information__card">
+      <div class="collection-information__header">
+        <span class="collection-information__tag">Heritage & Significance</span>
+        <h2 class="collection-information__title">
+          {%- if section.settings.heading != blank -%}
+            {{ section.settings.heading | escape }}
+          {%- else -%}
+            About {{ collection.title | escape }} Traditions
+          {%- endif -%}
+        </h2>
+      </div>
+
+      <div class="collection-information__body rte">
+        {%- if section.settings.content != blank -%}
+          {{ section.settings.content }}
+        {%- elsif collection.metafields.custom.tradition_info != blank -%}
+          {{ collection.metafields.custom.tradition_info | metafield_tag }}
+        {%- else -%}
+          {%- comment -%} Thoughtful collection-specific spiritual heritage copy {%- endcomment -%}
+          {%- case collection.handle -%}
+            {%- when 'rudraksha' -%}
+              <p>
+                In Vedic tradition, Rudraksha beads are revered botanical seeds of the <em>Elaeocarpus ganitrus</em> tree, traditionally worn for centuries across the Indian subcontinent for focus, meditation, and spiritual practice. Sourced from sacred old-growth groves in the Himalayan foothills, each bead is distinguished by its natural mukhi grooves and cellular structure.
+              </p>
+              <p>
+                Every Rudraksha bead in our collection is individually tested for natural density and authenticity, cleansed with pure mountain water, and prepared in accordance with traditional sanctification practices before dispatch.
+              </p>
+            {%- when 'karungali' -%}
+              <p>
+                Karungali (Black Ebony Wood) holds profound reverence in South Indian temple traditions and ancient agamic rituals. Revered for its remarkable density, grounding presence, and natural dark luster, Karungali has been a staple of spiritual practice across Tamil Nadu for generations.
+              </p>
+              <p>
+                Our Karungali malas, kadis, and amulets are crafted strictly from mature, naturally cured ebony wood without chemical dyes or artificial coatings, preserving the pure elemental integrity of this sacred timber.
+              </p>
+            {%- when 'gemstone-bracelets' -%}
+              <p>
+                Natural gemstones have been cherished in Indian cultural and Ayurvedic traditions for their aesthetic beauty and symbolic significance. Each mineral bead carries unique geological character developed over millions of years within the earth's crust.
+              </p>
+              <p>
+                Hand-strung on durable stretch cords, our gemstone bracelets combine natural rudraksha with untreated amethyst, tiger eye, lapis lazuli, and rose quartz for everyday wear and mindful living.
+              </p>
+            {%- when 'spiritual-jewellery' -%}
+              <p>
+                Sacred jewellery in Indian spiritual tradition serves as a personal anchor for devotion and inner grace. Featuring revered sacred geometries including the Om, Trishul, and Sri Yantra, each motif is steeped in Vedic symbology.
+              </p>
+              <p>
+                Crafted in 92.5 pure sterling silver and sacred panchdhatu, every piece is designed with understated elegance for comfortable daily wear.
+              </p>
+            {%- else -%}
+              <p>
+                Every creation in this sacred collection is thoughtfully sourced, individually authenticated, and purified according to time-honored Vedic traditions. Designed to inspire calm, mindful presence, and spiritual alignment in contemporary daily life.
+              </p>
+          {%- endcase -%}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_disclaimer -%}
+        <div class="collection-information__disclaimer">
+          <div class="collection-information__disclaimer-icon" aria-hidden="true">✦</div>
+          <div class="collection-information__disclaimer-text">
+            <strong>Traditional Significance Disclaimer:</strong>
+            {%- if section.settings.disclaimer_text != blank -%}
+              {{ section.settings.disclaimer_text | escape }}
+            {%- else -%}
+              Information regarding the spiritual and cultural attributes of sacred items is rooted in traditional Indian heritage and personal lifestyle practices. These items are crafted for spiritual contemplation and devotional reverence, and are not intended to diagnose, treat, cure, or replace medical advice or guarantee material outcomes.
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .collection-information {
+    padding-top: var(--info-pt, 48px);
+    padding-bottom: var(--info-pb, 48px);
+    background-color: var(--color-background, #FAF8F5);
+  }
+
+  .collection-information__card {
+    background-color: var(--color-surface, #FFFFFF);
+    border: 1px solid var(--color-border, #E5DFD7);
+    border-radius: var(--radius-lg, 12px);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    max-width: 960px;
+    margin: 0 auto;
+    box-shadow: 0 4px 16px rgba(61, 35, 20, 0.03);
+  }
+
+  .collection-information__header {
+    margin-bottom: 1.25rem;
+  }
+
+  .collection-information__tag {
+    display: inline-block;
+    font-family: var(--font-subheading--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent, #9C752B);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  .collection-information__title {
+    font-family: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    font-weight: 500;
+    color: var(--color-primary, #3D2314);
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  .collection-information__body {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: clamp(0.9375rem, 1.1vw, 1.05rem);
+    line-height: 1.7;
+    color: var(--color-muted, #6B645C);
+  }
+
+  .collection-information__body p {
+    margin: 0 0 1rem 0;
+  }
+
+  .collection-information__body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .collection-information__disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    margin-top: 1.75rem;
+    padding: 1rem 1.25rem;
+    background-color: #F8F5F1;
+    border-left: 3px solid var(--color-accent, #9C752B);
+    border-radius: 0 var(--radius-sm, 4px) var(--radius-sm, 4px) 0;
+  }
+
+  .collection-information__disclaimer-icon {
+    color: var(--color-accent, #9C752B);
+    font-size: 1.1rem;
+    line-height: 1.4;
+    flex-shrink: 0;
+  }
+
+  .collection-information__disclaimer-text {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--color-muted, #6B645C);
+  }
+
+  .collection-information__disclaimer-text strong {
+    color: var(--color-primary, #3D2314);
+    font-weight: 600;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collection Information",
+  "tag": "section",
+  "class": "section-collection-information",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Leave blank to dynamically use 'About [Collection Title] Traditions'"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "info": "Optional custom storytelling. If left blank, displays verified heritage content tailored to the active collection."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_disclaimer",
+      "label": "Show Spiritual Disclaimer",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "disclaimer_text",
+      "label": "Disclaimer Text",
+      "info": "Leave blank for standard ethical spiritual disclaimer."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 16,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 16,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Information"
+    }
+  ]
+}
+{% endschema %}

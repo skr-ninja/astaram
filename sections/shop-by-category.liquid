@@ -1,0 +1,356 @@
+{% comment %}
+  Astram - Shop By Category Section
+  Responsive 4-column desktop / 2-column mobile grid displaying the 4 core sacred categories:
+  Rudraksha, Karungali, Gemstone Bracelets, Spiritual Jewellery.
+{% endcomment %}
+
+<section
+  class="shop-by-category section spacing-style"
+  id="shop-by-category-{{ section.id }}"
+  data-testid="shop-by-category"
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="shop-by-category__header">
+        {%- if section.settings.subheading != blank -%}
+          <span class="shop-by-category__subheading">
+            {{ section.settings.subheading | escape }}
+          </span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="shop-by-category__title">
+            {{ section.settings.heading | escape }}
+          </h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="shop-by-category__grid">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div class="category-card" {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.link | default: '/collections/all' }}" class="category-card__link" aria-label="{{ block.settings.title | escape }}">
+              <div class="category-card__media-box">
+                {%- if block.settings.image != blank -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 800
+                    | image_tag:
+                      loading: 'lazy',
+                      alt: block.settings.title,
+                      class: 'category-card__image',
+                      widths: '240, 360, 480, 600, 800',
+                      sizes: '(max-width: 749px) 50vw, 25vw'
+                  }}
+                {%- else -%}
+                  <div class="category-card__placeholder">
+                    <span class="category-card__placeholder-icon">✦</span>
+                  </div>
+                {%- endif -%}
+                <div class="category-card__overlay"></div>
+              </div>
+
+              <div class="category-card__info">
+                <h3 class="category-card__title">{{ block.settings.title | escape }}</h3>
+                {%- if block.settings.description != blank -%}
+                  <p class="category-card__desc">{{ block.settings.description | escape }}</p>
+                {%- endif -%}
+                <span class="category-card__cta">
+                  {{ block.settings.cta_text | default: 'Explore' }}
+                  <span class="category-card__arrow" aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Default 4 categories per brief {%- endcomment -%}
+        {%- assign default_categories = "Rudraksha|Authentic beads for clarity & spiritual grounding|/collections/rudraksha,Karungali|Dense ebony wood for negative protection & aura|/collections/karungali,Gemstone Bracelets|Natural energy crystals balanced for planetary synergy|/collections/gemstone-bracelets,Spiritual Jewellery|Pure silver amulets, lockets & sacred rings|/collections/spiritual-jewellery" | split: "," -%}
+        {%- for cat in default_categories -%}
+          {%- assign parts = cat | split: "|" -%}
+          <div class="category-card">
+            <a href="{{ parts[2] }}" class="category-card__link" aria-label="{{ parts[0] }}">
+              <div class="category-card__media-box">
+                <div class="category-card__placeholder">
+                  <span class="category-card__placeholder-icon">✦</span>
+                </div>
+                <div class="category-card__overlay"></div>
+              </div>
+              <div class="category-card__info">
+                <h3 class="category-card__title">{{ parts[0] }}</h3>
+                <p class="category-card__desc">{{ parts[1] }}</p>
+                <span class="category-card__cta">
+                  Explore Collection
+                  <span class="category-card__arrow" aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .shop-by-category {
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    background-color: var(--color-background, #FAF8F5);
+  }
+
+  .shop-by-category__header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .shop-by-category__subheading {
+    display: inline-block;
+    font-family: var(--font-subheading--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent, #9C752B);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .shop-by-category__title {
+    font-family: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(1.85rem, 3vw, 2.75rem);
+    color: var(--color-text, #1E1B18);
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .shop-by-category__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1rem, 2vw, 1.75rem);
+  }
+
+  @media (max-width: 989px) {
+    .shop-by-category__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  .category-card {
+    position: relative;
+    border-radius: var(--radius-md, 8px);
+    overflow: hidden;
+    background-color: var(--color-surface, #FFFFFF);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(61, 35, 20, 0.08);
+  }
+
+  .category-card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .category-card__media-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background-color: #EFE9E2;
+  }
+
+  .category-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .category-card:hover .category-card__image {
+    transform: scale(1.04);
+  }
+
+  .category-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #EAE2D8 0%, #E3D9CD 100%);
+  }
+
+  .category-card__placeholder-icon {
+    font-size: 2rem;
+    color: var(--color-accent, #9C752B);
+    opacity: 0.6;
+  }
+
+  .category-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(30, 27, 24, 0) 60%, rgba(30, 27, 24, 0.15) 100%);
+    pointer-events: none;
+  }
+
+  .category-card__info {
+    padding: clamp(1rem, 1.5vw, 1.35rem);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background-color: var(--color-surface, #FFFFFF);
+  }
+
+  .category-card__title {
+    font-family: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(1.2rem, 1.5vw, 1.45rem);
+    font-weight: 600;
+    color: var(--color-text, #1E1B18);
+    margin: 0 0 0.35rem 0;
+    line-height: 1.25;
+  }
+
+  .category-card__desc {
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.84375rem;
+    line-height: 1.5;
+    color: var(--color-muted, #6B645C);
+    margin: 0 0 1rem 0;
+    flex-grow: 1;
+  }
+
+  @media (max-width: 749px) {
+    .category-card__desc {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  .category-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-primary, #3D2314);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+
+  .category-card__arrow {
+    transition: transform 0.2s ease;
+  }
+
+  .category-card:hover .category-card__arrow {
+    transform: translateX(4px);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Shop By Category",
+  "tag": "section",
+  "class": "section-shop-by-category",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Sacred Collections"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Explore Sacred Categories"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_card",
+      "name": "Category Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image (4:5 ratio recommended)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title",
+          "default": "Rudraksha"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Short Description",
+          "default": "Authentic beads for clarity & spiritual grounding."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection Link"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "CTA Text",
+          "default": "Explore Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop By Category",
+      "blocks": [
+        {
+          "type": "category_card",
+          "settings": {
+            "title": "Rudraksha",
+            "description": "Authentic Himalayan beads certified for clarity and peaceful alignment.",
+            "cta_text": "Explore Collection"
+          }
+        },
+        {
+          "type": "category_card",
+          "settings": {
+            "title": "Karungali",
+            "description": "Sacred ebony wood revered for protective grounding and aura shielding.",
+            "cta_text": "Explore Collection"
+          }
+        },
+        {
+          "type": "category_card",
+          "settings": {
+            "title": "Gemstone Bracelets",
+            "description": "Natural energized crystals mindfully arranged for planetary harmony.",
+            "cta_text": "Explore Collection"
+          }
+        },
+        {
+          "type": "category_card",
+          "settings": {
+            "title": "Spiritual Jewellery",
+            "description": "Handcrafted silver amulets, sacred yantras, and consecrated lockets.",
+            "cta_text": "Explore Collection"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

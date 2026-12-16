@@ -1,0 +1,233 @@
+{% doc %}
+  @name Spiritual Trust Badges
+  @description Displays 4 sacred trust reassurances (Lab Certification, Consecration, Free Delivery, Transit Guarantee).
+{% enddoc %}
+
+<div
+  class="spiritual-trust-badges"
+  style="
+    --badges-bg: {{ block.settings.background_color | default: '#FAF7F2' }};
+    --badges-border: {{ block.settings.border_color | default: '#EAE4DC' }};
+    --badges-radius: {{ block.settings.corner_radius | default: 6 }}px;
+  "
+  {{ block.shopify_attributes }}
+>
+  <ul class="spiritual-trust-badges__list" role="list">
+    {% if block.settings.badge_1_text != blank %}
+      <li class="spiritual-trust-badges__item">
+        <span class="spiritual-trust-badges__icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <div class="spiritual-trust-badges__content">
+          <strong>{{ block.settings.badge_1_heading | default: '100% Certified Natural' }}</strong>
+          {% if block.settings.badge_1_text != blank %}
+            <span> — {{ block.settings.badge_1_text }}</span>
+          {% endif %}
+        </div>
+      </li>
+    {% endif %}
+
+    {% if block.settings.badge_2_text != blank %}
+      <li class="spiritual-trust-badges__item">
+        <span class="spiritual-trust-badges__icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a9 9 0 0 1 9 9M12 7a5 5 0 0 1 5 5"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+        </span>
+        <div class="spiritual-trust-badges__content">
+          <strong>{{ block.settings.badge_2_heading | default: 'Vedic Consecration' }}</strong>
+          {% if block.settings.badge_2_text != blank %}
+            <span> — {{ block.settings.badge_2_text }}</span>
+          {% endif %}
+        </div>
+      </li>
+    {% endif %}
+
+    {% if block.settings.badge_3_text != blank %}
+      <li class="spiritual-trust-badges__item">
+        <span class="spiritual-trust-badges__icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13"/>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </span>
+        <div class="spiritual-trust-badges__content">
+          <strong>{{ block.settings.badge_3_heading | default: 'Free Express Delivery' }}</strong>
+          {% if block.settings.badge_3_text != blank %}
+            <span> — {{ block.settings.badge_3_text }}</span>
+          {% endif %}
+        </div>
+      </li>
+    {% endif %}
+
+    {% if block.settings.badge_4_text != blank %}
+      <li class="spiritual-trust-badges__item">
+        <span class="spiritual-trust-badges__icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </span>
+        <div class="spiritual-trust-badges__content">
+          <strong>{{ block.settings.badge_4_heading | default: 'Hassle-Free Guarantee' }}</strong>
+          {% if block.settings.badge_4_text != blank %}
+            <span> — {{ block.settings.badge_4_text }}</span>
+          {% endif %}
+        </div>
+      </li>
+    {% endif %}
+  </ul>
+</div>
+
+<style>
+  .spiritual-trust-badges {
+    background-color: var(--badges-bg, #FAF7F2);
+    border: 1px solid var(--badges-border, #EAE4DC);
+    border-radius: var(--badges-radius, 6px);
+    padding: 0.875rem 1rem;
+    margin-block: 0.75rem 0.5rem;
+    width: 100%;
+  }
+
+  .spiritual-trust-badges__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .spiritual-trust-badges__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-foreground, #1E1B18);
+  }
+
+  .spiritual-trust-badges__icon {
+    flex-shrink: 0;
+    color: var(--color-accent, #9C752B);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.1rem;
+  }
+
+  .spiritual-trust-badges__content {
+    flex: 1;
+  }
+
+  .spiritual-trust-badges__content strong {
+    font-weight: 600;
+    color: var(--color-primary, #3D2314);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Spiritual Trust Badges",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FAF7F2"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#EAE4DC"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Pillar 1: Certification"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_heading",
+      "label": "Heading 1",
+      "default": "100% Lab Tested & Certified"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_text",
+      "label": "Text 1",
+      "default": "Accompanied by verified authenticity certificate"
+    },
+    {
+      "type": "header",
+      "content": "Pillar 2: Consecration"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_heading",
+      "label": "Heading 2",
+      "default": "Consecrated with Vedic Mantras"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_text",
+      "label": "Text 2",
+      "default": "Energized prior to sacred packaging and dispatch"
+    },
+    {
+      "type": "header",
+      "content": "Pillar 3: Shipping"
+    },
+    {
+      "type": "text",
+      "id": "badge_3_heading",
+      "label": "Heading 3",
+      "default": "Free Express Delivery"
+    },
+    {
+      "type": "text",
+      "id": "badge_3_text",
+      "label": "Text 3",
+      "default": "Dispatched across India within 24 hours"
+    },
+    {
+      "type": "header",
+      "content": "Pillar 4: Returns & Guarantee"
+    },
+    {
+      "type": "text",
+      "id": "badge_4_heading",
+      "label": "Heading 4",
+      "default": "7-Day Transit Replacement"
+    },
+    {
+      "type": "text",
+      "id": "badge_4_text",
+      "label": "Text 4",
+      "default": "Hassle-free replacement in case of transit damage"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Spiritual Trust Badges"
+    }
+  ]
+}
+{% endschema %}

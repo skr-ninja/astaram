@@ -1,0 +1,17 @@
+{
+  "type": "footer",
+  "name": "Footer Group",
+  "sections": {
+    "spiritual_footer": {
+      "type": "spiritual-footer",
+      "settings": {
+        "brand_name": "ASTRAM",
+        "brand_tagline": "Authentic Indian spiritual creations crafted for daily mindfulness, grounding, and traditional practices.",
+        "whatsapp_number": "919876543210"
+      }
+    }
+  },
+  "order": [
+    "spiritual_footer"
+  ]
+}

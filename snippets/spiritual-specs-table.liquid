@@ -1,0 +1,160 @@
+{%- doc -%}
+  Astram - Spiritual Product Specifications Table
+  Renders structured product specifications based on product data and metafields.
+  Strict rule: Only display fields that have values (never show empty rows).
+{%- enddoc -%}
+
+{%- liquid
+  assign mukhi = product.metafields.custom.mukhi
+  assign bead_count = product.metafields.custom.bead_count
+  assign material = product.metafields.custom.material
+  assign origin = product.metafields.custom.origin
+  assign size = product.metafields.custom.size
+  assign weight = product.metafields.custom.weight
+  assign cert_lab = product.metafields.custom.certification_lab
+  assign cert_id = product.metafields.custom.certificate_id
+  assign sku = product.selected_or_first_available_variant.sku
+  assign prod_type = product.type
+
+  assign has_custom_specs = false
+  if mukhi != blank or bead_count != blank or material != blank or origin != blank or size != blank or weight != blank or cert_lab != blank or cert_id != blank
+    assign has_custom_specs = true
+  endif
+-%}
+
+<div class="spiritual-specs">
+  <table class="spiritual-specs__table" aria-label="Product Specifications">
+    <tbody>
+      {%- if mukhi != blank -%}
+        <tr>
+          <th scope="row">Mukhi / Faces</th>
+          <td>{{ mukhi | escape }}</td>
+        </tr>
+      {%- endif -%}
+
+      {%- if bead_count != blank -%}
+        <tr>
+          <th scope="row">Bead Count</th>
+          <td>{{ bead_count | escape }}</td>
+        </tr>
+      {%- endif -%}
+
+      {%- if material != blank -%}
+        <tr>
+          <th scope="row">Primary Material</th>
+          <td>{{ material | escape }}</td>
+        </tr>
+      {%- endif -%}
+
+      {%- if origin != blank -%}
+        <tr>
+          <th scope="row">Origin &amp; Sourcing</th>
+          <td>{{ origin | escape }}</td>
+        </tr>
+      {%- endif -%}
+
+      {%- if size != blank -%}
+        <tr>
+          <th scope="row">Dimensions / Bead Size</th>
+          <td>{{ size | escape }}</td>
+        </tr>
+      {%- endif -%}
+
+      {%- if weight != blank -%}
+        <tr>
+          <th scope="row">Net Weight</th>
+          <td>{{ weight | escape }}</td>
+        </tr>
+      {%- endif -%}
+
+      {%- if cert_lab != blank -%}
+        <tr>
+          <th scope="row">Testing Laboratory</th>
+          <td>{{ cert_lab | escape }}</td>
+        </tr>
+      {%- endif -%}
+
+      {%- if cert_id != blank -%}
+        <tr>
+          <th scope="row">Certificate Verification ID</th>
+          <td><code>{{ cert_id | escape }}</code></td>
+        </tr>
+      {%- endif -%}
+
+      {%- if prod_type != blank -%}
+        <tr>
+          <th scope="row">Sacred Category</th>
+          <td>{{ prod_type | escape }}</td>
+        </tr>
+      {%- endif -%}
+
+      {%- if sku != blank -%}
+        <tr>
+          <th scope="row">Product SKU</th>
+          <td>{{ sku | escape }}</td>
+        </tr>
+      {%- endif -%}
+
+      {%- unless has_custom_specs -%}
+        <tr>
+          <th scope="row">Material Purity</th>
+          <td>100% Verified Natural &amp; Untreated</td>
+        </tr>
+        <tr>
+          <th scope="row">Vedic Sanctification</th>
+          <td>Purified with Ganga Jal &amp; Traditional Vedic Mantras</td>
+        </tr>
+        <tr>
+          <th scope="row">Packaging</th>
+          <td>Sacred tamper-evident presentation pouch</td>
+        </tr>
+      {%- endunless -%}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .spiritual-specs {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .spiritual-specs__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .spiritual-specs__table tr {
+    border-bottom: 1px solid var(--color-border, #E5DFD7);
+  }
+
+  .spiritual-specs__table tr:last-child {
+    border-bottom: none;
+  }
+
+  .spiritual-specs__table th {
+    text-align: left;
+    padding: 0.75rem 0.5rem 0.75rem 0;
+    font-weight: 600;
+    color: var(--color-text, #1E1B18);
+    width: 42%;
+    vertical-align: top;
+  }
+
+  .spiritual-specs__table td {
+    padding: 0.75rem 0 0.75rem 0.5rem;
+    color: var(--color-muted, #6B645C);
+    vertical-align: top;
+  }
+
+  .spiritual-specs__table code {
+    background-color: #F4EFEB;
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.8125rem;
+    color: var(--color-primary, #3D2314);
+  }
+</style>
