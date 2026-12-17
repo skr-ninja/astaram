@@ -1,3 +1,25 @@
+diff --git a/blocks/_header-menu.liquid b/blocks/_header-menu.liquid
+index d9efb91..1dfd2ef 100644
+--- a/blocks/_header-menu.liquid
++++ b/blocks/_header-menu.liquid
+@@ -289,7 +289,7 @@
+           on:pointerleave="/deactivate"
+         >
+           <a
+-            href="/pages/about"
++            href="{% render 'resolve-link', url: '/pages/about', fallback: routes.root_url %}"
+             data-skip-node-update="true"
+             class="menu-list__link"
+             ref="menuitem"
+@@ -305,7 +305,7 @@
+           on:pointerleave="/deactivate"
+         >
+           <a
+-            href="/pages/contact"
++            href="{% render 'resolve-link', url: '/pages/contact', fallback: routes.root_url %}"
+             data-skip-node-update="true"
+             class="menu-list__link"
+             ref="menuitem"
 diff --git a/blocks/spiritual-accordions.liquid b/blocks/spiritual-accordions.liquid
 index 84d0e18..584f421 100644
 --- a/blocks/spiritual-accordions.liquid
@@ -75,7 +97,7 @@ index 743ce0c..b0d116f 100644
      "shipping_based_on_location": "<p>Shipping is calculated based on your location and the items in your order. You will always know the shipping price before you purchase.</p>",
      "shop_by_collection": "<h3>Shop by collection</h3>",
 diff --git a/sections/about-contact-cta.liquid b/sections/about-contact-cta.liquid
-index 9f55ec2..3f667c3 100644
+index 9f55ec2..9b2f449 100644
 --- a/sections/about-contact-cta.liquid
 +++ b/sections/about-contact-cta.liquid
 @@ -3,7 +3,7 @@
@@ -87,7 +109,14 @@ index 9f55ec2..3f667c3 100644
    <div class="page-width about-contact-cta__container">
      <div class="about-contact-cta__box text-center">
        <span class="about-contact-cta__icon" aria-hidden="true">💬</span>
-@@ -19,9 +19,9 @@
+@@ -14,14 +14,14 @@
+       </p>
+ 
+       <div class="about-contact-cta__actions">
+-        {%- assign contact_link = section.settings.contact_link | default: routes.contact_url | default: '/pages/contact' -%}
+-        <a href="{{ contact_link }}" class="button button--primary about-contact-cta__btn">
++        {%- assign contact_link = section.settings.contact_link | default: '/pages/contact' -%}
++        <a href="{% render 'resolve-link', url: contact_link, fallback: routes.root_url %}" class="button button--primary about-contact-cta__btn">
            {{ section.settings.contact_label | default: 'Contact Us' }}
          </a>
  
@@ -296,7 +325,7 @@ index ad65d25..9e7679f 100644
  
              {% comment %} Security Notice {% endcomment %}
 diff --git a/sections/contact-helpful-links.liquid b/sections/contact-helpful-links.liquid
-index ed37e43..392b2f0 100644
+index ed37e43..eb53e03 100644
 --- a/sections/contact-helpful-links.liquid
 +++ b/sections/contact-helpful-links.liquid
 @@ -3,7 +3,7 @@
@@ -308,6 +337,51 @@ index ed37e43..392b2f0 100644
    <div class="page-width contact-helpful-links__container">
      <div class="contact-helpful-links__header text-center">
        {%- if section.settings.eyebrow != blank -%}
+@@ -18,7 +18,7 @@
+     <div class="contact-helpful-links__grid">
+       {% comment %} Card 1: Shipping Policy {% endcomment %}
+       {%- assign shipping_url = shop.shipping_policy.url | default: '/policies/shipping-policy' -%}
+-      <a href="{{ shipping_url }}" class="contact-link-card">
++      <a href="{% render 'resolve-link', url: shipping_url, fallback: routes.root_url %}" class="contact-link-card">
+         <div class="contact-link-card__icon" aria-hidden="true">🚚</div>
+         <h3 class="contact-link-card__title">Shipping Policy</h3>
+         <p class="contact-link-card__desc">Delivery timeframes across India, transit packaging, and live carrier tracking.</p>
+@@ -27,7 +27,7 @@
+ 
+       {% comment %} Card 2: Return Policy {% endcomment %}
+       {%- assign refund_url = shop.refund_policy.url | default: '/policies/refund-policy' -%}
+-      <a href="{{ refund_url }}" class="contact-link-card">
++      <a href="{% render 'resolve-link', url: refund_url, fallback: routes.root_url %}" class="contact-link-card">
+         <div class="contact-link-card__icon" aria-hidden="true">↩️</div>
+         <h3 class="contact-link-card__title">Returns & Exchanges</h3>
+         <p class="contact-link-card__desc">Our 7-day safe-arrival guarantee and simple transit-damage replacement process.</p>
+@@ -36,7 +36,7 @@
+ 
+       {% comment %} Card 3: Privacy Policy {% endcomment %}
+       {%- assign privacy_url = shop.privacy_policy.url | default: '/policies/privacy-policy' -%}
+-      <a href="{{ privacy_url }}" class="contact-link-card">
++      <a href="{% render 'resolve-link', url: privacy_url, fallback: routes.root_url %}" class="contact-link-card">
+         <div class="contact-link-card__icon" aria-hidden="true">🔒</div>
+         <h3 class="contact-link-card__title">Privacy Policy</h3>
+         <p class="contact-link-card__desc">How we securely protect, manage, and process your customer and order details.</p>
+@@ -45,7 +45,7 @@
+ 
+       {% comment %} Card 4: Terms of Service {% endcomment %}
+       {%- assign terms_url = shop.terms_of_service.url | default: '/policies/terms-of-service' -%}
+-      <a href="{{ terms_url }}" class="contact-link-card">
++      <a href="{% render 'resolve-link', url: terms_url, fallback: routes.root_url %}" class="contact-link-card">
+         <div class="contact-link-card__icon" aria-hidden="true">📜</div>
+         <h3 class="contact-link-card__title">Terms of Service</h3>
+         <p class="contact-link-card__desc">Fair, transparent conditions of purchase, store guidelines, and authenticity commitments.</p>
+@@ -53,7 +53,7 @@
+       </a>
+ 
+       {% comment %} Card 5: About Us {% endcomment %}
+-      <a href="/pages/about" class="contact-link-card">
++      <a href="{% render 'resolve-link', url: '/pages/about', fallback: routes.root_url %}" class="contact-link-card">
+         <div class="contact-link-card__icon" aria-hidden="true">🕉️</div>
+         <h3 class="contact-link-card__title">About Us</h3>
+         <p class="contact-link-card__desc">Learn about our heritage, natural materials, and respect for Indian spiritual traditions.</p>
 diff --git a/sections/contact-hero.liquid b/sections/contact-hero.liquid
 index 9e9e87e..b188163 100644
 --- a/sections/contact-hero.liquid
@@ -890,7 +964,7 @@ index 95511a2..9ff5ab7 100644
      }
    },
 diff --git a/sections/main-policy.liquid b/sections/main-policy.liquid
-index 372c3fc..a69f130 100644
+index 372c3fc..bf63f9d 100644
 --- a/sections/main-policy.liquid
 +++ b/sections/main-policy.liquid
 @@ -11,7 +11,7 @@
@@ -902,7 +976,15 @@ index 372c3fc..a69f130 100644
    <div class="page-width main-policy__container">
  
      {% comment %} Breadcrumbs {% endcomment %}
-@@ -109,7 +109,7 @@
+@@ -102,14 +102,14 @@
+           <p class="main-policy__help-text">
+             Have questions regarding our terms, safe delivery, or return procedures? Our support team is here to assist.
+           </p>
+-          <a href="/pages/contact" class="main-policy__help-btn">
++          <a href="{% render 'resolve-link', url: '/pages/contact', fallback: routes.root_url %}" class="main-policy__help-btn">
+             Contact Support &rarr;
+           </a>
+         </div>
        </aside>
  
        {% comment %} Main Policy Content Body {% endcomment %}
@@ -933,8 +1015,67 @@ index f420046..e276a9b 100644
    <div class="page-width">
      <div class="related-collections__header">
        {%- if section.settings.subheading != blank -%}
+diff --git a/sections/shop-by-category.liquid b/sections/shop-by-category.liquid
+index 1ac1a15..f862bb8 100644
+--- a/sections/shop-by-category.liquid
++++ b/sections/shop-by-category.liquid
+@@ -29,7 +29,7 @@
+       {%- if section.blocks.size > 0 -%}
+         {%- for block in section.blocks -%}
+           <div class="category-card" {{ block.shopify_attributes }}>
+-            <a href="{{ block.settings.link | default: '/collections/all' }}" class="category-card__link" aria-label="{{ block.settings.title | escape }}">
++            <a href="{% render 'resolve-link', url: block.settings.link %}" class="category-card__link" aria-label="{{ block.settings.title | escape }}">
+               <div class="category-card__media-box">
+                 {%- if block.settings.image != blank -%}
+                   {{
+@@ -63,30 +63,8 @@
+             </a>
+           </div>
+         {%- endfor -%}
+-      {%- else -%}
+-        {%- comment -%} Default 4 categories per brief {%- endcomment -%}
+-        {%- assign default_categories = "Rudraksha|Authentic beads for clarity & spiritual grounding|/collections/rudraksha,Karungali|Dense ebony wood for negative protection & aura|/collections/karungali,Gemstone Bracelets|Natural energy crystals balanced for planetary synergy|/collections/gemstone-bracelets,Spiritual Jewellery|Pure silver amulets, lockets & sacred rings|/collections/spiritual-jewellery" | split: "," -%}
+-        {%- for cat in default_categories -%}
+-          {%- assign parts = cat | split: "|" -%}
+-          <div class="category-card">
+-            <a href="{{ parts[2] }}" class="category-card__link" aria-label="{{ parts[0] }}">
+-              <div class="category-card__media-box">
+-                <div class="category-card__placeholder">
+-                  <span class="category-card__placeholder-icon">✦</span>
+-                </div>
+-                <div class="category-card__overlay"></div>
+-              </div>
+-              <div class="category-card__info">
+-                <h3 class="category-card__title">{{ parts[0] }}</h3>
+-                <p class="category-card__desc">{{ parts[1] }}</p>
+-                <span class="category-card__cta">
+-                  Explore Collection
+-                  <span class="category-card__arrow" aria-hidden="true">→</span>
+-                </span>
+-              </div>
+-            </a>
+-          </div>
+-        {%- endfor -%}
++      {%- elsif request.design_mode -%}
++        <p class="shop-by-category__empty">Add category cards in the theme editor to show this section.</p>
+       {%- endif -%}
+     </div>
+   </div>
+@@ -99,6 +77,12 @@
+     background-color: var(--color-background, #FAF8F5);
+   }
+ 
++  .shop-by-category__empty {
++    text-align: center;
++    color: var(--color-muted, #6B645C);
++    font-style: italic;
++  }
++
+   .shop-by-category__header {
+     text-align: center;
+     max-width: 640px;
 diff --git a/sections/spiritual-footer.liquid b/sections/spiritual-footer.liquid
-index 8d8a0d1..a753af7 100644
+index 8d8a0d1..5ec4098 100644
 --- a/sections/spiritual-footer.liquid
 +++ b/sections/spiritual-footer.liquid
 @@ -3,12 +3,13 @@
@@ -971,7 +1112,7 @@ index 8d8a0d1..a753af7 100644
      {%- comment -%} Navigation Columns {%- endcomment -%}
      <div class="spiritual-footer__columns">
        <div class="spiritual-footer__col spiritual-footer__col--brand">
-@@ -45,7 +48,7 @@
+@@ -45,40 +48,40 @@
            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
            </svg>
@@ -980,6 +1121,60 @@ index 8d8a0d1..a753af7 100644
          </div>
        </div>
  
+       <div class="spiritual-footer__col">
+         <h4 class="spiritual-footer__col-title">Shop</h4>
+         <ul class="spiritual-footer__linklist">
+-          <li><a href="/collections/rudraksha">Rudraksha</a></li>
+-          <li><a href="/collections/karungali">Karungali</a></li>
+-          <li><a href="/collections/gemstone-bracelets">Gemstone Bracelets</a></li>
+-          <li><a href="/collections/spiritual-jewellery">Spiritual Jewellery</a></li>
+-          <li><a href="/collections/best-sellers">Best Sellers</a></li>
++          <li><a href="{% render 'resolve-link', url: '/collections/rudraksha' %}">Rudraksha</a></li>
++          <li><a href="{% render 'resolve-link', url: '/collections/karungali' %}">Karungali</a></li>
++          <li><a href="{% render 'resolve-link', url: '/collections/gemstone-bracelets' %}">Gemstone Bracelets</a></li>
++          <li><a href="{% render 'resolve-link', url: '/collections/spiritual-jewellery' %}">Spiritual Jewellery</a></li>
++          <li><a href="{% render 'resolve-link', url: '/collections/best-sellers' %}">Best Sellers</a></li>
+         </ul>
+       </div>
+ 
+       <div class="spiritual-footer__col">
+         <h4 class="spiritual-footer__col-title">Customer Care</h4>
+         <ul class="spiritual-footer__linklist">
+-          <li><a href="/policies/shipping-policy">Shipping & Delivery</a></li>
+-          <li><a href="/policies/refund-policy">7-Day Easy Returns</a></li>
+-          <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+-          <li><a href="/policies/terms-of-service">Terms of Service</a></li>
+-          <li><a href="/pages/contact">Contact Support</a></li>
++          <li><a href="{% render 'resolve-link', url: '/policies/shipping-policy', fallback: routes.root_url %}">Shipping & Delivery</a></li>
++          <li><a href="{% render 'resolve-link', url: '/policies/refund-policy', fallback: routes.root_url %}">7-Day Easy Returns</a></li>
++          <li><a href="{% render 'resolve-link', url: '/policies/privacy-policy', fallback: routes.root_url %}">Privacy Policy</a></li>
++          <li><a href="{% render 'resolve-link', url: '/policies/terms-of-service', fallback: routes.root_url %}">Terms of Service</a></li>
++          <li><a href="{% render 'resolve-link', url: '/pages/contact', fallback: routes.root_url %}">Contact Support</a></li>
+         </ul>
+       </div>
+ 
+       <div class="spiritual-footer__col">
+         <h4 class="spiritual-footer__col-title">Company</h4>
+         <ul class="spiritual-footer__linklist">
+-          <li><a href="/pages/about">About {{ section.settings.brand_name | default: 'Astram' }}</a></li>
++          <li><a href="{% render 'resolve-link', url: '/pages/about', fallback: routes.root_url %}">About {{ section.settings.brand_name | default: 'Astram' }}</a></li>
+           {%- if section.settings.blog_url != blank -%}
+             <li><a href="{{ section.settings.blog_url }}">Spiritual Guides</a></li>
+           {%- endif -%}
+-          <li><a href="/collections/all">All Sacred Collections</a></li>
++          <li><a href="{{ routes.all_products_collection_url }}">All Sacred Collections</a></li>
+         </ul>
+       </div>
+ 
+@@ -91,7 +94,7 @@
+           {%- if section.settings.contact_email != blank -%}
+             <li><a href="mailto:{{ section.settings.contact_email }}">{{ section.settings.contact_email }}</a></li>
+           {%- endif -%}
+-          <li><a href="/pages/contact">Send a Message</a></li>
++          <li><a href="{% render 'resolve-link', url: '/pages/contact', fallback: routes.root_url %}">Send a Message</a></li>
+         </ul>
+       </div>
+     </div>
 @@ -106,7 +109,7 @@
        </div>
      </div>
@@ -1000,7 +1195,7 @@ index 8d8a0d1..a753af7 100644
      {
        "type": "text",
 diff --git a/sections/spiritual-hero.liquid b/sections/spiritual-hero.liquid
-index 91035cc..c9ecfc2 100644
+index 91035cc..94f7400 100644
 --- a/sections/spiritual-hero.liquid
 +++ b/sections/spiritual-hero.liquid
 @@ -7,7 +7,7 @@
@@ -1012,6 +1207,24 @@ index 91035cc..c9ecfc2 100644
    <div class="spiritual-hero__container">
      <div class="spiritual-hero__media-box">
        {%- if section.settings.image != blank -%}
+@@ -54,7 +54,7 @@
+         <div class="spiritual-hero__buttons">
+           {%- if section.settings.button_label_1 != blank -%}
+             <a
+-              href="{{ section.settings.button_link_1 | default: '/collections/all' }}"
++              href="{% render 'resolve-link', url: section.settings.button_link_1 %}"
+               class="button button--primary spiritual-hero__btn-primary"
+             >
+               {{ section.settings.button_label_1 | escape }}
+@@ -63,7 +63,7 @@
+ 
+           {%- if section.settings.button_label_2 != blank -%}
+             <a
+-              href="{{ section.settings.button_link_2 | default: '/collections/best-sellers' }}"
++              href="{% render 'resolve-link', url: section.settings.button_link_2 %}"
+               class="button button--secondary spiritual-hero__btn-secondary"
+             >
+               {{ section.settings.button_label_2 | escape }}
 @@ -91,6 +91,11 @@
      isolation: isolate; /* Creates a self-contained stacking context — never bleeds above the header */
    }
@@ -1178,9 +1391,27 @@ index f86320f..f8a938d 100644
 -  }
  {% endstylesheet %}
 diff --git a/snippets/header-drawer.liquid b/snippets/header-drawer.liquid
-index ecec9b3..f919d13 100644
+index ecec9b3..c6b10ca 100644
 --- a/snippets/header-drawer.liquid
 +++ b/snippets/header-drawer.liquid
+@@ -680,7 +680,7 @@
+           >
+             <a
+               id="HeaderDrawer-about-us"
+-              href="/pages/about"
++              href="{% render 'resolve-link', url: '/pages/about', fallback: routes.root_url %}"
+               class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
+             >
+               <span class="menu-drawer__menu-item-text wrap-text">About Us</span>
+@@ -693,7 +693,7 @@
+           >
+             <a
+               id="HeaderDrawer-contact"
+-              href="/pages/contact"
++              href="{% render 'resolve-link', url: '/pages/contact', fallback: routes.root_url %}"
+               class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
+             >
+               <span class="menu-drawer__menu-item-text wrap-text">Contact</span>
 @@ -835,16 +835,10 @@
          {%- endif -%}
  
@@ -1199,6 +1430,67 @@ index ecec9b3..f919d13 100644
              </div>
              <div class="menu-drawer__trust-badge">
                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+diff --git a/snippets/resolve-link.liquid b/snippets/resolve-link.liquid
+new file mode 100644
+index 0000000..95c6cd0
+--- /dev/null
++++ b/snippets/resolve-link.liquid
+@@ -0,0 +1,54 @@
++{%- doc -%}
++  Resolves a merchant-supplied link to a storefront URL that actually exists.
++  Links to unpublished collections, missing pages, and unfinished policies fall
++  back to a safe URL so navigation never lands on the 404 template.
++
++  @param {string} url - The URL to resolve
++  @param {string} [fallback] - Optional fallback URL when the target is missing
++{%- enddoc -%}
++
++{%- liquid
++  assign resolved_url = url
++  assign fallback_url = fallback | default: routes.all_products_collection_url
++
++  if url != blank and url contains '://'
++    assign resolved_url = url
++  elsif url contains '/collections/'
++    assign handle = url | split: '/collections/' | last | split: '?' | first | split: '#' | first | split: '/' | first
++    if handle != 'all'
++      assign target_collection = collections[handle]
++      if target_collection == blank
++        assign resolved_url = fallback_url
++      endif
++    endif
++  elsif url contains '/pages/'
++    assign handle = url | split: '/pages/' | last | split: '?' | first | split: '#' | first | split: '/' | first
++    assign target_page = pages[handle]
++    if target_page == blank
++      assign resolved_url = fallback_url
++    endif
++  elsif url contains '/policies/'
++    assign handle = url | split: '/policies/' | last | split: '?' | first | split: '#' | first | split: '/' | first
++    assign policy_body = blank
++    case handle
++      when 'shipping-policy'
++        assign policy_body = shop.shipping_policy.body
++      when 'refund-policy'
++        assign policy_body = shop.refund_policy.body
++      when 'privacy-policy'
++        assign policy_body = shop.privacy_policy.body
++      when 'terms-of-service'
++        assign policy_body = shop.terms_of_service.body
++      when 'subscription-policy'
++        assign policy_body = shop.subscription_policy.body
++    endcase
++    if policy_body == blank
++      assign resolved_url = fallback_url
++    endif
++  endif
++
++  if resolved_url == blank
++    assign resolved_url = fallback_url
++  endif
++-%}
++{{- resolved_url -}}
+\ No newline at end of file
 diff --git a/snippets/spiritual-product-card.liquid b/snippets/spiritual-product-card.liquid
 index 754dd77..7bb8f77 100644
 --- a/snippets/spiritual-product-card.liquid
