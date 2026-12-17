@@ -1,13 +1,31 @@
 diff --git a/blocks/_header-menu.liquid b/blocks/_header-menu.liquid
-index d9efb91..1dfd2ef 100644
+index d9efb91..c0d1d7f 100644
 --- a/blocks/_header-menu.liquid
 +++ b/blocks/_header-menu.liquid
+@@ -48,7 +48,7 @@
+             {% for link in block_settings.menu.links %}
+               <li>
+                 <a
+-                  href="{{ link.url }}"
++                  href="{% render 'resolve-link', url: link.url %}"
+                   id="MenuItem-{{ link.handle }}"
+                   class="menu-list__item"
+                   {% if link.current %}
+@@ -117,7 +117,7 @@
+               <span class="menu-list__trigger">
+             {%- endif -%}
+             <a
+-              href="{{ link.url }}"
++              href="{% render 'resolve-link', url: link.url %}"
+               data-skip-node-update="true"
+               class="menu-list__link{% if link.active %} menu-list__link--active{% endif %}"
+               {% if link.current %}
 @@ -289,7 +289,7 @@
            on:pointerleave="/deactivate"
          >
            <a
 -            href="/pages/about"
-+            href="{% render 'resolve-link', url: '/pages/about', fallback: routes.root_url %}"
++            href="{% render 'resolve-link', url: '/pages/about' %}"
              data-skip-node-update="true"
              class="menu-list__link"
              ref="menuitem"
@@ -16,10 +34,23 @@ index d9efb91..1dfd2ef 100644
          >
            <a
 -            href="/pages/contact"
-+            href="{% render 'resolve-link', url: '/pages/contact', fallback: routes.root_url %}"
++            href="{% render 'resolve-link', url: '/pages/contact' %}"
              data-skip-node-update="true"
              class="menu-list__link"
              ref="menuitem"
+diff --git a/blocks/menu.liquid b/blocks/menu.liquid
+index 7d56831..32631de 100644
+--- a/blocks/menu.liquid
++++ b/blocks/menu.liquid
+@@ -74,7 +74,7 @@
+           <ul class="list-unstyled">
+             {% for link in menu.links %}
+               <li class="menu__item {{ block_settings.link_preset }}">
+-                <a href="{{ link.url }}">
++                <a href="{% render 'resolve-link', url: link.url %}">
+                   {{ link.title }}{% if link.data_sharing_opt_out_icon %}{{ link.data_sharing_opt_out_icon }}{% endif %}
+                 </a>
+               </li>
 diff --git a/blocks/spiritual-accordions.liquid b/blocks/spiritual-accordions.liquid
 index 84d0e18..584f421 100644
 --- a/blocks/spiritual-accordions.liquid
@@ -1391,15 +1422,105 @@ index f86320f..f8a938d 100644
 -  }
  {% endstylesheet %}
 diff --git a/snippets/header-drawer.liquid b/snippets/header-drawer.liquid
-index ecec9b3..c6b10ca 100644
+index ecec9b3..d71296f 100644
 --- a/snippets/header-drawer.liquid
 +++ b/snippets/header-drawer.liquid
+@@ -174,7 +174,7 @@
+                           >
+                             <a
+                               id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+-                              href="{{ childlink.url }}"
++                              href="{% render 'resolve-link', url: childlink.url %}"
+                               class="menu-drawer__menu-item menu-drawer__menu-item--child{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                               {% if childlink.current %}
+                                 aria-current="page"
+@@ -204,7 +204,7 @@
+                   {%- endcomment -%}
+                   <a
+                     id="HeaderDrawer-{{ link.handle }}"
+-                    href="{{ link.url }}"
++                    href="{% render 'resolve-link', url: link.url %}"
+                     class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
+                     {% if link.current %}
+                       aria-current="page"
+@@ -234,7 +234,7 @@
+                         style="--menu-drawer-animation-index: {{ animation_index }};"
+                       >
+                         <a
+-                          href="{{ childlink.url }}"
++                          href="{% render 'resolve-link', url: childlink.url %}"
+                           class="menu-drawer__menu-item menu-drawer__menu-item--child menu-drawer__animated-element{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                           {% if childlink.current %}
+                             aria-current="page"
+@@ -258,7 +258,7 @@
+                   {%- endcomment -%}
+                   <a
+                     id="HeaderDrawer-{{ link.handle }}"
+-                    href="{{ link.url }}"
++                    href="{% render 'resolve-link', url: link.url %}"
+                     class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
+                     {% if link.current %}
+                       aria-current="page"
+@@ -316,7 +316,7 @@
+                             </span>
+                           </button>
+                           <a
+-                            href="{{ link.url }}"
++                            href="{% render 'resolve-link', url: link.url %}"
+                             class="menu-drawer__title focus-inset"
+                             {% if link.current %}
+                               aria-current="page"
+@@ -369,7 +369,7 @@
+                                 {%- endcomment -%}
+                                 <a
+                                   id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+-                                  href="{{ childlink.url }}"
++                                  href="{% render 'resolve-link', url: childlink.url %}"
+                                   class="menu-drawer__menu-item menu-drawer__menu-item--parent{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                   {% if childlink.current %}
+                                     aria-current="page"
+@@ -436,7 +436,7 @@
+                                           >
+                                             <a
+                                               id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+-                                              href="{{ grandchildlink.url }}"
++                                              href="{% render 'resolve-link', url: grandchildlink.url %}"
+                                               class="menu-drawer__menu-item menu-drawer__menu-item--child{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                               {% if grandchildlink.current %}
+                                                 aria-current="page"
+@@ -468,7 +468,7 @@
+                                   {%- endcomment -%}
+                                   <a
+                                     id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+-                                    href="{{ childlink.url }}"
++                                    href="{% render 'resolve-link', url: childlink.url %}"
+                                     class="menu-drawer__menu-item menu-drawer__menu-item--parent{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                     {% if childlink.current %}
+                                       aria-current="page"
+@@ -501,7 +501,7 @@
+                                       >
+                                         <a
+                                           id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+-                                          href="{{ grandchildlink.url }}"
++                                          href="{% render 'resolve-link', url: grandchildlink.url %}"
+                                           class="menu-drawer__menu-item menu-drawer__menu-item--child{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                           {% if grandchildlink.current %}
+                                             aria-current="page"
+@@ -587,7 +587,7 @@
+                   {%- endcomment -%}
+                   <a
+                     id="HeaderDrawer-{{ link.handle }}"
+-                    href="{{ link.url }}"
++                    href="{% render 'resolve-link', url: link.url %}"
+                     class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
+                     {% if link.current %}
+                       aria-current="page"
 @@ -680,7 +680,7 @@
            >
              <a
                id="HeaderDrawer-about-us"
 -              href="/pages/about"
-+              href="{% render 'resolve-link', url: '/pages/about', fallback: routes.root_url %}"
++              href="{% render 'resolve-link', url: '/pages/about' %}"
                class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
              >
                <span class="menu-drawer__menu-item-text wrap-text">About Us</span>
@@ -1408,7 +1529,7 @@ index ecec9b3..c6b10ca 100644
              <a
                id="HeaderDrawer-contact"
 -              href="/pages/contact"
-+              href="{% render 'resolve-link', url: '/pages/contact', fallback: routes.root_url %}"
++              href="{% render 'resolve-link', url: '/pages/contact' %}"
                class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
              >
                <span class="menu-drawer__menu-item-text wrap-text">Contact</span>
@@ -1430,12 +1551,25 @@ index ecec9b3..c6b10ca 100644
              </div>
              <div class="menu-drawer__trust-badge">
                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+diff --git a/snippets/mega-menu-list.liquid b/snippets/mega-menu-list.liquid
+index 173ecd1..4786fd6 100644
+--- a/snippets/mega-menu-list.liquid
++++ b/snippets/mega-menu-list.liquid
+@@ -108,7 +108,7 @@
+     %}
+     <div>
+       <a
+-        href="{{ link.url }}"
++        href="{% render 'resolve-link', url: link.url %}"
+         class="mega-menu__link {% if link.links != blank %}mega-menu__link--parent{% endif %}"
+       >
+         {% if menu_content_type == 'collection_images' %}
 diff --git a/snippets/resolve-link.liquid b/snippets/resolve-link.liquid
 new file mode 100644
-index 0000000..95c6cd0
+index 0000000..926fdc8
 --- /dev/null
 +++ b/snippets/resolve-link.liquid
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,55 @@
 +{%- doc -%}
 +  Resolves a merchant-supplied link to a storefront URL that actually exists.
 +  Links to unpublished collections, missing pages, and unfinished policies fall
@@ -1447,7 +1581,8 @@ index 0000000..95c6cd0
 +
 +{%- liquid
 +  assign resolved_url = url
-+  assign fallback_url = fallback | default: routes.all_products_collection_url
++  assign collection_fallback = fallback | default: routes.all_products_collection_url
++  assign page_fallback = fallback | default: routes.root_url
 +
 +  if url != blank and url contains '://'
 +    assign resolved_url = url
@@ -1456,14 +1591,14 @@ index 0000000..95c6cd0
 +    if handle != 'all'
 +      assign target_collection = collections[handle]
 +      if target_collection == blank
-+        assign resolved_url = fallback_url
++        assign resolved_url = collection_fallback
 +      endif
 +    endif
 +  elsif url contains '/pages/'
 +    assign handle = url | split: '/pages/' | last | split: '?' | first | split: '#' | first | split: '/' | first
 +    assign target_page = pages[handle]
 +    if target_page == blank
-+      assign resolved_url = fallback_url
++      assign resolved_url = page_fallback
 +    endif
 +  elsif url contains '/policies/'
 +    assign handle = url | split: '/policies/' | last | split: '?' | first | split: '#' | first | split: '/' | first
@@ -1481,12 +1616,12 @@ index 0000000..95c6cd0
 +        assign policy_body = shop.subscription_policy.body
 +    endcase
 +    if policy_body == blank
-+      assign resolved_url = fallback_url
++      assign resolved_url = page_fallback
 +    endif
 +  endif
 +
 +  if resolved_url == blank
-+    assign resolved_url = fallback_url
++    assign resolved_url = collection_fallback
 +  endif
 +-%}
 +{{- resolved_url -}}
