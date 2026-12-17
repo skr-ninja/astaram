@@ -1,0 +1,1431 @@
+diff --git a/blocks/spiritual-accordions.liquid b/blocks/spiritual-accordions.liquid
+index 84d0e18..584f421 100644
+--- a/blocks/spiritual-accordions.liquid
++++ b/blocks/spiritual-accordions.liquid
+@@ -59,11 +59,11 @@
+         {%- case col_handle -%}
+           {%- when 'rudraksha' -%}
+             <p>
+-              In Vedic cosmology, Rudraksha beads are revered botanical tears of Lord Shiva, cherished across millennia for fostering meditation, mental poise, and spiritual equilibrium. Naturally occurring electromagnetic properties within authentic Himalayan seeds are traditionally believed to stabilize bio-frequencies and encourage mindful concentration.
++              In Vedic cosmology, Rudraksha beads are revered botanical tears of Lord Shiva, cherished across millennia for fostering meditation, mental poise, and spiritual equilibrium. These beads are traditionally associated with calm, focus, and mindful concentration during meditation and daily practice.
+             </p>
+           {%- when 'karungali' -%}
+             <p>
+-              Karungali (Black Ebony Wood) holds profound reverence in South Indian temple traditions and ancient agamic rituals. Sourced from mature, naturally dense ebony timber, it has been cherished by spiritual seekers as a grounded bio-shield against negative environmental vibrations.
++              Karungali (Black Ebony Wood) holds profound reverence in South Indian temple traditions and ancient agamic rituals. Sourced from mature, naturally dense ebony timber, it is valued by spiritual seekers for its grounded, steadying presence in daily practice.
+             </p>
+           {%- when 'gemstone-bracelets' -%}
+             <p>
+diff --git a/blocks/whatsapp-button.liquid b/blocks/whatsapp-button.liquid
+index 94cf958..0676dec 100644
+--- a/blocks/whatsapp-button.liquid
++++ b/blocks/whatsapp-button.liquid
+@@ -93,7 +93,7 @@
+       "type": "text",
+       "id": "phone_number",
+       "label": "WhatsApp Phone Number",
+-      "default": "+91 98765 43210",
++      "default": "",
+       "info": "Include country code (e.g. +91 for India)."
+     },
+     {
+diff --git a/config/settings_schema.json b/config/settings_schema.json
+index b409c7c..fad8db9 100644
+--- a/config/settings_schema.json
++++ b/config/settings_schema.json
+@@ -100,6 +100,18 @@
+         "id": "color_border",
+         "label": "Border (Subtle Sandstone)",
+         "default": "#E5DFD7"
++      },
++      {
++        "type": "color",
++        "id": "color_surface",
++        "label": "Surface / Card Background",
++        "default": "#FFFFFF"
++      },
++      {
++        "type": "color",
++        "id": "color_muted",
++        "label": "Muted Text",
++        "default": "#6B645C"
+       }
+     ]
+   },
+@@ -2222,8 +2234,7 @@
+         "type": "text",
+         "id": "whatsapp_phone_number",
+         "label": "WhatsApp Phone Number",
+-        "default": "+91 98765 43210",
+-        "info": "Include country code (e.g. +91 for India)."
++        "info": "Include country code (e.g. +91 for India). Leave blank to hide WhatsApp CTAs."
+       },
+       {
+         "type": "text",
+diff --git a/locales/en.default.schema.json b/locales/en.default.schema.json
+index 743ce0c..b0d116f 100644
+--- a/locales/en.default.schema.json
++++ b/locales/en.default.schema.json
+@@ -209,7 +209,7 @@
+     "real_people": "<p>Real people making great products</p>",
+     "related_product": "<h2>Related products</h2>",
+     "return_policy": "<h2>What is the return policy?</h2>",
+-    "reviews": "<p>★★★★★ 368 Reviews</p>",
++    "reviews": "<p>Customer reviews</p>",
+     "share_information_about_your": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>",
+     "shipping_based_on_location": "<p>Shipping is calculated based on your location and the items in your order. You will always know the shipping price before you purchase.</p>",
+     "shop_by_collection": "<h3>Shop by collection</h3>",
+diff --git a/sections/about-contact-cta.liquid b/sections/about-contact-cta.liquid
+index 9f55ec2..214e51b 100644
+--- a/sections/about-contact-cta.liquid
++++ b/sections/about-contact-cta.liquid
+@@ -3,7 +3,7 @@
+   Direct assistance and guidance CTA with Contact Us page link and WhatsApp consultation.
+ {% endcomment %}
+ 
+-<div class="about-contact-cta section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++<div class="about-contact-cta section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+   <div class="page-width about-contact-cta__container">
+     <div class="about-contact-cta__box text-center">
+       <span class="about-contact-cta__icon" aria-hidden="true">💬</span>
+@@ -19,9 +19,9 @@
+           {{ section.settings.contact_label | default: 'Contact Us' }}
+         </a>
+ 
+-        {%- if section.settings.enable_whatsapp -%}
++        {%- if section.settings.enable_whatsapp and section.settings.whatsapp_number != blank -%}
+           <a
+-            href="https://wa.me/{{ section.settings.whatsapp_number | default: '919876543210' }}?text={{ 'Hello Astram, I have a question about your spiritual products.' | url_encode }}"
++            href="https://wa.me/{{ section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' }}?text={{ 'Hello Astram, I have a question about your spiritual products.' | url_encode }}"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="button button--secondary about-contact-cta__whatsapp-btn"
+@@ -199,7 +199,7 @@
+       "type": "text",
+       "id": "whatsapp_number",
+       "label": "WhatsApp Phone Number",
+-      "default": "919876543210",
++      "default": "",
+       "info": "Include country code without '+' or special characters."
+     },
+     {
+diff --git a/sections/about-customer-experience.liquid b/sections/about-customer-experience.liquid
+index cea077d..a0f91cd 100644
+--- a/sections/about-customer-experience.liquid
++++ b/sections/about-customer-experience.liquid
+@@ -3,7 +3,7 @@
+   Visualizes the customer journey from discovery through unboxing with calm, progressive steps.
+ {% endcomment %}
+ 
+-<div class="about-cx section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++<div class="about-cx section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+   <div class="page-width about-cx__container">
+     <div class="about-cx__header text-center">
+       {%- if section.settings.eyebrow != blank -%}
+diff --git a/sections/about-founder.liquid b/sections/about-founder.liquid
+index c6230d1..aa509c4 100644
+--- a/sections/about-founder.liquid
++++ b/sections/about-founder.liquid
+@@ -4,7 +4,7 @@
+ {% endcomment %}
+ 
+ {%- if section.settings.enable_founder and section.settings.founder_name != blank -%}
+-  <div class="about-founder section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++  <div class="about-founder section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+     <div class="page-width about-founder__container">
+       <div class="about-founder__grid{% unless section.settings.founder_image != blank %} about-founder__grid--no-image{% endunless %}">
+         
+diff --git a/sections/about-hero.liquid b/sections/about-hero.liquid
+index 2bd2bf0..2f2af3a 100644
+--- a/sections/about-hero.liquid
++++ b/sections/about-hero.liquid
+@@ -3,7 +3,7 @@
+   Displays the breadcrumbs, calm editorial hero heading, subheading, and optional hero image.
+ {% endcomment %}
+ 
+-<div class="about-hero section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++<div class="about-hero section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+   <div class="page-width about-hero__container">
+     {%- if section.settings.show_breadcrumbs -%}
+       <div class="about-hero__breadcrumbs">
+diff --git a/sections/about-quality.liquid b/sections/about-quality.liquid
+index aa82784..8a00838 100644
+--- a/sections/about-quality.liquid
++++ b/sections/about-quality.liquid
+@@ -3,7 +3,7 @@
+   Explains the business's actual standards for materials, clear product descriptions, certification policy, packaging, and returns.
+ {% endcomment %}
+ 
+-<div class="about-quality section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++<div class="about-quality section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+   <div class="page-width about-quality__container">
+     <div class="about-quality__header text-center">
+       {%- if section.settings.eyebrow != blank -%}
+diff --git a/sections/about-story.liquid b/sections/about-story.liquid
+index 0c3d765..1e9f16a 100644
+--- a/sections/about-story.liquid
++++ b/sections/about-story.liquid
+@@ -3,7 +3,7 @@
+   Editorial story presentation with optional media, flexible alignment, and calm spiritual aesthetics.
+ {% endcomment %}
+ 
+-<div class="about-story section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++<div class="about-story section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+   <div class="page-width about-story__container">
+     <div class="about-story__grid about-story__grid--image-{{ section.settings.image_position }}{% unless section.settings.image != blank %} about-story__grid--no-image{% endunless %}">
+       
+diff --git a/sections/about-tradition.liquid b/sections/about-tradition.liquid
+index d3eecb7..1cce9bd 100644
+--- a/sections/about-tradition.liquid
++++ b/sections/about-tradition.liquid
+@@ -3,7 +3,7 @@
+   Articulates the store's philosophy of honoring sacred Indian heritage while maintaining strict truth-in-advertising and no-medical-claims policies.
+ {% endcomment %}
+ 
+-<div class="about-tradition section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++<div class="about-tradition section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+   <div class="page-width about-tradition__container">
+     <div class="about-tradition__inner">
+       <span class="about-tradition__icon-lead" aria-hidden="true">🕉️</span>
+diff --git a/sections/collection-hero.liquid b/sections/collection-hero.liquid
+index 3dbfaba..e726b31 100644
+--- a/sections/collection-hero.liquid
++++ b/sections/collection-hero.liquid
+@@ -6,7 +6,7 @@
+ <div
+   class="collection-hero text-{{ section.settings.text_alignment }}{% if section.settings.show_collection_image and collection.image != blank %} collection-hero--with-image{% endif %}"
+   style="--hero-pt: {{ section.settings.padding_top }}px; --hero-pb: {{ section.settings.padding_bottom }}px;"
+->
++  {{ section.shopify_attributes }}>
+   <div class="page-width">
+     {%- if section.settings.show_breadcrumb -%}
+       {%- render 'breadcrumb' -%}
+diff --git a/sections/collection-information.liquid b/sections/collection-information.liquid
+index 1ee71dd..3f2d671 100644
+--- a/sections/collection-information.liquid
++++ b/sections/collection-information.liquid
+@@ -8,7 +8,7 @@
+   class="collection-information section spacing-style"
+   id="collection-information-{{ section.id }}"
+   style="--info-pt: {{ section.settings.padding_top }}px; --info-pb: {{ section.settings.padding_bottom }}px;"
+->
++  {{ section.shopify_attributes }}>
+   <div class="page-width">
+     <div class="collection-information__card">
+       <div class="collection-information__header">
+@@ -35,7 +35,7 @@
+                 In Vedic tradition, Rudraksha beads are revered botanical seeds of the <em>Elaeocarpus ganitrus</em> tree, traditionally worn for centuries across the Indian subcontinent for focus, meditation, and spiritual practice. Sourced from sacred old-growth groves in the Himalayan foothills, each bead is distinguished by its natural mukhi grooves and cellular structure.
+               </p>
+               <p>
+-                Every Rudraksha bead in our collection is individually tested for natural density and authenticity, cleansed with pure mountain water, and prepared in accordance with traditional sanctification practices before dispatch.
++                Every Rudraksha bead is individually inspected, cleansed with pure mountain water, and prepared in accordance with traditional sanctification practices before dispatch.
+               </p>
+             {%- when 'karungali' -%}
+               <p>
+diff --git a/sections/contact-form.liquid b/sections/contact-form.liquid
+index ad65d25..9e7679f 100644
+--- a/sections/contact-form.liquid
++++ b/sections/contact-form.liquid
+@@ -4,7 +4,7 @@
+   prominent security notice, and privacy policy linking.
+ {% endcomment %}
+ 
+-<div class="contact-form-section section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++<div class="contact-form-section section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+   <div class="page-width contact-form-section__container">
+     <div class="contact-form-section__card">
+       <div class="contact-form-section__header text-center">
+@@ -19,7 +19,7 @@
+ 
+       {%- form 'contact', id: 'ContactFormStandalone', class: 'contact-form' -%}
+         {%- if form.posted_successfully? -%}
+-          <div class="contact-form__alert contact-form__alert--success" role="status" tabindex="-1" autofocus>
++          <div class="contact-form__alert contact-form__alert--success" role="status" tabindex="-1">
+             <div class="contact-form__alert-icon" aria-hidden="true">✓</div>
+             <div class="contact-form__alert-body">
+               <h3 class="contact-form__alert-heading">Message Sent Successfully</h3>
+@@ -34,7 +34,7 @@
+         {%- endif -%}
+ 
+         {%- if form.errors -%}
+-          <div class="contact-form__alert contact-form__alert--error" role="alert" tabindex="-1" autofocus>
++          <div class="contact-form__alert contact-form__alert--error" role="alert" tabindex="-1">
+             <div class="contact-form__alert-icon" aria-hidden="true">!</div>
+             <div class="contact-form__alert-body">
+               <h3 class="contact-form__alert-heading">Please Check Your Submission</h3>
+@@ -68,7 +68,7 @@
+                 id="StandaloneContactForm-name"
+                 name="contact[name]"
+                 class="contact-form__input"
+-                value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
++                value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}"
+                 autocomplete="name"
+                 required
+                 aria-required="true"
+@@ -86,7 +86,7 @@
+                 id="StandaloneContactForm-email"
+                 name="contact[email]"
+                 class="contact-form__input"
+-                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
++                value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"
+                 autocomplete="email"
+                 spellcheck="false"
+                 autocapitalize="off"
+@@ -95,7 +95,6 @@
+                 placeholder="name@example.com"
+                 {% if form.errors contains 'email' %}
+                   aria-invalid="true"
+-                  aria-describedby="StandaloneContactForm-email-error"
+                 {% endif %}
+               >
+             </div>
+@@ -111,7 +110,7 @@
+                   id="StandaloneContactForm-phone"
+                   name="contact[phone]"
+                   class="contact-form__input"
+-                  value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
++                  value="{% if form.phone %}{{ form.phone | escape }}{% elsif customer %}{{ customer.phone | escape }}{% endif %}"
+                   autocomplete="tel"
+                   placeholder="+91 98765 43210"
+                 >
+@@ -166,7 +165,7 @@
+                 required
+                 aria-required="true"
+                 placeholder="How can our customer care team assist you today?"
+-              >{{ form.body }}</textarea>
++              >{{ form.body | escape }}</textarea>
+             </div>
+ 
+             {% comment %} Security Notice {% endcomment %}
+diff --git a/sections/contact-helpful-links.liquid b/sections/contact-helpful-links.liquid
+index ed37e43..392b2f0 100644
+--- a/sections/contact-helpful-links.liquid
++++ b/sections/contact-helpful-links.liquid
+@@ -3,7 +3,7 @@
+   Provides direct navigation to store policies, about us story, and sacred collections.
+ {% endcomment %}
+ 
+-<div class="contact-helpful-links section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++<div class="contact-helpful-links section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+   <div class="page-width contact-helpful-links__container">
+     <div class="contact-helpful-links__header text-center">
+       {%- if section.settings.eyebrow != blank -%}
+diff --git a/sections/contact-hero.liquid b/sections/contact-hero.liquid
+index 9e9e87e..b188163 100644
+--- a/sections/contact-hero.liquid
++++ b/sections/contact-hero.liquid
+@@ -3,7 +3,7 @@
+   Accessible hero section featuring breadcrumbs, sacred eyebrow, and welcoming assistance copy.
+ {% endcomment %}
+ 
+-<div class="contact-hero section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++<div class="contact-hero section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+   <div class="page-width contact-hero__container">
+     {%- if section.settings.show_breadcrumbs -%}
+       <div class="contact-hero__breadcrumbs">
+diff --git a/sections/contact-main.liquid b/sections/contact-main.liquid
+index 3b0c99f..059cf6c 100644
+--- a/sections/contact-main.liquid
++++ b/sections/contact-main.liquid
+@@ -4,7 +4,7 @@
+   Right column features native Shopify contact form with accessible validation and security notice.
+ {% endcomment %}
+ 
+-<div class="contact-main section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++<div class="contact-main section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+   <div class="page-width contact-main__container">
+     <div class="contact-main__grid">
+ 
+@@ -139,7 +139,7 @@
+ 
+           {%- form 'contact', id: 'ContactForm', class: 'contact-form' -%}
+             {%- if form.posted_successfully? -%}
+-              <div class="contact-form__alert contact-form__alert--success" role="status" tabindex="-1" autofocus>
++              <div class="contact-form__alert contact-form__alert--success" role="status" tabindex="-1">
+                 <div class="contact-form__alert-icon" aria-hidden="true">✓</div>
+                 <div class="contact-form__alert-body">
+                   <h3 class="contact-form__alert-heading">Message Received</h3>
+@@ -154,7 +154,7 @@
+             {%- endif -%}
+ 
+             {%- if form.errors -%}
+-              <div class="contact-form__alert contact-form__alert--error" role="alert" tabindex="-1" autofocus>
++              <div class="contact-form__alert contact-form__alert--error" role="alert" tabindex="-1">
+                 <div class="contact-form__alert-icon" aria-hidden="true">!</div>
+                 <div class="contact-form__alert-body">
+                   <h3 class="contact-form__alert-heading">Please Check Your Submission</h3>
+@@ -188,7 +188,7 @@
+                     id="ContactForm-name"
+                     name="contact[name]"
+                     class="contact-form__input"
+-                    value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
++                    value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}"
+                     autocomplete="name"
+                     required
+                     aria-required="true"
+@@ -206,7 +206,7 @@
+                     id="ContactForm-email"
+                     name="contact[email]"
+                     class="contact-form__input"
+-                    value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
++                    value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"
+                     autocomplete="email"
+                     spellcheck="false"
+                     autocapitalize="off"
+@@ -215,7 +215,6 @@
+                     placeholder="name@example.com"
+                     {% if form.errors contains 'email' %}
+                       aria-invalid="true"
+-                      aria-describedby="ContactForm-email-error"
+                     {% endif %}
+                   >
+                 </div>
+@@ -231,7 +230,7 @@
+                       id="ContactForm-phone"
+                       name="contact[phone]"
+                       class="contact-form__input"
+-                      value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
++                      value="{% if form.phone %}{{ form.phone | escape }}{% elsif customer %}{{ customer.phone | escape }}{% endif %}"
+                       autocomplete="tel"
+                       placeholder="+91 98765 43210"
+                     >
+@@ -286,7 +285,7 @@
+                     required
+                     aria-required="true"
+                     placeholder="How can our customer care team assist you today?"
+-                  >{{ form.body }}</textarea>
++                  >{{ form.body | escape }}</textarea>
+                 </div>
+ 
+                 {% comment %} Security Notice {% endcomment %}
+diff --git a/sections/contact-methods.liquid b/sections/contact-methods.liquid
+index 13e0821..70cd3e2 100644
+--- a/sections/contact-methods.liquid
++++ b/sections/contact-methods.liquid
+@@ -4,7 +4,7 @@
+   Zero fictional details are hard-coded; all unconfigured fields cleanly hide.
+ {% endcomment %}
+ 
+-<div class="contact-methods-section section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++<div class="contact-methods-section section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+   <div class="page-width contact-methods-section__container">
+     <div class="contact-methods-section__header text-center">
+       {%- if section.settings.eyebrow != blank -%}
+diff --git a/sections/contact-order-support.liquid b/sections/contact-order-support.liquid
+index 118dc41..3c1fc56 100644
+--- a/sections/contact-order-support.liquid
++++ b/sections/contact-order-support.liquid
+@@ -4,7 +4,7 @@
+   and explicit warnings against sharing payment credentials or OTPs.
+ {% endcomment %}
+ 
+-<div class="contact-order-support section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++<div class="contact-order-support section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+   <div class="page-width contact-order-support__container">
+     <div class="contact-order-support__header text-center">
+       <span class="contact-order-support__eyebrow">{{ section.settings.eyebrow | default: 'Order Assistance' }}</span>
+diff --git a/sections/curated-best-sellers.liquid b/sections/curated-best-sellers.liquid
+index a6ca653..0c77e48 100644
+--- a/sections/curated-best-sellers.liquid
++++ b/sections/curated-best-sellers.liquid
+@@ -1,14 +1,16 @@
+ {% comment %}
+   Astram - Best Sellers Section
+   Clean, minimal, image-focused product grid (4-col desktop / 2-col mobile).
+-  Includes: 4:5 image, wishlist trigger, title, rating, price, compare-at price, discount badge, quick add.
++  Includes: 4:5 image, title, rating, price, compare-at price, discount badge, quick add.
+ {% endcomment %}
+ 
++{%- assign collection = section.settings.collection -%}
++{%- if collection != blank and collection.products.size > 0 or request.design_mode -%}
+ <section
+   class="curated-best-sellers section spacing-style"
+   id="curated-best-sellers-{{ section.id }}"
+   data-testid="curated-best-sellers"
+->
++  {{ section.shopify_attributes }}>
+   <div class="page-width">
+     <div class="curated-best-sellers__header">
+       {%- if section.settings.subheading != blank -%}
+@@ -20,54 +22,12 @@
+     </div>
+ 
+     <div class="curated-best-sellers__grid">
+-      {%- assign collection = section.settings.collection -%}
+       {%- if collection != blank and collection.products.size > 0 -%}
+         {%- for product in collection.products limit: section.settings.products_to_show -%}
+           {%- render 'spiritual-product-card', product: product -%}
+         {%- endfor -%}
+-      {%- else -%}
+-        {%- comment -%} Graceful Spiritual Demo Cards if no products seeded yet {%- endcomment -%}
+-        {%- assign sample_products = "Original 5-Mukhi Himalayan Mala|1899|2499|4.9|84|Rudraksha,Siddh Karungali Protection Kada|1499|1999|5.0|112|Karungali,Natural Amethyst Calm Bracelet|2199|2799|4.8|39|Gemstone,Pure Silver Om Trishul Locket|3499|4200|4.9|28|Jewellery" | split: "," -%}
+-        {%- for item in sample_products -%}
+-          {%- assign p = item | split: "|" -%}
+-          <div class="spiritual-card">
+-            <div class="spiritual-card__media-wrapper">
+-              <span class="spiritual-card__badge spiritual-card__badge--discount">Save ₹{{ p[2] | minus: p[1] }}</span>
+-              <button
+-                type="button"
+-                class="spiritual-card__wishlist-btn"
+-                aria-label="Add to Wishlist"
+-                title="Save for later"
+-              >
+-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+-                </svg>
+-              </button>
+-              <div class="spiritual-card__placeholder">
+-                <span class="spiritual-card__placeholder-badge">{{ p[5] }}</span>
+-                <span class="spiritual-card__placeholder-icon">✦</span>
+-              </div>
+-            </div>
+-
+-            <div class="spiritual-card__content">
+-              <div class="spiritual-card__rating">
+-                <span class="spiritual-card__stars">★★★★★</span>
+-                <span class="spiritual-card__rating-text">{{ p[3] }} ({{ p[4] }})</span>
+-              </div>
+-              <h3 class="spiritual-card__title">{{ p[0] }}</h3>
+-              <div class="spiritual-card__price-row">
+-                <span class="spiritual-card__price">₹{{ p[1] }}</span>
+-                <span class="spiritual-card__compare-price">₹{{ p[2] }}</span>
+-              </div>
+-              <button
+-                type="button"
+-                class="spiritual-card__quick-add-btn"
+-              >
+-                + Quick Add
+-              </button>
+-            </div>
+-          </div>
+-        {%- endfor -%}
++      {%- elsif request.design_mode -%}
++        <p class="curated-best-sellers__empty">Select a collection to display products. Nothing is shown on the storefront until a collection with products is chosen.</p>
+       {%- endif -%}
+     </div>
+ 
+@@ -80,6 +40,7 @@
+     {%- endif -%}
+   </div>
+ </section>
++{%- endif -%}
+ 
+ {% stylesheet %}
+   .curated-best-sellers {
+@@ -120,6 +81,12 @@
+     gap: clamp(1rem, 2vw, 1.75rem);
+   }
+ 
++  .curated-best-sellers__empty {
++    grid-column: 1 / -1;
++    text-align: center;
++    color: var(--color-muted, #6B645C);
++  }
++
+   @media (max-width: 989px) {
+     .curated-best-sellers__grid {
+       grid-template-columns: repeat(2, 1fr);
+@@ -127,188 +94,6 @@
+     }
+   }
+ 
+-  .spiritual-card {
+-    display: flex;
+-    flex-direction: column;
+-    background-color: var(--color-surface, #FFFFFF);
+-    border-radius: var(--radius-md, 8px);
+-    overflow: hidden;
+-    position: relative;
+-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+-  }
+-
+-  .spiritual-card:hover {
+-    transform: translateY(-4px);
+-    box-shadow: 0 8px 20px rgba(61, 35, 20, 0.08);
+-  }
+-
+-  .spiritual-card__media-wrapper {
+-    position: relative;
+-    width: 100%;
+-    aspect-ratio: 4 / 5;
+-    background-color: #EFE9E2;
+-    overflow: hidden;
+-  }
+-
+-  .spiritual-card__image {
+-    width: 100%;
+-    height: 100%;
+-    object-fit: cover;
+-    transition: transform 0.4s ease;
+-  }
+-
+-  .spiritual-card:hover .spiritual-card__image {
+-    transform: scale(1.04);
+-  }
+-
+-  .spiritual-card__placeholder {
+-    width: 100%;
+-    height: 100%;
+-    display: flex;
+-    flex-direction: column;
+-    align-items: center;
+-    justify-content: center;
+-    background: radial-gradient(circle, #EDE6DC 0%, #E3D9CD 100%);
+-  }
+-
+-  .spiritual-card__placeholder-badge {
+-    font-family: var(--font-subheading--family, 'Plus Jakarta Sans', sans-serif);
+-    font-size: 0.75rem;
+-    letter-spacing: 0.1em;
+-    text-transform: uppercase;
+-    color: var(--color-muted, #6B645C);
+-    margin-bottom: 0.5rem;
+-  }
+-
+-  .spiritual-card__placeholder-icon {
+-    font-size: 2.25rem;
+-    color: var(--color-accent, #9C752B);
+-    opacity: 0.5;
+-  }
+-
+-  .spiritual-card__badge {
+-    position: absolute;
+-    top: 10px;
+-    left: 10px;
+-    z-index: 2;
+-    padding: 0.25rem 0.6rem;
+-    border-radius: 4px;
+-    font-size: 0.71875rem;
+-    font-weight: 600;
+-    letter-spacing: 0.04em;
+-    text-transform: uppercase;
+-  }
+-
+-  .spiritual-card__badge--discount {
+-    background-color: var(--color-accent, #9C752B);
+-    color: #FAF8F5;
+-  }
+-
+-  .spiritual-card__wishlist-btn {
+-    position: absolute;
+-    top: 10px;
+-    right: 10px;
+-    z-index: 2;
+-    width: 36px;
+-    height: 36px;
+-    border-radius: 50%;
+-    background-color: rgba(255, 255, 255, 0.85);
+-    backdrop-filter: blur(4px);
+-    border: none;
+-    display: flex;
+-    align-items: center;
+-    justify-content: center;
+-    color: var(--color-primary, #3D2314);
+-    cursor: pointer;
+-    transition: background-color 0.2s ease, transform 0.2s ease;
+-  }
+-
+-  .spiritual-card__wishlist-btn:hover {
+-    background-color: #FFFFFF;
+-    transform: scale(1.1);
+-  }
+-
+-  .spiritual-card__content {
+-    padding: 1rem;
+-    display: flex;
+-    flex-direction: column;
+-    flex-grow: 1;
+-  }
+-
+-  .spiritual-card__rating {
+-    display: flex;
+-    align-items: center;
+-    gap: 0.35rem;
+-    margin-bottom: 0.35rem;
+-  }
+-
+-  .spiritual-card__stars {
+-    color: var(--color-accent, #9C752B);
+-    font-size: 0.75rem;
+-    letter-spacing: 0.05em;
+-  }
+-
+-  .spiritual-card__rating-text {
+-    font-size: 0.75rem;
+-    color: var(--color-muted, #6B645C);
+-  }
+-
+-  .spiritual-card__title {
+-    font-family: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
+-    font-size: 1.15rem;
+-    font-weight: 600;
+-    color: var(--color-text, #1E1B18);
+-    margin: 0 0 0.5rem 0;
+-    line-height: 1.3;
+-    display: -webkit-box;
+-    -webkit-line-clamp: 2;
+-    -webkit-box-orient: vertical;
+-    overflow: hidden;
+-  }
+-
+-  .spiritual-card__price-row {
+-    display: flex;
+-    align-items: baseline;
+-    gap: 0.5rem;
+-    margin-bottom: 0.875rem;
+-  }
+-
+-  .spiritual-card__price {
+-    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+-    font-size: 1.05rem;
+-    font-weight: 700;
+-    color: var(--color-primary, #3D2314);
+-  }
+-
+-  .spiritual-card__compare-price {
+-    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+-    font-size: 0.875rem;
+-    text-decoration: line-through;
+-    color: var(--color-muted, #6B645C);
+-  }
+-
+-  .spiritual-card__quick-add-btn {
+-    width: 100%;
+-    margin-top: auto;
+-    padding: 0.625rem;
+-    background-color: transparent;
+-    color: var(--color-primary, #3D2314);
+-    border: 1px solid var(--color-border, #E5DFD7);
+-    border-radius: var(--radius-sm, 4px);
+-    font-family: var(--font-body--family, 'Plus Jakarta Sans', sans-serif);
+-    font-size: 0.8125rem;
+-    font-weight: 600;
+-    cursor: pointer;
+-    transition: all 0.2s ease;
+-    min-height: 40px;
+-  }
+-
+-  .spiritual-card__quick-add-btn:hover {
+-    background-color: var(--color-primary, #3D2314);
+-    color: #FAF8F5;
+-    border-color: var(--color-primary, #3D2314);
+-  }
+-
+   .curated-best-sellers__footer {
+     text-align: center;
+     margin-top: clamp(2rem, 3.5vw, 3rem);
+diff --git a/sections/customer-reviews.liquid b/sections/customer-reviews.liquid
+index 7156180..1c3a1c2 100644
+--- a/sections/customer-reviews.liquid
++++ b/sections/customer-reviews.liquid
+@@ -24,8 +24,13 @@
+       <div class="customer-reviews__grid">
+         {%- for block in section.blocks -%}
+           <div class="review-card" {{ block.shopify_attributes }}>
+-            <div class="review-card__stars">★★★★★</div>
+-            <p class="review-card__text">“{{ block.settings.review_text | escape }}”</p>
++            {%- assign review_rating = block.settings.rating | plus: 0 -%}
++            {%- if review_rating > 0 -%}
++              <div class="review-card__stars" aria-label="{{ review_rating }} out of 5 stars">
++                {%- for star in (1..review_rating) -%}★{%- endfor -%}
++              </div>
++            {%- endif -%}
++            <p class="review-card__text">“{{ block.settings.review_text | escape | newline_to_br }}”</p>
+             <div class="review-card__author-row">
+               <div class="review-card__author-info">
+                 <span class="review-card__author-name">{{ block.settings.author_name | escape }}</span>
+@@ -198,35 +203,45 @@
+       "type": "review",
+       "name": "Verified Review",
+       "settings": [
++        {
++          "type": "select",
++          "id": "rating",
++          "label": "Star Rating (optional)",
++          "options": [
++            { "value": "", "label": "No stars" },
++            { "value": "1", "label": "1 star" },
++            { "value": "2", "label": "2 stars" },
++            { "value": "3", "label": "3 stars" },
++            { "value": "4", "label": "4 stars" },
++            { "value": "5", "label": "5 stars" }
++          ],
++          "default": ""
++        },
+         {
+           "type": "textarea",
+           "id": "review_text",
+-          "label": "Review Quote",
+-          "default": "The 5-mukhi Rudraksha mala has a distinct authentic texture and weight. It came with the lab certificate and ganga jal vial. Pure reverence."
++          "label": "Review Quote"
+         },
+         {
+           "type": "text",
+           "id": "author_name",
+-          "label": "Customer Name",
+-          "default": "Rajesh V."
++          "label": "Customer Name"
+         },
+         {
+           "type": "text",
+           "id": "author_city",
+-          "label": "City / Location",
+-          "default": "Bengaluru"
++          "label": "City / Location"
+         },
+         {
+           "type": "checkbox",
+           "id": "verified",
+           "label": "Verified Buyer Badge",
+-          "default": true
++          "default": false
+         },
+         {
+           "type": "text",
+           "id": "product_purchased",
+-          "label": "Product Purchased",
+-          "default": "5-Mukhi Himalayan Rudraksha Mala"
++          "label": "Product Purchased"
+         }
+       ]
+     }
+diff --git a/sections/featured-product-split.liquid b/sections/featured-product-split.liquid
+index a9d4a61..f3961dd 100644
+--- a/sections/featured-product-split.liquid
++++ b/sections/featured-product-split.liquid
+@@ -8,7 +8,7 @@
+   class="featured-product-split section spacing-style"
+   id="featured-product-split-{{ section.id }}"
+   data-testid="featured-product-split"
+->
++  {{ section.shopify_attributes }}>
+   <div class="page-width">
+     {%- assign featured_product = section.settings.product -%}
+ 
+@@ -57,14 +57,23 @@
+           {%- endif -%}
+         </h2>
+ 
+-        <div class="featured-split-card__rating">
+-          <span class="featured-split-card__stars">★★★★★</span>
+-          <span class="featured-split-card__rating-score">4.9 / 5.0</span>
+-          <span class="featured-split-card__rating-count">(128 Verified Buyers)</span>
+-        </div>
++        {%- if featured_product != blank -%}
++          {%- assign featured_rating = featured_product.metafields.reviews.rating.value -%}
++        {%- endif -%}
++        {%- if featured_rating != blank -%}
++          <div class="featured-split-card__rating">
++            <span class="featured-split-card__stars" aria-hidden="true">★</span>
++            <span class="featured-split-card__rating-score">{{ featured_rating }} / 5.0</span>
++            {%- if featured_product.metafields.reviews.rating_count.value != blank -%}
++              <span class="featured-split-card__rating-count">
++                ({{ featured_product.metafields.reviews.rating_count.value }} reviews)
++              </span>
++            {%- endif -%}
++          </div>
++        {%- endif -%}
+ 
+-        <div class="featured-split-card__price-box">
+-          {%- if featured_product != blank -%}
++        {%- if featured_product != blank -%}
++          <div class="featured-split-card__price-box">
+             <span class="featured-split-card__price">{{ featured_product.price | money }}</span>
+             {%- if featured_product.compare_at_price > featured_product.price -%}
+               <span class="featured-split-card__compare-price">{{ featured_product.compare_at_price | money }}</span>
+@@ -72,22 +81,18 @@
+                 Save {{ featured_product.compare_at_price | minus: featured_product.price | money }}
+               </span>
+             {%- endif -%}
+-          {%- else -%}
+-            <span class="featured-split-card__price">₹ 2,499</span>
+-            <span class="featured-split-card__compare-price">₹ 3,200</span>
+-            <span class="featured-split-card__save-tag">22% Off</span>
+-          {%- endif -%}
+-        </div>
++          </div>
++        {%- endif -%}
+ 
+-        <p class="featured-split-card__desc">
+-          {%- if section.settings.description != blank -%}
+-            {{ section.settings.description }}
+-          {%- elsif featured_product != blank and featured_product.description != blank -%}
+-            {{ featured_product.description | strip_html | truncatewords: 35 }}
+-          {%- else -%}
+-            Sourced directly from Himalayan foothills, certified by recognized gemological laboratories, and consecrated with traditional Vedic mantras prior to dispatch for serenity and spiritual clarity.
+-          {%- endif -%}
+-        </p>
++        {%- if section.settings.description != blank or featured_product.description != blank -%}
++          <p class="featured-split-card__desc">
++            {%- if section.settings.description != blank -%}
++              {{ section.settings.description }}
++            {%- elsif featured_product.description != blank -%}
++              {{ featured_product.description | strip_html | truncatewords: 35 }}
++            {%- endif -%}
++          </p>
++        {%- endif -%}
+ 
+         <div class="featured-split-card__reassurance">
+           <div class="featured-split-card__reassurance-item">
+@@ -122,8 +127,8 @@
+               </button>
+             {%- endform -%}
+           {%- else -%}
+-            <a href="/collections/all" class="button button--primary featured-split-card__btn">
+-              {{ section.settings.cta_text | default: 'Add To Cart' }}
++            <a href="{{ routes.all_products_collection_url }}" class="button button--primary featured-split-card__btn">
++              Explore Collection
+             </a>
+           {%- endif -%}
+ 
+diff --git a/sections/footer-group.json b/sections/footer-group.json
+index 95511a2..9ff5ab7 100644
+--- a/sections/footer-group.json
++++ b/sections/footer-group.json
+@@ -7,7 +7,7 @@
+       "settings": {
+         "brand_name": "ASTRAM",
+         "brand_tagline": "Authentic Indian spiritual creations crafted for daily mindfulness, grounding, and traditional practices.",
+-        "whatsapp_number": "919876543210"
++        "whatsapp_number": ""
+       }
+     }
+   },
+diff --git a/sections/main-policy.liquid b/sections/main-policy.liquid
+index 372c3fc..a69f130 100644
+--- a/sections/main-policy.liquid
++++ b/sections/main-policy.liquid
+@@ -11,7 +11,7 @@
+   assign current_url = request.path
+ %}
+ 
+-<div class="main-policy section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
++<div class="main-policy section-{{ section.id }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;" {{ section.shopify_attributes }}>
+   <div class="page-width main-policy__container">
+ 
+     {% comment %} Breadcrumbs {% endcomment %}
+@@ -109,7 +109,7 @@
+       </aside>
+ 
+       {% comment %} Main Policy Content Body {% endcomment %}
+-      <main class="main-policy__content-card">
++      <div class="main-policy__content-card">
+         {%- if policy.body != blank -%}
+           <div class="main-policy__body rte">
+             {{ policy.body }}
+@@ -294,7 +294,7 @@
+             {%- endif -%}
+           </div>
+         {%- endif -%}
+-      </main>
++      </div>
+     </div>
+ 
+   </div>
+diff --git a/sections/related-collections.liquid b/sections/related-collections.liquid
+index f420046..e276a9b 100644
+--- a/sections/related-collections.liquid
++++ b/sections/related-collections.liquid
+@@ -12,7 +12,7 @@
+   class="related-collections section spacing-style"
+   id="related-collections-{{ section.id }}"
+   style="--rc-pt: {{ section.settings.padding_top }}px; --rc-pb: {{ section.settings.padding_bottom }}px;"
+->
++  {{ section.shopify_attributes }}>
+   <div class="page-width">
+     <div class="related-collections__header">
+       {%- if section.settings.subheading != blank -%}
+diff --git a/sections/spiritual-footer.liquid b/sections/spiritual-footer.liquid
+index 8d8a0d1..1241b14 100644
+--- a/sections/spiritual-footer.liquid
++++ b/sections/spiritual-footer.liquid
+@@ -3,12 +3,13 @@
+   Includes 5 columns: Brand & Tagline, Shop, Customer Care, Company, Social & Policies, and dedicated WhatsApp Advisory card.
+ {% endcomment %}
+ 
+-<footer
++<div
+   class="spiritual-footer"
+   id="spiritual-footer-{{ section.id }}"
+   data-testid="spiritual-footer"
+->
++  {{ section.shopify_attributes }}>
+   <div class="spiritual-footer__inner">
++    {%- if section.settings.whatsapp_number != blank -%}
+     {%- comment -%} Dedicated WhatsApp Spiritual Advisory Card {%- endcomment -%}
+     <div class="spiritual-footer__whatsapp-banner">
+       <div class="spiritual-footer__whatsapp-content">
+@@ -23,7 +24,7 @@
+         </div>
+       </div>
+       <a
+-        href="https://wa.me/{{ section.settings.whatsapp_number | default: '919876543210' }}?text=Namaste%2C%20I%20would%20like%20guidance%20regarding%20authentic%20spiritual%20creations."
++        href="https://wa.me/{{ section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' }}?text=Namaste%2C%20I%20would%20like%20guidance%20regarding%20authentic%20spiritual%20creations."
+         target="_blank"
+         rel="noopener noreferrer"
+         class="spiritual-footer__whatsapp-cta"
+@@ -32,6 +33,8 @@
+       </a>
+     </div>
+ 
++    {%- endif -%}
++
+     {%- comment -%} Navigation Columns {%- endcomment -%}
+     <div class="spiritual-footer__columns">
+       <div class="spiritual-footer__col spiritual-footer__col--brand">
+@@ -45,7 +48,7 @@
+           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+           </svg>
+-          <span>100% Certified Authentic Sacred Artefacts</span>
++          <span>Thoughtfully Sourced Sacred Artefacts</span>
+         </div>
+       </div>
+ 
+@@ -106,7 +109,7 @@
+       </div>
+     </div>
+   </div>
+-</footer>
++</div>
+ 
+ {% stylesheet %}
+   .spiritual-footer__inner {
+@@ -323,7 +326,7 @@
+       "type": "text",
+       "id": "whatsapp_number",
+       "label": "WhatsApp Business Number (with country code)",
+-      "default": "919876543210"
++      "default": ""
+     },
+     {
+       "type": "text",
+diff --git a/sections/spiritual-hero.liquid b/sections/spiritual-hero.liquid
+index 91035cc..c9ecfc2 100644
+--- a/sections/spiritual-hero.liquid
++++ b/sections/spiritual-hero.liquid
+@@ -7,7 +7,7 @@
+   class="spiritual-hero section--{{ section.settings.section_width }}"
+   id="spiritual-hero-{{ section.id }}"
+   data-testid="spiritual-hero"
+->
++  {{ section.shopify_attributes }}>
+   <div class="spiritual-hero__container">
+     <div class="spiritual-hero__media-box">
+       {%- if section.settings.image != blank -%}
+@@ -91,6 +91,11 @@
+     isolation: isolate; /* Creates a self-contained stacking context — never bleeds above the header */
+   }
+ 
++  .spiritual-hero.section--page-width .spiritual-hero__container {
++    max-width: var(--page-width, 1320px);
++    margin-inline: auto;
++  }
++
+   .spiritual-hero__media-box {
+     position: absolute;
+     inset: 0;
+@@ -129,9 +134,9 @@
+     inset: 0;
+     background: linear-gradient(
+       90deg,
+-      rgba(250, 248, 245, 0.92) 0%,
+-      rgba(250, 248, 245, 0.75) 45%,
+-      rgba(250, 248, 245, 0.25) 100%
++      rgb(250 248 245 / calc(var(--overlay-opacity, 0.35) * 2.6)) 0%,
++      rgb(250 248 245 / calc(var(--overlay-opacity, 0.35) * 2.14)) 45%,
++      rgb(250 248 245 / calc(var(--overlay-opacity, 0.35) * 0.71)) 100%
+     );
+     z-index: 2;
+   }
+@@ -146,9 +151,9 @@
+     .spiritual-hero__overlay {
+       background: linear-gradient(
+         180deg,
+-        rgba(250, 248, 245, 0.5) 0%,
+-        rgba(250, 248, 245, 0.92) 50%,
+-        rgba(250, 248, 245, 0.98) 100%
++        rgb(250 248 245 / calc(var(--overlay-opacity, 0.35) * 1.43)) 0%,
++        rgb(250 248 245 / calc(var(--overlay-opacity, 0.35) * 2.63)) 50%,
++        rgb(250 248 245 / calc(var(--overlay-opacity, 0.35) * 2.8)) 100%
+       );
+     }
+   }
+diff --git a/sections/spiritual-newsletter.liquid b/sections/spiritual-newsletter.liquid
+index b9ad3a2..d0cdaa6 100644
+--- a/sections/spiritual-newsletter.liquid
++++ b/sections/spiritual-newsletter.liquid
+@@ -9,7 +9,7 @@
+   class="spiritual-newsletter section spacing-style"
+   id="spiritual-newsletter-{{ section.id }}"
+   data-testid="spiritual-newsletter"
+->
++  {{ section.shopify_attributes }}>
+   <div class="page-width">
+     <div class="spiritual-newsletter__box">
+       <div class="spiritual-newsletter__content">
+@@ -25,11 +25,12 @@
+           {{ section.settings.text | default: 'Get product updates, spiritual guides and special offers.' | escape }}
+         </p>
+ 
++        {%- assign newsletter_error_id = 'NewsletterEmail-error-' | append: section.id -%}
+         {%- form 'customer', class: 'spiritual-newsletter__form' -%}
+           <input type="hidden" name="contact[tags]" value="newsletter">
+ 
+           {%- if form.posted_successfully? -%}
+-            <div class="spiritual-newsletter__success" tabindex="-1" autofocus>
++            <div class="spiritual-newsletter__success" role="status" tabindex="-1">
+               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                 <polyline points="22 4 12 14.01 9 11.01"></polyline>
+@@ -38,13 +39,18 @@
+             </div>
+           {%- else -%}
+             <div class="spiritual-newsletter__input-group">
++              <label for="NewsletterEmail-{{ section.id }}" class="visually-hidden">Email address</label>
+               <input
+                 id="NewsletterEmail-{{ section.id }}"
+                 type="email"
+                 name="contact[email]"
+                 class="spiritual-newsletter__input"
+-                value="{{ form.email }}"
++                value="{{ form.email | escape }}"
+                 aria-required="true"
++                {%- if form.errors %}
++                  aria-invalid="true"
++                  aria-describedby="{{ newsletter_error_id }}"
++                {%- endif %}
+                 autocorrect="off"
+                 autocapitalize="off"
+                 autocomplete="email"
+@@ -62,7 +68,7 @@
+             </div>
+ 
+             {%- if form.errors -%}
+-              <small class="spiritual-newsletter__error">
++              <small id="{{ newsletter_error_id }}" class="spiritual-newsletter__error" role="alert">
+                 {{ form.errors.translated_fields.email | capitalize }}
+                 {{ form.errors.messages.email }}
+               </small>
+diff --git a/sections/trust-pillars.liquid b/sections/trust-pillars.liquid
+index 3b32150..b8398ee 100644
+--- a/sections/trust-pillars.liquid
++++ b/sections/trust-pillars.liquid
+@@ -70,7 +70,7 @@
+         {%- endfor -%}
+       {%- else -%}
+         {%- comment -%} Default 6 trust pillars per design specification {%- endcomment -%}
+-        {%- assign default_trust = "quality|Quality Checked|100% Lab Tested & Certified,secure|Secure Payments|256-bit Encrypted Checkout,shipping|Fast Shipping|Carefully dispatched in 24h,returns|Easy Returns|7-Day Doorstep Guarantee,support|Customer Support|WhatsApp & Email Guidance,transparent|Transparent Info|Ethically Sourced & Consecrated" | split: "," -%}
++        {%- assign default_trust = "quality|Quality Checked|Inspected before dispatch,secure|Secure Payments|256-bit Encrypted Checkout,shipping|Fast Shipping|Carefully dispatched in 24h,returns|Easy Returns|7-Day Doorstep Guarantee,support|Customer Support|WhatsApp & Email Guidance,transparent|Transparent Info|Sourcing details shared on request" | split: "," -%}
+         {%- for item in default_trust -%}
+           {%- assign t = item | split: "|" -%}
+           <div class="trust-item">
+@@ -260,7 +260,7 @@
+           "type": "text",
+           "id": "description",
+           "label": "Short Description",
+-          "default": "100% Lab Tested & Certified"
++          "default": "Inspected before dispatch"
+         }
+       ]
+     }
+diff --git a/snippets/header-actions.liquid b/snippets/header-actions.liquid
+index f86320f..f8a938d 100644
+--- a/snippets/header-actions.liquid
++++ b/snippets/header-actions.liquid
+@@ -113,17 +113,6 @@
+     </div>
+   {% endif %}
+ 
+-  <a
+-    href="/pages/wishlist"
+-    class="header-actions__action button-unstyled header-actions__wishlist-icon mobile:hidden"
+-    aria-label="Wishlist"
+-    title="Wishlist"
+-  >
+-    <span class="svg-wrapper" aria-hidden="true">
+-      {{ 'icon-wishlist.svg' | inline_asset_content }}
+-    </span>
+-  </a>
+-
+   {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
+     <button
+       class="header-actions__action button-unstyled{% if display_style == 'text' %} header-actions__text-style{% endif %}"
+@@ -341,26 +330,4 @@
+       margin-inline-start: 0;
+     }
+   }
+-
+-  .header-actions__wishlist-icon {
+-    display: inline-flex;
+-    align-items: center;
+-    justify-content: center;
+-    padding: var(--padding-2xs, 4px);
+-    color: var(--color-foreground, #1e1b18);
+-    transition: color 0.15s ease, transform 0.15s ease;
+-  }
+-
+-  .header-actions__wishlist-icon:hover {
+-    color: var(--color-accent, #9c752b);
+-    transform: scale(1.05);
+-  }
+-
+-  .header-actions__wishlist-icon .svg-wrapper {
+-    display: inline-flex;
+-    align-items: center;
+-    justify-content: center;
+-    width: 20px;
+-    height: 20px;
+-  }
+ {% endstylesheet %}
+diff --git a/snippets/header-drawer.liquid b/snippets/header-drawer.liquid
+index ecec9b3..f919d13 100644
+--- a/snippets/header-drawer.liquid
++++ b/snippets/header-drawer.liquid
+@@ -835,16 +835,10 @@
+         {%- endif -%}
+ 
+         <div class="menu-drawer__spiritual-footer">
+-          <a href="/pages/wishlist" class="menu-drawer__spiritual-link">
+-            <span class="svg-wrapper" aria-hidden="true">
+-              {{ 'icon-wishlist.svg' | inline_asset_content }}
+-            </span>
+-            <span>Saved Sacred Items (Wishlist)</span>
+-          </a>
+           <div class="menu-drawer__spiritual-trust">
+             <div class="menu-drawer__trust-badge">
+               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+-              <span>100% Lab Certified Authenticity</span>
++              <span>Thoughtfully Sourced</span>
+             </div>
+             <div class="menu-drawer__trust-badge">
+               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+diff --git a/snippets/spiritual-product-card.liquid b/snippets/spiritual-product-card.liquid
+index 754dd77..7bb8f77 100644
+--- a/snippets/spiritual-product-card.liquid
++++ b/snippets/spiritual-product-card.liquid
+@@ -2,7 +2,7 @@
+   Astram - Spiritual Product Card Component
+   Rendered in product grids, collections, and featured sections.
+   Includes 4:5 ratio image, secondary image hover, verified ratings only,
+-  price, compare-at price, discount badge, wishlist trigger, and intelligent Quick Add.
++  price, compare-at price, discount badge, and quick add.
+ 
+   @param {object} product - The product to render
+   @param {string} [loading] - Image loading strategy ('lazy' | 'eager')
+@@ -25,22 +25,10 @@
+   <div class="spiritual-card__media-wrapper">
+     {%- if has_discount -%}
+       <span class="spiritual-card__badge spiritual-card__badge--discount">
+-        Save {{ discount_amount | money_without_trailing_zeros }}
++        Save {{ discount_amount | money }}
+       </span>
+     {%- endif -%}
+ 
+-    <button
+-      type="button"
+-      class="spiritual-card__wishlist-btn"
+-      aria-label="Add {{ product.title | escape }} to Wishlist"
+-      data-wishlist-trigger="{{ product.id }}"
+-      title="Save for later"
+-    >
+-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+-        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+-      </svg>
+-    </button>
+-
+     <a href="{{ product.url }}" class="spiritual-card__image-link" tabindex="-1">
+       {%- if product.featured_image != blank -%}
+         {{
+@@ -80,7 +68,7 @@
+     {%- endcomment -%}
+     {%- if product.metafields.reviews.rating.value != blank -%}
+       <div class="spiritual-card__rating">
+-        <span class="spiritual-card__stars" aria-hidden="true">★★★★★</span>
++        <span class="spiritual-card__stars" aria-hidden="true">★</span>
+         <span class="spiritual-card__rating-text">
+           {{ product.metafields.reviews.rating.value }}
+           {%- if product.metafields.reviews.rating_count.value != blank -%}
+@@ -130,7 +118,7 @@
+   </div>
+ </div>
+ 
+-<style>
++{% stylesheet %}
+   .spiritual-card {
+     display: flex;
+     flex-direction: column;
+@@ -220,30 +208,6 @@
+     color: #FAF8F5;
+   }
+ 
+-  .spiritual-card__wishlist-btn {
+-    position: absolute;
+-    top: 10px;
+-    right: 10px;
+-    z-index: 2;
+-    width: 34px;
+-    height: 34px;
+-    border-radius: 50%;
+-    background-color: rgba(255, 255, 255, 0.88);
+-    backdrop-filter: blur(4px);
+-    border: none;
+-    display: flex;
+-    align-items: center;
+-    justify-content: center;
+-    color: var(--color-primary, #3D2314);
+-    cursor: pointer;
+-    transition: background-color 0.2s ease, transform 0.2s ease;
+-  }
+-
+-  .spiritual-card__wishlist-btn:hover {
+-    background-color: #FFFFFF;
+-    transform: scale(1.1);
+-  }
+-
+   .spiritual-card__content {
+     padding: 1rem;
+     display: flex;
+@@ -381,4 +345,4 @@
+   .spiritual-card__quick-add-btn--options {
+     background-color: #F8F5F1;
+   }
+-</style>
++{% endstylesheet %}
+diff --git a/snippets/spiritual-specs-table.liquid b/snippets/spiritual-specs-table.liquid
+index 4efcbb1..f45bbd5 100644
+--- a/snippets/spiritual-specs-table.liquid
++++ b/snippets/spiritual-specs-table.liquid
+@@ -22,6 +22,7 @@
+   endif
+ -%}
+ 
++{%- if has_custom_specs or prod_type != blank or sku != blank -%}
+ <div class="spiritual-specs">
+   <table class="spiritual-specs__table" aria-label="Product Specifications">
+     <tbody>
+@@ -95,23 +96,11 @@
+         </tr>
+       {%- endif -%}
+ 
+-      {%- unless has_custom_specs -%}
+-        <tr>
+-          <th scope="row">Material Purity</th>
+-          <td>100% Verified Natural &amp; Untreated</td>
+-        </tr>
+-        <tr>
+-          <th scope="row">Vedic Sanctification</th>
+-          <td>Purified with Ganga Jal &amp; Traditional Vedic Mantras</td>
+-        </tr>
+-        <tr>
+-          <th scope="row">Packaging</th>
+-          <td>Sacred tamper-evident presentation pouch</td>
+-        </tr>
+-      {%- endunless -%}
++
+     </tbody>
+   </table>
+ </div>
++{%- endif -%}
+ 
+ <style>
+   .spiritual-specs {
+diff --git a/templates/index.json b/templates/index.json
+index 3fe367a..2868b46 100644
+--- a/templates/index.json
++++ b/templates/index.json
+@@ -195,43 +195,8 @@
+     },
+     "customer_reviews": {
+       "type": "customer-reviews",
+-      "blocks": {
+-        "review_1": {
+-          "type": "review",
+-          "settings": {
+-            "review_text": "The 5-mukhi Rudraksha mala has a distinct authentic texture and weight. It arrived beautifully packaged with the lab certificate and ganga jal vial. Pure reverence.",
+-            "author_name": "Rajesh V.",
+-            "author_city": "Bengaluru",
+-            "verified": true,
+-            "product_purchased": "5-Mukhi Himalayan Rudraksha Mala"
+-          }
+-        },
+-        "review_2": {
+-          "type": "review",
+-          "settings": {
+-            "review_text": "The Karungali Kada has a dense, natural ebony finish. You can immediately feel the grounding presence. The customer service on WhatsApp was exceptionally knowledgeable.",
+-            "author_name": "Suresh M.",
+-            "author_city": "Chennai",
+-            "verified": true,
+-            "product_purchased": "Siddh Karungali Kada"
+-          }
+-        },
+-        "review_3": {
+-          "type": "review",
+-          "settings": {
+-            "review_text": "Beautiful amethyst and rudraksha bracelet. It feels very calm on the wrist during meditation. Highly recommend Astram for genuine spiritual artefacts.",
+-            "author_name": "Pooja S.",
+-            "author_city": "Mumbai",
+-            "verified": true,
+-            "product_purchased": "Natural Amethyst Calm Bracelet"
+-          }
+-        }
+-      },
+-      "block_order": [
+-        "review_1",
+-        "review_2",
+-        "review_3"
+-      ],
++      "blocks": {},
++      "block_order": [],
+       "settings": {
+         "subheading": "Authentic Experiences",
+         "heading": "Experiences of Calm & Reverence"
+@@ -257,4 +222,4 @@
+     "customer_reviews",
+     "newsletter"
+   ]
+-}
+\ No newline at end of file
++}
+diff --git a/templates/page.about.json b/templates/page.about.json
+index 1b249d9..0f41410 100644
+--- a/templates/page.about.json
++++ b/templates/page.about.json
+@@ -291,7 +291,7 @@
+         "contact_link": "/pages/contact",
+         "contact_label": "Contact Us",
+         "enable_whatsapp": true,
+-        "whatsapp_number": "919876543210",
++        "whatsapp_number": "",
+         "padding_top": 48,
+         "padding_bottom": 64
+       }
+diff --git a/templates/page.contact.json b/templates/page.contact.json
+index fd449b2..c2b6d94 100644
+--- a/templates/page.contact.json
++++ b/templates/page.contact.json
+@@ -23,7 +23,7 @@
+         "email_description": "Send us an email for general inquiries or detailed order assistance.",
+         "show_whatsapp": true,
+         "whatsapp_label": "WhatsApp Guidance",
+-        "whatsapp_number": "919876543210",
++        "whatsapp_number": "",
+         "whatsapp_description": "Direct consultation for sacred product guidance and recommendations.",
+         "whatsapp_message": "Hello Astram, I have a question about your spiritual products.",
+         "show_phone": false,
+@@ -140,4 +140,4 @@
+     "faq",
+     "helpful_links"
+   ]
+-}
+\ No newline at end of file
++}
+diff --git a/templates/product.json b/templates/product.json
+index 5b8cbc6..9b3d4d5 100644
+--- a/templates/product.json
++++ b/templates/product.json
+@@ -1 +1 @@
+-{"sections":{"main":{"type":"product-information","blocks":{"media-gallery":{"type":"_product-media-gallery","static":true,"settings":{"media_presentation":"grid","media_columns":"two","image_gap":4,"large_first_image":false,"slideshow_controls_style":"counter","slideshow_mobile_controls_style":"dots","thumbnail_position":"bottom","thumbnail_width":56,"thumbnail_radius":4,"aspect_ratio":"4 \/ 5","constrain_to_viewport":true,"media_fit":"contain","media_radius":8,"extend_media":false,"zoom":true,"video_loop":false,"hide_variants":true,"padding-block-start":0,"padding-block-end":0,"padding-inline-start":0,"padding-inline-end":0},"blocks":{}},"product-details":{"type":"_product-details","static":true,"settings":{"width":"fill","custom_width":100,"width_mobile":"fill","custom_width_mobile":100,"height":"fit","details_position":"flex-start","gap":20,"sticky_details_desktop":true,"background_media":"none","background_color":"","border":"none","padding-block-start":16,"padding-block-end":24,"padding-inline-start":0,"padding-inline-end":0},"blocks":{"group_header":{"type":"group","name":"Header & Pricing","settings":{"content_direction":"column","vertical_on_mobile":true,"horizontal_alignment":"flex-start","vertical_alignment":"center","gap":8,"width":"fill","padding-block-start":0,"padding-block-end":0,"padding-inline-start":0,"padding-inline-end":0},"blocks":{"text_brand":{"type":"text","name":"Brand Eyebrow","settings":{"text":"<p>ASTRAM<\/p>","width":"100%","alignment":"left","type_preset":"custom","font_size":"0.75rem","letter_spacing":"loose","case":"uppercase","text_color":"#9C752B","padding-block-start":0,"padding-block-end":0},"blocks":{}},"product_title":{"type":"product-title","name":"Product Title","settings":{"width":"100%","alignment":"left","type_preset":"h2","font":"var(--font-heading--family)","padding-block-start":0,"padding-block-end":0},"blocks":{}},"review_stars":{"type":"review","settings":{"stars_style":"shaded","show_number":true,"text_color":"#9C752B","type_preset":"paragraph","width":"100%","alignment":"left"},"blocks":{}},"product_price":{"type":"price","settings":{"show_sale_price_first":true,"show_installments":false,"show_tax_info":false,"type_preset":"h4","width":"100%","alignment":"left","font":"var(--font-body--family)","font_size":"1.35rem","padding-block-start":4,"padding-block-end":0},"blocks":{}},"text_tax_shipping":{"type":"text","name":"Tax & Shipping Clarity","settings":{"text":"<p>Tax included. Free Express Delivery across India.<\/p>","width":"100%","alignment":"left","type_preset":"paragraph","text_color":"#6B645C","padding-block-start":0,"padding-block-end":4},"blocks":{}},"product_availability":{"type":"product-inventory","settings":{"inventory_threshold":10,"show_inventory_quantity":false,"padding-block-start":0,"padding-block-end":0},"blocks":{}}},"block_order":["text_brand","product_title","review_stars","product_price","text_tax_shipping","product_availability"]},"divider_top":{"type":"_divider","settings":{"thickness":1,"corner_radius":"square","divider_color":"{{ settings.color_palette.color2 }}","width_percent":100,"padding-block-start":4,"padding-block-end":8},"blocks":{}},"variant_picker":{"type":"variant-picker","settings":{"variant_style":"buttons","show_swatches":false,"alignment":"left","padding-block-start":0,"padding-block-end":8},"blocks":{}},"buy_buttons":{"type":"buy-buttons","settings":{"stacking":true,"show_pickup_availability":false,"gift_card_form":false,"padding-block-start":4,"padding-block-end":4},"blocks":{"quantity":{"type":"quantity","static":true,"settings":{},"blocks":{}},"add-to-cart":{"type":"add-to-cart","static":true,"settings":{"style_class":"button"},"blocks":{}},"accelerated-checkout":{"type":"accelerated-checkout","static":true,"settings":{},"blocks":{}}},"block_order":[]},"whatsapp_inquiry":{"type":"whatsapp-button","settings":{"button_label":"Inquire with Spiritual Advisor on WhatsApp","phone_number":"+91 98765 43210","message":"Namaste Astram, I would like more information about [product]."},"blocks":{}},"trust_reassurance":{"type":"spiritual-trust-badges","settings":{}},"spiritual_accordions":{"type":"spiritual-accordions","settings":{"open_description":true},"blocks":{}}},"block_order":["group_header","divider_top","variant_picker","buy_buttons","whatsapp_inquiry","trust_reassurance","spiritual_accordions"]}},"settings":{"show_breadcrumb":true,"content_width":"content-center-aligned","desktop_media_position":"left","equal_columns":false,"limit_details_width":false,"gap":48,"enable_sticky_add_to_cart":true,"background_color":"{{ settings.color_palette.background }}","padding-block-start":0,"padding-block-end":0}},"customer_reviews":{"type":"customer-reviews","blocks":{"review_1":{"type":"review","settings":{"review_text":"The 5-Mukhi Himalayan Rudraksha mala has a distinct natural texture and comforting density. The individual lab authenticity card and holy Ganga jal vial confirmed genuine reverence. Deeply grateful.","author_name":"Ramesh K.","author_city":"Pune","verified":true,"product_purchased":"5 Mukhi Himalayan Rudraksha Mala"}},"review_2":{"type":"review","settings":{"review_text":"Exquisite craft on the Karungali Kada. Solid ebony wood without chemical smells or artificial black polish. Wearing it brings a tangible sense of grounded calm during daily prayers.","author_name":"Ananya S.","author_city":"Bengaluru","verified":true,"product_purchased":"Siddh Karungali Protection Kada"}},"review_3":{"type":"review","settings":{"review_text":"The Amethyst calm bracelet exceeded my expectations. Untreated cool stones with beautiful violet depth. Truly a modern spiritual creation made with authentic care.","author_name":"Vikram D.","author_city":"Mumbai","verified":true,"product_purchased":"Natural Amethyst Calm Bracelet"}}},"block_order":["review_1","review_2","review_3"],"settings":{"subheading":"Authentic Experiences","heading":"Experiences of Calm & Reverence"}},"product_recommendations":{"type":"product-recommendations","blocks":{"rec_header":{"type":"text","name":"Recommendations Header","settings":{"text":"<h2>You May Also Like<\/h2>","width":"fit-content","alignment":"left","type_preset":"h3","font":"var(--font-heading--family)","padding-block-start":0,"padding-block-end":0},"blocks":{}},"static-product-card":{"type":"_product-card","name":"Product Card","static":true,"settings":{"product_card_gap":4},"blocks":{"card-gallery":{"type":"_product-card-gallery","settings":{"image_ratio":"4 \/ 5","border":"none","border_width":1,"border_opacity":100,"border_radius":8},"blocks":{}},"product-title":{"type":"product-title","settings":{"width":"100%","type_preset":"rte","font":"var(--font-heading--family)","font_size":"1.05rem"},"blocks":{}},"price":{"type":"price","settings":{"show_sale_price_first":true,"show_installments":false,"show_tax_info":false,"type_preset":"h6","font":"var(--font-body--family)"},"blocks":{}}},"block_order":["card-gallery","product-title","price"]}},"block_order":["rec_header"],"settings":{"recommendation_type":"related","layout_type":"grid","carousel_on_mobile":false,"max_products":4,"columns":4,"mobile_columns":"2","columns_gap":16,"rows_gap":24,"section_width":"page-width","gap":24,"background_color":"{{ settings.color_palette.background }}","padding-block-start":48,"padding-block-end":48}},"recently_viewed":{"type":"recently-viewed","settings":{"subheading":"Your Spiritual Journey","heading":"Recently Viewed Sacred Items","max_products":4,"padding_top":48,"padding_bottom":64}}},"order":["main","customer_reviews","product_recommendations","recently_viewed"]}
+\ No newline at end of file
++{"sections":{"main":{"type":"product-information","blocks":{"media-gallery":{"type":"_product-media-gallery","static":true,"settings":{"media_presentation":"grid","media_columns":"two","image_gap":4,"large_first_image":false,"slideshow_controls_style":"counter","slideshow_mobile_controls_style":"dots","thumbnail_position":"bottom","thumbnail_width":56,"thumbnail_radius":4,"aspect_ratio":"4 / 5","constrain_to_viewport":true,"media_fit":"contain","media_radius":8,"extend_media":false,"zoom":true,"video_loop":false,"hide_variants":true,"padding-block-start":0,"padding-block-end":0,"padding-inline-start":0,"padding-inline-end":0},"blocks":{}},"product-details":{"type":"_product-details","static":true,"settings":{"width":"fill","custom_width":100,"width_mobile":"fill","custom_width_mobile":100,"height":"fit","details_position":"flex-start","gap":20,"sticky_details_desktop":true,"background_media":"none","background_color":"","border":"none","padding-block-start":16,"padding-block-end":24,"padding-inline-start":0,"padding-inline-end":0},"blocks":{"group_header":{"type":"group","name":"Header & Pricing","settings":{"content_direction":"column","vertical_on_mobile":true,"horizontal_alignment":"flex-start","vertical_alignment":"center","gap":8,"width":"fill","padding-block-start":0,"padding-block-end":0,"padding-inline-start":0,"padding-inline-end":0},"blocks":{"text_brand":{"type":"text","name":"Brand Eyebrow","settings":{"text":"<p>ASTRAM</p>","width":"100%","alignment":"left","type_preset":"custom","font_size":"0.75rem","letter_spacing":"loose","case":"uppercase","text_color":"#9C752B","padding-block-start":0,"padding-block-end":0},"blocks":{}},"product_title":{"type":"product-title","name":"Product Title","settings":{"width":"100%","alignment":"left","type_preset":"h2","font":"var(--font-heading--family)","padding-block-start":0,"padding-block-end":0},"blocks":{}},"review_stars":{"type":"review","settings":{"stars_style":"shaded","show_number":true,"text_color":"#9C752B","type_preset":"paragraph","width":"100%","alignment":"left"},"blocks":{}},"product_price":{"type":"price","settings":{"show_sale_price_first":true,"show_installments":false,"show_tax_info":false,"type_preset":"h4","width":"100%","alignment":"left","font":"var(--font-body--family)","font_size":"1.35rem","padding-block-start":4,"padding-block-end":0},"blocks":{}},"text_tax_shipping":{"type":"text","name":"Tax & Shipping Clarity","settings":{"text":"<p>Tax included. Free Express Delivery across India.</p>","width":"100%","alignment":"left","type_preset":"paragraph","text_color":"#6B645C","padding-block-start":0,"padding-block-end":4},"blocks":{}},"product_availability":{"type":"product-inventory","settings":{"inventory_threshold":10,"show_inventory_quantity":false,"padding-block-start":0,"padding-block-end":0},"blocks":{}}},"block_order":["text_brand","product_title","review_stars","product_price","text_tax_shipping","product_availability"]},"divider_top":{"type":"_divider","settings":{"thickness":1,"corner_radius":"square","divider_color":"{{ settings.color_palette.color2 }}","width_percent":100,"padding-block-start":4,"padding-block-end":8},"blocks":{}},"variant_picker":{"type":"variant-picker","settings":{"variant_style":"buttons","show_swatches":false,"alignment":"left","padding-block-start":0,"padding-block-end":8},"blocks":{}},"buy_buttons":{"type":"buy-buttons","settings":{"stacking":true,"show_pickup_availability":false,"gift_card_form":false,"padding-block-start":4,"padding-block-end":4},"blocks":{"quantity":{"type":"quantity","static":true,"settings":{},"blocks":{}},"add-to-cart":{"type":"add-to-cart","static":true,"settings":{"style_class":"button"},"blocks":{}},"accelerated-checkout":{"type":"accelerated-checkout","static":true,"settings":{},"blocks":{}}},"block_order":[]},"whatsapp_inquiry":{"type":"whatsapp-button","settings":{"button_label":"Inquire with Spiritual Advisor on WhatsApp","phone_number":"","message":"Namaste Astram, I would like more information about [product]."},"blocks":{}},"trust_reassurance":{"type":"spiritual-trust-badges","settings":{}},"spiritual_accordions":{"type":"spiritual-accordions","settings":{"open_description":true},"blocks":{}}},"block_order":["group_header","divider_top","variant_picker","buy_buttons","whatsapp_inquiry","trust_reassurance","spiritual_accordions"]}},"settings":{"show_breadcrumb":true,"content_width":"content-center-aligned","desktop_media_position":"left","equal_columns":false,"limit_details_width":false,"gap":48,"enable_sticky_add_to_cart":true,"background_color":"{{ settings.color_palette.background }}","padding-block-start":0,"padding-block-end":0}},"product_recommendations":{"type":"product-recommendations","blocks":{"rec_header":{"type":"text","name":"Recommendations Header","settings":{"text":"<h2>You May Also Like</h2>","width":"fit-content","alignment":"left","type_preset":"h3","font":"var(--font-heading--family)","padding-block-start":0,"padding-block-end":0},"blocks":{}},"static-product-card":{"type":"_product-card","name":"Product Card","static":true,"settings":{"product_card_gap":4},"blocks":{"card-gallery":{"type":"_product-card-gallery","settings":{"image_ratio":"4 / 5","border":"none","border_width":1,"border_opacity":100,"border_radius":8},"blocks":{}},"product-title":{"type":"product-title","settings":{"width":"100%","type_preset":"rte","font":"var(--font-heading--family)","font_size":"1.05rem"},"blocks":{}},"price":{"type":"price","settings":{"show_sale_price_first":true,"show_installments":false,"show_tax_info":false,"type_preset":"h6","font":"var(--font-body--family)"},"blocks":{}}},"block_order":["card-gallery","product-title","price"]}},"block_order":["rec_header"],"settings":{"recommendation_type":"related","layout_type":"grid","carousel_on_mobile":false,"max_products":4,"columns":4,"mobile_columns":"2","columns_gap":16,"rows_gap":24,"section_width":"page-width","gap":24,"background_color":"{{ settings.color_palette.background }}","padding-block-start":48,"padding-block-end":48}},"recently_viewed":{"type":"recently-viewed","settings":{"subheading":"Your Spiritual Journey","heading":"Recently Viewed Sacred Items","max_products":4,"padding_top":48,"padding_bottom":64}}},"order":["main","product_recommendations","recently_viewed"]}
+\ No newline at end of file
